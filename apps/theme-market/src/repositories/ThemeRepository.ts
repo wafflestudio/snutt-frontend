@@ -1,150 +1,106 @@
-import { httpClient } from "@/clients/HttpClient";
+import type { SnuttV2 } from "@sf/snutt-api";
 
-import { PageResponse } from "@/entities/Page";
-import { Theme } from "@/entities/Theme";
+import { callApi } from "@/clients/HttpClient";
+
+import { Credentials } from "@/entities/Credentials";
 
 type ThemeRepository = {
   search: ({
     query,
-    accessToken,
+    credentials,
   }: {
     query: string;
-    accessToken?: string;
-  }) => Promise<PageResponse<Theme>>;
-  getTheme: ({
-    id,
-    accessToken,
+    credentials: Credentials;
+  }) => Promise<SnuttV2.CursorPageThemePublicationResponse>;
+  getMyThemes: ({
+    credentials,
   }: {
-    id: string;
-    accessToken?: string;
-  }) => Promise<Theme>;
-  getMyThemes: ({ accessToken }: { accessToken?: string }) => Promise<Theme[]>;
-  getBestThemes: ({
-    page,
-    accessToken,
+    credentials: Credentials;
+  }) => Promise<SnuttV2.ThemeResponse[]>;
+  getMyPublications: ({
+    credentials,
   }: {
-    page?: number;
-    accessToken?: string;
-  }) => Promise<PageResponse<Theme>>;
-  getFriendsThemes: ({
-    page,
-    accessToken,
+    credentials: Credentials;
+  }) => Promise<SnuttV2.ThemePublicationResponse[]>;
+  getPublications: ({
+    cursor,
+    credentials,
   }: {
-    page?: number;
-    accessToken?: string;
-  }) => Promise<PageResponse<Theme>>;
+    cursor?: string;
+    credentials: Credentials;
+  }) => Promise<SnuttV2.CursorPageThemePublicationResponse>;
+  getFriendsPublications: ({
+    cursor,
+    credentials,
+  }: {
+    cursor?: string;
+    credentials: Credentials;
+  }) => Promise<SnuttV2.CursorPageThemePublicationResponse>;
   publishTheme: ({
     themeId,
     publishName,
     isAnonymous,
-    accessToken,
+    credentials,
   }: {
-    themeId: string;
+    themeId: number;
     publishName: string;
     isAnonymous: boolean;
-    accessToken?: string;
-  }) => Promise<void>;
+    credentials: Credentials;
+  }) => Promise<SnuttV2.ThemePublicationResponse>;
   unpublishTheme: ({
-    themeId,
-    accessToken,
+    publicationId,
+    credentials,
   }: {
-    themeId: string;
-    accessToken?: string;
+    publicationId: number;
+    credentials: Credentials;
   }) => Promise<void>;
   downloadTheme: ({
-    themeId,
-    name,
-    accessToken,
+    publicationId,
+    credentials,
   }: {
-    themeId: string;
-    name: string;
-    accessToken: string;
+    publicationId: number;
+    credentials: Credentials;
   }) => Promise<void>;
 };
 
-export const DEFAULT_PAGE = 1;
-
 export const themeRepositry: ThemeRepository = {
-  search: async ({ query, accessToken }) => {
-    const params = new URLSearchParams({
-      query,
+  search: async ({ query, credentials }) => {
+    return await callApi(credentials, "GET /v2/theme-publications", {
+      query: { query },
     });
-
-    try {
-      const res = await httpClient.post<PageResponse<Theme>>(
-        `/v1/themes/search?${params}`,
-        {},
-        accessToken
-      );
-
-      return res;
-    } catch {
-      return {
-        content: [],
-        totalCount: 0,
-      };
-    }
   },
-  getTheme: async ({ id, accessToken }) => {
-    const res = await httpClient.get<Theme>(`/v1/themes/${id}`, accessToken);
-
-    return res;
+  getMyThemes: async ({ credentials }) => {
+    return await callApi(credentials, "GET /v2/themes");
   },
-  getMyThemes: async ({ accessToken }) => {
-    const res = await httpClient.get<Theme[]>("/v1/themes", accessToken);
-    return res;
+  getMyPublications: async ({ credentials }) => {
+    return await callApi(credentials, "GET /v2/theme-publications/me");
   },
-  getBestThemes: async ({ page, accessToken }) => {
-    const params = new URLSearchParams({
-      page: (page || DEFAULT_PAGE).toString(),
+  getPublications: async ({ cursor, credentials }) => {
+    return await callApi(credentials, "GET /v2/theme-publications", {
+      query: { cursor },
     });
-
-    const res = await httpClient.get<PageResponse<Theme>>(
-      `/v1/themes/best?${params}`,
-      accessToken
+  },
+  getFriendsPublications: async ({ cursor, credentials }) => {
+    return await callApi(credentials, "GET /v2/theme-publications/friends", {
+      query: { cursor },
+    });
+  },
+  publishTheme: async ({ themeId, publishName, isAnonymous, credentials }) => {
+    return await callApi(credentials, "POST /v2/themes/:themeId/publish", {
+      params: { themeId: String(themeId) },
+      body: { name: publishName, authorAnonymous: isAnonymous },
+    });
+  },
+  unpublishTheme: async ({ publicationId, credentials }) => {
+    await callApi(credentials, "DELETE /v2/theme-publications/:publicationId", {
+      params: { publicationId: String(publicationId) },
+    });
+  },
+  downloadTheme: async ({ publicationId, credentials }) => {
+    await callApi(
+      credentials,
+      "POST /v2/theme-publications/:publicationId/download",
+      { params: { publicationId: String(publicationId) } }
     );
-
-    return res;
-  },
-  getFriendsThemes: async ({ page, accessToken }) => {
-    const params = new URLSearchParams({
-      page: (page || DEFAULT_PAGE).toString(),
-    });
-
-    const res = await httpClient.get<PageResponse<Theme>>(
-      `/v1/themes/friends?${params}`,
-      accessToken
-    );
-
-    return res;
-  },
-  publishTheme: async ({ themeId, publishName, isAnonymous, accessToken }) => {
-    try {
-      await httpClient.post(
-        `/v1/themes/${themeId}/publish`,
-        { publishName, isAnonymous },
-        accessToken
-      );
-    } catch (err) {
-      throw err;
-    }
-  },
-  unpublishTheme: async ({ themeId, accessToken }) => {
-    try {
-      await httpClient.delete(`/v1/themes/${themeId}/publish`, accessToken);
-    } catch (err) {
-      throw err;
-    }
-  },
-  downloadTheme: async ({ themeId, name, accessToken }) => {
-    try {
-      await httpClient.post(
-        `/v1/themes/${themeId}/download`,
-        { name },
-        accessToken
-      );
-    } catch (err) {
-      throw err;
-    }
   },
 };

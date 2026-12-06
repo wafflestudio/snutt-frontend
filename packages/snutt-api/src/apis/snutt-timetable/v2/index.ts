@@ -60,6 +60,10 @@ import {
   ThemeResponse,
   ThemeAddRequest,
   ThemeModifyRequest,
+  // 테마 마켓
+  ThemePublishRequest,
+  ThemePublicationResponse,
+  CursorPageThemePublicationResponse,
   // 친구
   FriendRequest,
   FriendResponse,
@@ -775,6 +779,84 @@ export const getSnuttTimetableV2Apis = ({ callWithToken, callWithoutToken }: Get
         path: `/v2/themes/${params.themeId}/default`,
         token,
       }),
+
+    // ── 테마 마켓 ────────────────────────────────────────────────────────────
+    // 내 커스텀 테마를 마켓에 올린다. 올린 것(publication)은 테마와 다른 id 를 가진다
+    'POST /v2/themes/:themeId/publish': ({
+      token,
+      body,
+      params,
+    }: {
+      token: string;
+      body: ThemePublishRequest;
+      params: { themeId: string };
+    }) =>
+      callWithToken<SuccessResponse<ThemePublicationResponse>>({
+        method: 'post',
+        path: `/v2/themes/${params.themeId}/publish`,
+        body,
+        token,
+      }),
+    // 마켓에 올라온 테마. query 가 있으면 검색한다
+    'GET /v2/theme-publications': ({ token, query }: { token: string; query?: { cursor?: string; query?: string } }) =>
+      callWithToken<SuccessResponse<CursorPageThemePublicationResponse>>({
+        method: 'get',
+        path: `/v2/theme-publications${toQueryString(query)}`,
+        token,
+      }),
+    // 내가 올린 테마
+    'GET /v2/theme-publications/me': ({ token }: { token: string }) =>
+      callWithToken<SuccessResponse<ThemePublicationResponse[]>>({
+        method: 'get',
+        path: `/v2/theme-publications/me`,
+        token,
+      }),
+    // 친구가 올린 테마
+    'GET /v2/theme-publications/friends': ({ token, query }: { token: string; query?: { cursor?: string } }) =>
+      callWithToken<SuccessResponse<CursorPageThemePublicationResponse>>({
+        method: 'get',
+        path: `/v2/theme-publications/friends${toQueryString(query)}`,
+        token,
+      }),
+    'GET /v2/theme-publications/:publicationId': ({
+      token,
+      params,
+    }: {
+      token: string;
+      params: { publicationId: string };
+    }) =>
+      callWithToken<SuccessResponse<ThemePublicationResponse>>({
+        method: 'get',
+        path: `/v2/theme-publications/${params.publicationId}`,
+        token,
+      }),
+    // 마켓에서 내린다. 응답 본문은 없다
+    'DELETE /v2/theme-publications/:publicationId': ({
+      token,
+      params,
+    }: {
+      token: string;
+      params: { publicationId: string };
+    }) =>
+      callWithToken<SuccessResponse<never>>({
+        method: 'delete',
+        path: `/v2/theme-publications/${params.publicationId}`,
+        token,
+      }),
+    // 올라온 테마를 내 테마로 담는다. 바뀐 내 테마 목록이 온다
+    'POST /v2/theme-publications/:publicationId/download': ({
+      token,
+      params,
+    }: {
+      token: string;
+      params: { publicationId: string };
+    }) =>
+      callWithToken<SuccessResponse<ThemeResponse[]>>({
+        method: 'post',
+        path: `/v2/theme-publications/${params.publicationId}/download`,
+        token,
+      }),
+
     // ── 친구 ─────────────────────────────────────────────────────────────────
     'GET /v2/friends': ({ token, query }: { token: string; query: { state: FriendState } }) =>
       callWithToken<SuccessResponse<FriendResponse[]>>({
