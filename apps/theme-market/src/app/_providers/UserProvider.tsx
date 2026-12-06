@@ -43,6 +43,12 @@ export const UserStoreProvider = ({
     ref.current = createUserStore({ user, credentials });
   }
 
+  // router.refresh() 로 서버가 다시 그리면 새 user · credentials 가 온다 (토큰을 다시 받은 뒤 등).
+  // store 는 처음 한 번만 만드므로 바뀐 값을 넣어 준다
+  useEffect(() => {
+    ref.current!.setState({ user, credentials });
+  }, [user, credentials]);
+
   useEffect(() => {
     const store = ref.current!;
 
