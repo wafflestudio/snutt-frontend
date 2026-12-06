@@ -8,11 +8,14 @@ import { ThemeDetail } from "@/app/_pages/BottomSheet/ThemeDetail";
 
 import { useModalStore } from "@/app/_providers/ModalProvider";
 import { useThemeStore } from "@/app/_providers/ThemeProvider";
-import { useUserStore } from "@/app/_providers/UserProvider";
+import {
+  useAuthorizedRequest,
+  useUserStore,
+} from "@/app/_providers/UserProvider";
 
 import { themeService } from "@/services/ThemeService";
 
-import { ApiError } from "@/entities/Error";
+import { getErrorMessage } from "@/entities/Error";
 
 export default function MainBottomSheet() {
   const router = useRouter();
@@ -22,11 +25,12 @@ export default function MainBottomSheet() {
   const [publishName, setPublishName] = useState<string>("");
 
   const { theme, setTheme } = useThemeStore((state) => state);
-  const { accessToken, user } = useUserStore((state) => state);
+  const user = useUserStore((state) => state.user);
+  const request = useAuthorizedRequest();
   const { setModal } = useModalStore((state) => state);
 
-  const isPublished = theme?.status === "PUBLISHED";
-  const isMyTheme = theme?.userId == user.id;
+  const isPublished = !!theme?.publishInfo;
+  const isMyTheme = !!user && theme?.publishInfo?.authorId === user.id;
 
   useEffect(() => {
     setPublishName(theme?.name || "");
@@ -46,7 +50,8 @@ export default function MainBottomSheet() {
   };
 
   const unpublishTheme = async () => {
-    if (!theme) return;
+    const publicationId = theme?.publishInfo?.publicationId;
+    if (publicationId === undefined) return;
 
     setModal({
       isOpen: true,
@@ -54,7 +59,9 @@ export default function MainBottomSheet() {
       description: `'${publishName}' 테마를\n내리시겠습니까?`,
       onConfirm: async () => {
         try {
-          await themeService.unpublishTheme(theme.id, accessToken);
+          await request((credentials) =>
+            themeService.unpublishTheme(publicationId, credentials)
+          );
           setModal({
             isOpen: true,
             type: "ALERT",
@@ -65,20 +72,19 @@ export default function MainBottomSheet() {
             },
           });
         } catch (e) {
-          if ((e as Error).name === "API_ERROR") {
-            setModal({
-              isOpen: true,
-              type: "ALERT",
-              description: (e as ApiError).displayMessage,
-            });
-          }
+          setModal({
+            isOpen: true,
+            type: "ALERT",
+            description: getErrorMessage(e),
+          });
         }
       },
     });
   };
 
   const publishTheme = async () => {
-    if (!theme) return;
+    const themeId = theme?.themeId;
+    if (themeId === undefined) return;
 
     setModal({
       isOpen: true,
@@ -86,11 +92,13 @@ export default function MainBottomSheet() {
       description: `'${publishName}' 테마를\n등록하시겠습니까?`,
       onConfirm: async () => {
         try {
-          await themeService.publishTheme(
-            theme.id,
-            publishName,
-            isAnonymous,
-            accessToken
+          await request((credentials) =>
+            themeService.publishTheme(
+              themeId,
+              publishName,
+              isAnonymous,
+              credentials
+            )
           );
           setModal({
             isOpen: true,
@@ -102,20 +110,19 @@ export default function MainBottomSheet() {
             },
           });
         } catch (e) {
-          if ((e as Error).name === "API_ERROR") {
-            setModal({
-              isOpen: true,
-              type: "ALERT",
-              description: (e as ApiError).displayMessage,
-            });
-          }
+          setModal({
+            isOpen: true,
+            type: "ALERT",
+            description: getErrorMessage(e),
+          });
         }
       },
     });
   };
 
   const downloadTheme = async () => {
-    if (!theme) return;
+    const publicationId = theme?.publishInfo?.publicationId;
+    if (publicationId === undefined) return;
 
     setModal({
       isOpen: true,
@@ -123,7 +130,9 @@ export default function MainBottomSheet() {
       description: `해당 테마를 다운로드 하시겠습니까?`,
       onConfirm: async () => {
         try {
-          await themeService.downloadTheme(theme.id, theme.name, accessToken);
+          await request((credentials) =>
+            themeService.downloadTheme(publicationId, credentials)
+          );
           setModal({
             isOpen: true,
             type: "ALERT",
@@ -134,13 +143,11 @@ export default function MainBottomSheet() {
             },
           });
         } catch (e) {
-          if ((e as Error).name === "API_ERROR") {
-            setModal({
-              isOpen: true,
-              type: "ALERT",
-              description: (e as ApiError).displayMessage,
-            });
-          }
+          setModal({
+            isOpen: true,
+            type: "ALERT",
+            description: getErrorMessage(e),
+          });
         }
       },
     });

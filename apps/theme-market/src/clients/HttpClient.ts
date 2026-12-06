@@ -1,96 +1,89 @@
-import { ApiError } from "@/entities/Error";
-import { channel } from "diagnostics_channel";
+import { implSnuttV2Api, type SnuttV2Api } from "@sf/snutt-api";
 
-type HttpClient = {
-  get: <T = unknown>(url: string, accessToken?: string) => Promise<T>;
-  post: <T = unknown, B = unknown>(
-    url: string,
-    body?: B,
-    accessToken?: string
-  ) => Promise<T>;
-  delete: <T = unknown>(url: string, accessToken?: string) => Promise<T>;
-};
+import { Credentials } from "@/entities/Credentials";
+import { ApiError } from "@/entities/Error";
 
 const baseUrl =
   process.env.SERVER_SIDE_API_URL || process.env.NEXT_PUBLIC_API_URL;
-const apiKey = process.env.NEXT_PUBLIC_API_KEY || "";
 
-const BASE_HEADER = {
-  "content-type": "application/json;charset=UTF-8",
-  "x-access-apikey": apiKey,
+/** 응답 본문. 게이트웨이의 502 HTML 처럼 JSON 이 아니면 null 로 둔다 */
+const parseBody = (text: string): unknown => {
+  try {
+    return text ? JSON.parse(text) : null;
+  } catch {
+    return null;
+  }
 };
 
-export const ACCESS_TOKEN_KEY = "x-access-token";
+const toApiError = (status: number, data: unknown) => {
+  const problem = (data && typeof data === "object" ? data : {}) as Record<
+    string,
+    unknown
+  >;
+  const text = (value: unknown) => (typeof value === "string" ? value : null);
 
-export const httpClient: HttpClient = {
-  get: async (url, accessToken) => {
-    const headers = {
-      ...BASE_HEADER,
-      ...(accessToken ? { [ACCESS_TOKEN_KEY]: accessToken } : {}),
-    };
+  return new ApiError(
+    status,
+    text(problem.type),
+    text(problem.title) ?? `요청 실패 (${status})`,
+    text(problem.detail)
+  );
+};
 
-    const response = await fetch(baseUrl + url, {
-      headers,
-      cache: "no-store",
-    });
+const createApi = ({ osType, clientKey }: Credentials) =>
+  implSnuttV2Api({
+    osType,
+    clientKey,
+    httpClient: {
+      call: async ({ method, path, body, headers }) => {
+        const response = await fetch(baseUrl + path, {
+          method: method.toUpperCase(),
+          headers,
+          body: body && JSON.stringify(body),
+          cache: "no-store",
+        });
+        const text = await response.text();
 
-    const data = await response.json().catch(() => null);
+        return { status: response.status, data: parseBody(text) };
+      },
+    },
+  });
 
-    if (response.ok) return data;
-    else {
-      const error = new Error() as ApiError;
-      error.name = "API_ERROR";
-      error.displayMessage = data.displayMessage;
-      error.message = data.message;
-      error.errCode = data.errCode;
-      throw error;
-    }
-  },
-  post: async (url, body, accessToken) => {
-    const headers = {
-      ...BASE_HEADER,
-      ...(accessToken ? { [ACCESS_TOKEN_KEY]: accessToken } : {}),
-    };
+type Endpoint = keyof SnuttV2Api;
 
-    const response = await fetch(baseUrl + url, {
-      method: "POST",
-      body: JSON.stringify(body),
-      headers,
-    });
-    const data = await response.json().catch(() => null);
+/** 엔드포인트 인자에서 토큰을 뺀 것. 토큰은 callApi 가 넣는다 */
+type Input<E extends Endpoint> = Parameters<SnuttV2Api[E]> extends [
+  infer A,
+  ...unknown[],
+]
+  ? Omit<A, "token">
+  : object;
 
-    if (response.ok) return data;
-    else {
-      const error = new Error() as ApiError;
-      error.name = "API_ERROR";
-      error.displayMessage = data.displayMessage;
-      error.message = data.message;
-      error.errCode = data.errCode;
-      throw error;
-    }
-  },
-  delete: async (url, accessToken) => {
-    const headers = {
-      ...BASE_HEADER,
-      ...(accessToken ? { [ACCESS_TOKEN_KEY]: accessToken } : {}),
-    };
+type Output<E extends Endpoint> = Extract<
+  Awaited<ReturnType<SnuttV2Api[E]>>,
+  { status: 200 }
+>["data"];
 
-    const response = await fetch(baseUrl + url, {
-      headers,
-      method: "DELETE",
-      cache: "no-store",
-    });
+/**
+ * v2 엔드포인트를 부른다. 2xx 가 아니면 ApiError 를 던진다.
+ * 401 이면 access token 을 다시 받아야 한다. 서버 컴포넌트는 withSession, 클라이언트는 useAuthorizedRequest 가 처리한다.
+ * `callApi(credentials, "GET /v2/themes/:themeId", { params: { themeId } })`
+ */
+export const callApi = async <E extends Endpoint>(
+  credentials: Credentials,
+  endpoint: E,
+  ...[input]: keyof Input<E> extends never ? [] : [Input<E>]
+): Promise<Output<E>> => {
+  const call = createApi(credentials)[endpoint] as (
+    args: object
+  ) => Promise<{ status: number; data: unknown }>;
 
-    const data = await response.json().catch(() => null);
+  const { status, data } = await call({
+    ...input,
+    token: credentials.accessToken,
+  });
 
-    if (response.ok) return data;
-    else {
-      const error = new Error() as ApiError;
-      error.name = "API_ERROR";
-      error.displayMessage = data.displayMessage;
-      error.message = data.message;
-      error.errCode = data.errCode;
-      throw error;
-    }
-  },
+  if (status < 200 || status >= 300) throw toApiError(status, data);
+
+  return data as Output<E>;
 };

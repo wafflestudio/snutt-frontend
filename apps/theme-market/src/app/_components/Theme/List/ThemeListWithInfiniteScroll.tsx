@@ -1,37 +1,52 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 import { ThemeInfo } from "@/app/_components/Theme/Info";
+import { useAuthorizedRequest } from "@/app/_providers/UserProvider";
 import { Theme } from "@/entities/Theme";
+import { themeService, ThemeListType } from "@/services/ThemeService";
 
 import styles from "./index.module.css";
 
 interface Props {
+  type: ThemeListType;
   defaultThemes: Theme[];
-  getMoreThemes: (page: number) => Promise<Theme[]>;
+  /** 다음 페이지 cursor. 마지막 페이지면 null */
+  defaultCursor: string | null;
 }
 
-const DEFAULT_PAGE = 2;
-
 export const ThemeListWithInifiniteScorll = ({
+  type,
   defaultThemes,
-  getMoreThemes,
+  defaultCursor,
 }: Props) => {
   const [themes, setThemes] = useState<Theme[]>(defaultThemes);
-  const [page, setPage] = useState<number>(DEFAULT_PAGE);
+  const [cursor, setCursor] = useState<string | null>(defaultCursor);
+  const isLoading = useRef(false);
 
+  const request = useAuthorizedRequest();
   const { ref, inView } = useInView();
 
   const loadThemes = useCallback(async () => {
-    const themes = await getMoreThemes(page);
+    if (cursor === null || isLoading.current) return;
 
-    if (themes.length === 0) return;
+    isLoading.current = true;
+    try {
+      const page = await request((credentials) =>
+        themeService.getThemes(type, cursor, credentials)
+      );
 
-    setThemes((prev) => [...prev, ...themes]);
-    setPage((prev) => prev + 1);
-  }, [page, getMoreThemes]);
+      setThemes((prev) => [...prev, ...page.content]);
+      setCursor(page.cursor);
+    } catch {
+      // 실패하면 더 불러오지 않는다
+      setCursor(null);
+    } finally {
+      isLoading.current = false;
+    }
+  }, [cursor, type, request]);
 
   useEffect(() => {
     if (inView) loadThemes();
@@ -41,7 +56,9 @@ export const ThemeListWithInifiniteScorll = ({
     <>
       <div className={styles.wrapper}>
         {themes.map((theme) => {
-          return <ThemeInfo key={theme.id} theme={theme} />;
+          return (
+            <ThemeInfo key={theme.publishInfo?.publicationId} theme={theme} />
+          );
         })}
       </div>
       <div ref={ref} />

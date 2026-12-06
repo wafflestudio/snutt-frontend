@@ -1,7 +1,5 @@
 export type User = {
-  id: string;
-  email: string;
-  localId: string;
+  id: number;
   nickname: {
     nickname: string;
     tag: string;
