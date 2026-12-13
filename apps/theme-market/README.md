@@ -27,8 +27,6 @@ yarn dev
 | 쿠키 | 값 | 설명 |
 | --- | --- | --- |
 | `x-access-token` | v2 access token (JWT) | `Authorization: Bearer` 로 보낸다. 2시간 짜리라 만료되면 아래 갱신 흐름을 탄다. **v1 토큰이 아니다** |
-| `x-os-type` | `ios` \| `android` | v2 의 `x-os-type` 헤더로 보낸다. 없거나 다른 값이면 `ios` 로 본다 |
-| `x-client-key` | 앱의 client key | v2 의 `x-client-key` 헤더로 보낸다. `x-os-type` 과 짝이 맞아야 한다 (안 맞으면 403 `wrong-api-key`) |
 | `theme` | `light` \| `dark` | 기존과 같다 |
 
 ### 2. 웹 → 앱 메시지

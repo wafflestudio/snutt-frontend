@@ -30,9 +30,12 @@ const toApiError = (status: number, data: unknown) => {
   );
 };
 
-const createApi = ({ osType, clientKey }: Credentials) =>
+/** 테마 마켓은 웹 클라이언트로 부른다. client key 는 배포할 때 .env 에 넣는다 */
+const clientKey = process.env.NEXT_PUBLIC_CLIENT_KEY ?? "";
+
+const createApi = () =>
   implSnuttV2Api({
-    osType,
+    osType: "web",
     clientKey,
     httpClient: {
       call: async ({ method, path, body, headers }) => {
@@ -74,7 +77,7 @@ export const callApi = async <E extends Endpoint>(
   endpoint: E,
   ...[input]: keyof Input<E> extends never ? [] : [Input<E>]
 ): Promise<Output<E>> => {
-  const call = createApi(credentials)[endpoint] as (
+  const call = createApi()[endpoint] as (
     args: object
   ) => Promise<{ status: number; data: unknown }>;
 

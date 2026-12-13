@@ -1,8 +1,4 @@
-export type OsType = "ios" | "android";
-
-/** v2 API 를 부를 때 필요한 값. 앱이 쿠키로 넣어 준다 (README 의 "앱과 주고받는 것") */
+/** 사용자마다 다른 v2 인증 값. 앱이 쿠키로 넣어 준다 (README 의 "앱과 주고받는 것") */
 export type Credentials = {
   accessToken: string;
-  osType: OsType;
-  clientKey: string;
 };
