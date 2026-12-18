@@ -1,4 +1,4 @@
 {
   "extends": "@tsconfig/react-native/tsconfig.json",
-  "compilerOptions": { "noUncheckedIndexedAccess": true, "ignoreDeprecations": "5.0" }
+  "compilerOptions": { "noUncheckedIndexedAccess": true }
 }
