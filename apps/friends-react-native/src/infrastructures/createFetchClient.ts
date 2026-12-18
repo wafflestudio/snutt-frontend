@@ -2,14 +2,14 @@ import { ApiClient } from '../clients/apiClient';
 
 /**
  * v2 API 클라이언트. 인증 헤더:
- * - `Authorization: Bearer <accessToken>`
- * - `x-os-type: web` (고정 — dev 서버에서 web 키로만 동작 확인)
- * - `x-client-key: <clientKey>`
+ * - `Authorization: Bearer <accessToken>` (native prop `x-access-token`)
+ * - `x-os-type: <osType>` (native prop `x-os-type`)
+ * - `x-client-key: <clientKey>` (native prop `x-access-apikey`)
  */
-export const createFetchClient = (baseUrl: string, token: string, clientKey: string): ApiClient => {
+export const createFetchClient = (baseUrl: string, token: string, clientKey: string, osType: string): ApiClient => {
   const headers = {
     Authorization: `Bearer ${token}`,
-    'x-os-type': 'web',
+    'x-os-type': osType,
     'x-client-key': clientKey,
     'Content-Type': 'application/json',
   } as const;

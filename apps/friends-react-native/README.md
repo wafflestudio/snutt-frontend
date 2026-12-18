@@ -20,10 +20,7 @@
 ```env
 API_URL=https://snutt-api-dev.wafflestudio.com
 ASSET_URL=http://localhost:8082
-CLIENT_KEY=<web client key>
 ```
-
-`CLIENT_KEY` 는 v2 API 에 필요한 클라이언트 키입니다. 실제 값은 팀 내부에서 공유합니다. 설정하지 않으면 API 요청이 403 으로 실패합니다.
 
 그런 다음 터미널 두 개를 열어 각각 js번들과 에셋 서빙 서버를 시작합니다.
 
