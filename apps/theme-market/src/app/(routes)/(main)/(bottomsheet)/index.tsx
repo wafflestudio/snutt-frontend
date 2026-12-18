@@ -8,10 +8,7 @@ import { ThemeDetail } from "@/app/_pages/BottomSheet/ThemeDetail";
 
 import { useModalStore } from "@/app/_providers/ModalProvider";
 import { useThemeStore } from "@/app/_providers/ThemeProvider";
-import {
-  useAuthorizedRequest,
-  useUserStore,
-} from "@/app/_providers/UserProvider";
+import { useAuthorizedRequest } from "@/app/_providers/UserProvider";
 
 import { themeService } from "@/services/ThemeService";
 
@@ -25,12 +22,11 @@ export default function MainBottomSheet() {
   const [publishName, setPublishName] = useState<string>("");
 
   const { theme, setTheme } = useThemeStore((state) => state);
-  const user = useUserStore((state) => state.user);
   const request = useAuthorizedRequest();
   const { setModal } = useModalStore((state) => state);
 
   const isPublished = !!theme?.publishInfo;
-  const isMyTheme = !!user && theme?.publishInfo?.authorId === user.id;
+  const isMyTheme = !!theme?.publishInfo?.isMine;
 
   useEffect(() => {
     setPublishName(theme?.name || "");

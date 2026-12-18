@@ -18,7 +18,8 @@ export type ThemeColorInfo = {
 export type ThemePublishInfo = {
   publicationId: number;
   publishName: string;
-  authorId: number | null;
+  /** 내가 올린 게시물인지. 익명 게시물은 작성자 id 가 오지 않아 서버의 isMine 으로 본다 */
+  isMine: boolean;
   authorName: string;
   downloads: number;
 };

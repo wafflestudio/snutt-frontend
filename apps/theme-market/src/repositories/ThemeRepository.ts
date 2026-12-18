@@ -17,11 +17,6 @@ type ThemeRepository = {
   }: {
     credentials: Credentials;
   }) => Promise<SnuttV2.ThemeResponse[]>;
-  getMyPublications: ({
-    credentials,
-  }: {
-    credentials: Credentials;
-  }) => Promise<SnuttV2.ThemePublicationResponse[]>;
   getPublications: ({
     cursor,
     credentials,
@@ -71,9 +66,6 @@ export const themeRepositry: ThemeRepository = {
   },
   getMyThemes: async ({ credentials }) => {
     return await callApi(credentials, "GET /v2/themes");
-  },
-  getMyPublications: async ({ credentials }) => {
-    return await callApi(credentials, "GET /v2/theme-publications/me");
   },
   getPublications: async ({ cursor, credentials }) => {
     return await callApi(credentials, "GET /v2/theme-publications", {

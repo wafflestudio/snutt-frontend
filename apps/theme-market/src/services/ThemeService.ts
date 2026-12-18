@@ -42,7 +42,7 @@ const toColors = (colors: SnuttV2.ColorSet[]): ThemeColorInfo[] =>
 const toPublishInfo = (publication: SnuttV2.ThemePublicationResponse) => ({
   publicationId: publication.id,
   publishName: publication.name,
-  authorId: publication.authorId ?? null,
+  isMine: publication.isMine,
   authorName: publication.authorAnonymous
     ? "익명"
     : publication.authorNickname ?? "",
@@ -81,7 +81,7 @@ export const themeService: ThemeService = {
     cursor: string | undefined,
     credentials: Credentials
   ) => {
-    // v2 에는 Best 목록이 따로 없어 마켓 전체 목록(서버 기본 정렬)을 보여준다. 정렬 기준은 서버와 확인해야 한다
+    // v2 에는 Best 목록이 따로 없어 마켓 전체 목록을 보여준다. 서버가 다운로드 수가 많은 순으로 준다 (dev 서버 확인)
     const page =
       type === "BEST"
         ? await themeRepositry.getPublications({ cursor, credentials })
@@ -90,27 +90,18 @@ export const themeService: ThemeService = {
     return fromPage(page);
   },
   getMyThemes: async (credentials: Credentials) => {
-    const [themes, publications] = await Promise.all([
-      themeRepositry.getMyThemes({ credentials }),
-      themeRepositry.getMyPublications({ credentials }),
-    ]);
+    const themes = await themeRepositry.getMyThemes({ credentials });
 
-    // 내가 만든 테마만 올릴 수 있다. 올린 테마는 publicationId 로 내가 올린 것과 잇는다
+    // 내가 만든 테마만 올릴 수 있다. 올려 둔 테마는 서버가 그 게시물을 publication 으로 준다 (내리면 오지 않는다)
     return themes
       .filter((theme) => theme.kind === "CUSTOM")
-      .map((theme) => {
-        const publication = publications.find(
-          (publication) =>
-            publication.id === theme.publicationId && publication.listed
-        );
-
-        return {
-          themeId: theme.id,
-          name: theme.name,
-          colors: toColors(theme.colors),
-          publishInfo: publication ? toPublishInfo(publication) : undefined,
-        };
-      });
+      .map((theme) => ({
+        themeId: theme.id,
+        name: theme.name,
+        colors: toColors(theme.colors),
+        publishInfo:
+          theme.publication?.listed ? toPublishInfo(theme.publication) : undefined,
+      }));
   },
   publishTheme: async (
     themeId: number,
