@@ -7,7 +7,10 @@ import { useLocalLogin } from '@/api/auth';
 import { getFailureMessage } from '@/api/errors';
 import { Button } from '@/shared/ui/Button';
 import { TextField } from '@/shared/ui/TextField';
+import { Toast } from '@/shared/ui/Toast';
 import { AuthPage, FormError } from './AuthPage';
+import { FindIdDialog } from './FindIdDialog';
+import { ResetPasswordDialog } from './ResetPasswordDialog';
 
 type LoginFormProps = {
   /**
@@ -17,10 +20,13 @@ type LoginFormProps = {
   next?: string;
 };
 
-/** 아이디 로그인. 로그인하면 RedirectIfSignedIn 이 돌아갈 곳으로 보낸다. 소셜 로그인은 3-2, 비밀번호 찾기는 3-3 */
+/** 아이디 로그인. 로그인하면 RedirectIfSignedIn 이 돌아갈 곳으로 보낸다. 소셜 로그인은 3-2 */
 export function LoginForm({ next: nextProp }: LoginFormProps = {}) {
   const [localId, setLocalId] = useState('');
   const [password, setPassword] = useState('');
+  const [findIdOpen, setFindIdOpen] = useState(false);
+  const [resetPasswordOpen, setResetPasswordOpen] = useState(false);
+  const [resetDoneToast, setResetDoneToast] = useState(false);
   const login = useLocalLogin();
   const searchParams = useSearchParams();
   // prop 으로 받은 next 가 우선. 없으면 ?next 쿼리에서 읽는다
@@ -57,12 +63,43 @@ export function LoginForm({ next: nextProp }: LoginFormProps = {}) {
           로그인
         </Button>
       </form>
+
+      {/* 아이디 찾기 / 비밀번호 재설정 링크 */}
+      <div className="flex justify-center gap-4 text-13-regular text-alternative">
+        <button
+          type="button"
+          className="underline hover:text-plain"
+          onClick={() => setFindIdOpen(true)}
+        >
+          아이디 찾기
+        </button>
+        <button
+          type="button"
+          className="underline hover:text-plain"
+          onClick={() => setResetPasswordOpen(true)}
+        >
+          비밀번호 재설정
+        </button>
+      </div>
+
       <p className="text-center text-13-regular text-alternative">
         계정이 없나요?{' '}
         <Link href={registerHref} className="text-plain underline">
           회원가입
         </Link>
       </p>
+
+      <FindIdDialog open={findIdOpen} onOpenChange={setFindIdOpen} />
+      <ResetPasswordDialog
+        open={resetPasswordOpen}
+        onOpenChange={setResetPasswordOpen}
+        onDone={() => setResetDoneToast(true)}
+      />
+      <Toast
+        open={resetDoneToast}
+        onOpenChange={setResetDoneToast}
+        message="비밀번호가 재설정되었습니다. 새 비밀번호로 로그인해 주세요."
+      />
     </AuthPage>
   );
 }

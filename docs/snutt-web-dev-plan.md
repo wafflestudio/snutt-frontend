@@ -144,6 +144,8 @@ dev 서버 OpenAPI 명세(`https://snutt-api-dev.wafflestudio.com/v3/api-docs`)�
 | 빈자리 알림 등록 여부 | `GET /v2/vacancy-notifications/lectures/{lectureId}/state` | |
 | 로그인/회원가입 | `POST /v2/auth/login`, `/v2/auth/login/{provider}`, `/v2/auth/register` | 가입 시 `email` 필수 (2026-11-28 명세부터. 그 전에는 선택). 로그인 실패는 403 `password-mismatch` · `unregistered-local-id`, 가입 실패는 400 `invalid-password`(영문 · 숫자를 포함한 6~20자) · 409 `duplicate-local-id`. 서버 문구를 그대로 보여 준다 (dev 서버 확인) |
 | 토큰 갱신 · 로그아웃 | `POST /v2/auth/refresh`, `POST /v2/auth/logout` | access token 은 2시간 JWT. refresh token 은 갱신할 때마다 새것으로 바뀌고 쓴 것은 401 `invalid-refresh-token`. 로그아웃은 refresh token 만 폐기하고 access token 은 만료까지 남는다 (dev 서버 확인) |
+| 비밀번호 재설정 | `POST /v2/auth/password/reset/request`, `/v2/auth/password/reset/verify`, `/v2/auth/password/reset/confirm` | request: 아이디 → 가린 이메일 반환 + 코드 전송. verify: 코드 → resetToken. confirm: resetToken + 새 비밀번호 → 완료. v1 과 달리 request 한 번에 이메일 확인 + 코드 전송이 같이 된다 (3-3) |
+| 아이디 찾기 | `POST /v2/auth/id/find` | 이메일 → 아이디 전송. 가입되지 않은 이메일도 같은 응답을 보낼 수 있다 (3-3) |
 | 내 정보 | `GET, PATCH, DELETE /v2/users/me` | 응답에 아이디 `localId` 가 있다 (2026-12-18 명세부터. 그 전에는 없어서 9-3 에서 아이디 줄을 뺐다). 명세상 null 일 수 있다. PATCH 는 닉네임만 바꾸고 서버가 태그를 다시 붙인다 |
 | 소셜 연동/해제 | `POST, DELETE /v2/users/me/social/{provider}` | |
 | 비밀번호 | `POST, PATCH /v2/users/me/password` | PATCH(변경)는 새 토큰을 준다. 받은 토큰을 저장한다 (9-3) |
@@ -329,7 +331,7 @@ PR 단위로 나눴다. 기획 스펙 순서에서 바꾼 점:
 | | 2-3 | Base UI 기반 오버레이: ConfirmDialog(확인 팝업), Dialog(큰 모달), Menu(··· 같은 동작 목록), Select, ColorSelect(`색상1~9`). Toast 는 10-17 완료 영역 `관심강좌 추가` 에 생겨 `shared/ui/Toast` 로 만들었다 | | ✅ #252 |
 | **3. 인증** | 3-1 | 로컬 로그인, 회원가입, AuthGuard, 토큰 관리(401 이면 한 번 갱신해 다시 보냄), 좌측 바 더보기의 로그아웃. 화면은 디자인 문의 4-12 | | ✅ #261 |
 | | 3-2 | 소셜 로그인 (Google / Facebook / Kakao). 신규 Figma 에 버튼 디자인이 없다 (디자인 문의 4-12). 앱 키는 snutt-webclient `.env.dev` · `.env.prod` 의 `VITE_FACEBOOK_APP_ID` · `VITE_GOOGLE_APP_ID` · `VITE_KAKAO_APP_ID`. v1 은 SDK 팝업으로 provider access token 을 받아 서버에 보내는 방식이라 리다이렉트 URL 이 없다(v2 는 `POST /v2/auth/login/{provider}`). snutt-web 의 origin(`localhost:3000`, 배포 도메인)이 각 콘솔에 등록되어 있는지, Kakao 새 SDK 에서 팝업 로그인을 쓸 수 있는지 확인 필요 | |  |
-| | 3-3 | 비밀번호 재설정 (이메일 인증) | |  |
+| | 3-3 | 비밀번호 재설정 (이메일 인증) · 아이디 찾기. v2 흐름: `POST /v2/auth/password/reset/request`(아이디 → 가린 이메일 반환 + 코드 전송) → `verify`(코드 → resetToken) → `confirm`(새 비밀번호). 아이디 찾기: `POST /v2/auth/id/find`(이메일 → 전송). 로그인 화면에 `아이디 찾기` · `비밀번호 재설정` 버튼 추가. Figma 완료 영역에 화면 없어 예전 웹 디자인 흐름을 현재 토큰·공용 컴포넌트로 구현 (디자인 문의 4-12 항목 3). `@sf/snutt-api` v2 에 엔드포인트 4개 추가. | | ✅ #310 |
 | **4. 메인 뼈대** | 4-1 | AppShell: 좌측 바(Figma `LNB`: 검색 · 강의평 · 친구 시간표 · 더보기 · 테마 전환), 헤더(직접 추가 · 시간표 비교), 접을 수 있는 패널(push), `MainView` 상태 + URL 동기화. 강의평은 8-6 에서 `/reviews` 로, 더보기는 9-3 에서 목록 패널 자리의 더보기 패널(`panel=more`)로 바뀜 | 패널 열림/접힘, 상세, 직접 추가, 비교가 빈 화면으로 전환됨 | ✅ #251 |
 | | 4-2 | **TimetableGrid** (Figma `course`, 요일·시간 자동 범위, 블록에 강의명 + 장소, 모드 구조) | readonly 모드로 실데이터 렌더링 (실데이터 연결은 1-2 이후) | ✅ #250 |
 | | 4-3 | 시간표 탭 CRUD (기본 시간표 체크 표시, 학점), 패널 상단 학기 드롭다운 (Figma `연도 선택`, 여름·겨울 포함), 헤더 ··· 메뉴 (이름 변경 · 기본 지정/해제 · 삭제), 비교할 시간표 고르기. 1-2 전까지 예시 데이터(`features/main/sample-data.ts`)를 메모리에서 고친다 | | ✅ #253 |
