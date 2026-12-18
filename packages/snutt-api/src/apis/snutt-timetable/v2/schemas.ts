@@ -1,6 +1,6 @@
 // 자동 생성 파일. 직접 수정하지 않는다. (yarn generate:snutt-timetable)
 // 출처: https://snutt-api-dev.wafflestudio.com/v3/api-docs/v2
-import { Int64, Int32, Double, LocalDate } from '../types';
+import { Int64, Int32, Double } from '../types';
 
 export type TimetableModifyThemeRequest = { themeId: Int64 };
 
@@ -104,18 +104,6 @@ export type CustomTimetableLectureAddRequest = {
 
 export type ThemeAddRequest = { name: string; colors: ColorSet[] };
 
-export type ThemeResponse = {
-  id: Int64;
-  name: string;
-  colors: ColorSet[];
-  kind: 'BUILTIN' | 'CUSTOM' | 'DOWNLOADED';
-  builtinCode?: string | null;
-  publicationId?: Int64 | null;
-  isDefault: boolean;
-};
-
-export type ThemePublishRequest = { name: string; authorAnonymous: boolean };
-
 export type ThemePublicationResponse = {
   id: Int64;
   name: string;
@@ -125,7 +113,21 @@ export type ThemePublicationResponse = {
   authorAnonymous: boolean;
   listed: boolean;
   downloadCount: Int64;
+  isMine: boolean;
 };
+
+export type ThemeResponse = {
+  id: Int64;
+  name: string;
+  colors: ColorSet[];
+  kind: 'BUILTIN' | 'CUSTOM' | 'DOWNLOADED';
+  builtinCode?: string | null;
+  publicationId?: Int64 | null;
+  isDefault: boolean;
+  publication?: ThemePublicationResponse;
+};
+
+export type ThemePublishRequest = { name: string; authorAnonymous: boolean };
 
 export type EvaluationWriteRequestBody = {
   content: string;
@@ -256,9 +258,11 @@ export type DiaryTargetLectureResponse = {
   classPlaceAndTimes: ClassPlaceAndTime[];
 };
 
-export type RegisterLocalRequest = { localId: string; password: string; email: string };
+export type LegacyTokenExchangeRequest = { legacyToken: string };
 
 export type TokenResponse = { userId: Int64; accessToken: string; refreshToken: string };
+
+export type RegisterLocalRequest = { localId: string; password: string; email: string };
 
 export type RefreshRequest = { refreshToken: string };
 
@@ -280,93 +284,11 @@ export type SocialLoginRequest = { token: string };
 
 export type FindIdRequest = { email: string };
 
-export type AdminPopupWriteRequest = {
-  popupKey: string;
-  imageOriginUri: string;
-  linkUrl?: string | null;
-  hiddenDays?: Int32 | null;
-};
-
-export type AdminPopupResponse = {
-  id: Int64;
-  popupKey: string;
-  imageOriginUri: string;
-  linkUrl?: string | null;
-  hiddenDays?: Int32 | null;
-  createdAt: Int64;
-  updatedAt: Int64;
-};
-
-export type InsertNotificationRequest = {
-  userId?: Int64 | null;
-  title: string;
-  titleEn?: string | null;
-  message: string;
-  messageEn?: string | null;
-  type: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-  deeplink?: string | null;
-  sendPush: boolean;
-};
-
-export type FileUploadUri = { uploadUri: string; fileOriginUri: string; fileUri: string };
-
-export type AdminDiaryQuestionWriteRequest = {
-  question: string;
-  shortQuestion: string;
-  answers: string[];
-  shortAnswers: string[];
-  targetDailyClassTypes: string[];
-};
-
-export type AdminConfigWriteRequest = {
-  value: JsonNode;
-  osType: 'ios' | 'android' | 'web' | 'unknown';
-  minVersion?: string | null;
-  maxVersion?: string | null;
-};
-
-export type JsonNode = {
-  empty: boolean;
-  array: boolean;
-  null: boolean;
-  object: boolean;
-  float: boolean;
-  number: boolean;
-  nodeType: 'ARRAY' | 'BINARY' | 'BOOLEAN' | 'MISSING' | 'NULL' | 'NUMBER' | 'OBJECT' | 'POJO' | 'STRING';
-  string: boolean;
-  integralNumber: boolean;
-  missingNode: boolean;
-  valueNode: boolean;
-  container: boolean;
-  pojo: boolean;
-  floatingPointNumber: boolean;
-  short: boolean;
-  int: boolean;
-  long: boolean;
-  double: boolean;
-  bigDecimal: boolean;
-  bigInteger: boolean;
-  textual: boolean;
-  boolean: boolean;
-  binary: boolean;
-  embeddedValue: boolean;
-};
-
-export type AdminConfigResponse = {
-  id: Int64;
-  name: string;
-  osType: 'ios' | 'android' | 'web' | 'unknown';
-  value: JsonNode;
-  minVersion?: string | null;
-  maxVersion?: string | null;
-  createdAt: Int64;
-  updatedAt: Int64;
-};
-
 export type UpdateUserRequest = { nickname: string };
 
 export type UserResponse = {
   id: Int64;
+  localId?: string | null;
   nickname: string;
   nicknameTag: string;
   email?: string | null;
@@ -400,6 +322,7 @@ export type TimetableLectureModifyRequest = {
   remark?: string | null;
   customColor?: ColorSet;
   paletteIndex?: Int32 | null;
+  legacyColorIndex?: Int32 | null;
   academicYear?: string | null;
   category?: string | null;
   classification?: string | null;
@@ -420,14 +343,6 @@ export type EvaluationUpdateRequestBody = {
   lifeBalance?: Double | null;
   rating?: Double | null;
 };
-
-export type RegistrationDate = {
-  date: LocalDate;
-  vacantSeatRegistrationTimes: RegistrationTimeSlot[];
-  phase: 'CURRENT_STUDENT' | 'FRESHMAN' | 'COURSE_CHANGE';
-};
-
-export type RegistrationTimeSlot = { startMinute: Int32; endMinute: Int32 };
 
 export type VacancyNotificationLectureResponse = {
   id: Int64;
@@ -609,6 +524,8 @@ export type CoursebookResponse = { id: Int64; year: Int32; semester: 1 | 2 | 3 |
 
 export type CoursebookOfficialResponse = { url: string };
 
+export type JsonNode = unknown;
+
 export type BuildingResponse = {
   id: Int64;
   buildingNumber: string;
@@ -622,65 +539,105 @@ export type GeoCoordinate = { latitude: Double; longitude: Double };
 
 export type BookmarkResponse = { year: Int32; semester: 1 | 2 | 3 | 4; lectures: LectureResponse[] };
 
-export type AdminSocialAccountsResponse = {
-  googleEmail?: string | null;
-  kakaoEmail?: string | null;
-  appleEmail?: string | null;
-  facebookName?: string | null;
-};
+export type ProblemType =
+  | '/problems/invalid-parameter'
+  | '/problems/invalid-request-body'
+  | '/problems/invalid-registration-for-previous-semester-course'
+  | '/problems/invalid-nickname'
+  | '/problems/invalid-display-name'
+  | '/problems/cannot-delete-last-timetable'
+  | '/problems/invalid-theme-color-count'
+  | '/problems/not-default-theme'
+  | '/problems/too-many-files'
+  | '/problems/update-app-version'
+  | '/problems/email-already-verified'
+  | '/problems/too-many-verification-code-requests'
+  | '/problems/invalid-verification-code'
+  | '/problems/invalid-password-reset-token'
+  | '/problems/already-local-account'
+  | '/problems/already-social-account'
+  | '/problems/not-published-theme'
+  | '/problems/cannot-delete-published-theme'
+  | '/problems/timetable-lecture-reminder-invalid-time'
+  | '/problems/invalid-diary-question'
+  | '/problems/diary-comment-too-long'
+  | '/problems/evaluation-content-too-short'
+  | '/problems/evaluation-rating-out-of-range'
+  | '/problems/evaluation-report-content-blank'
+  | '/problems/invalid-timetable-title'
+  | '/problems/invalid-class-time'
+  | '/problems/invalid-evaluation-sort'
+  | '/problems/invalid-cursor'
+  | '/problems/diary-submission-too-frequent'
+  | '/problems/social-login-failed'
+  | '/problems/invalid-apple-login-token'
+  | '/problems/expired-access-token'
+  | '/problems/invalid-refresh-token'
+  | '/problems/missing-access-token'
+  | '/problems/not-my-evaluation'
+  | '/problems/wrong-api-key'
+  | '/problems/invalid-access-token'
+  | '/problems/invalid-legacy-token'
+  | '/problems/user-not-admin'
+  | '/problems/unregistered-local-id'
+  | '/problems/password-mismatch'
+  | '/problems/invalid-local-id'
+  | '/problems/invalid-password'
+  | '/problems/duplicate-local-id'
+  | '/problems/duplicate-timetable-title'
+  | '/problems/duplicate-lecture'
+  | '/problems/lecture-semester-mismatch'
+  | '/problems/invalid-timetable-semester'
+  | '/problems/lecture-time-overlap'
+  | '/problems/cannot-reset-custom-lecture'
+  | '/problems/invalid-email'
+  | '/problems/email-not-registered'
+  | '/problems/email-not-verified'
+  | '/problems/timetable-not-found'
+  | '/problems/primary-timetable-not-found'
+  | '/problems/config-not-found'
+  | '/problems/friend-not-found'
+  | '/problems/user-not-found-by-nickname'
+  | '/problems/theme-not-found'
+  | '/problems/evaluation-target-not-found'
+  | '/problems/friend-link-not-found'
+  | '/problems/social-provider-not-attached'
+  | '/problems/diary-question-not-found'
+  | '/problems/diary-daily-class-type-not-found'
+  | '/problems/diary-target-lecture-not-found'
+  | '/problems/diary-submission-not-found'
+  | '/problems/evaluation-not-found'
+  | '/problems/course-not-found'
+  | '/problems/lecture-not-found'
+  | '/problems/user-not-found'
+  | '/problems/timetable-lecture-not-found'
+  | '/problems/coursebook-not-found'
+  | '/problems/duplicate-vacancy-notification'
+  | '/problems/duplicate-email'
+  | '/problems/duplicate-friend'
+  | '/problems/self-friend-request'
+  | '/problems/not-custom-theme'
+  | '/problems/duplicate-popup-key'
+  | '/problems/already-downloaded-theme'
+  | '/problems/cannot-download-own-theme'
+  | '/problems/duplicate-social-account'
+  | '/problems/cannot-remove-last-auth-provider'
+  | '/problems/duplicate-evaluation'
+  | '/problems/duplicate-evaluation-report'
+  | '/problems/duplicate-evaluation-like'
+  | '/problems/evaluation-not-liked'
+  | '/problems/my-evaluation-report'
+  | '/problems/evaluation-lecture-mismatch'
+  | '/problems/duplicate-nickname'
+  | '/problems/social-provider-unavailable'
+  | '/problems/feedback-upstream-unavailable'
+  | string;
 
-export type AdminUserSearchResponse = {
-  id: Int64;
-  email?: string | null;
-  isEmailVerified: boolean;
-  nickname: string;
-  nicknameTag: string;
-  localId?: string | null;
-  isAdmin: boolean;
-  active: boolean;
-  createdAt: Int64;
-  lastLoginAt: Int64;
-  authProviders: ('LOCAL' | 'FACEBOOK' | 'APPLE' | 'GOOGLE' | 'KAKAO')[];
-  socialAccounts: AdminSocialAccountsResponse;
-};
-
-export type AdminRegistrationPeriodResponse = {
-  id: Int64;
-  year: Int32;
-  semester: 1 | 2 | 3 | 4;
-  registrationPeriods: RegistrationDate[];
-  createdAt: Int64;
-  updatedAt: Int64;
-};
-
-export type AdminMailLogResponse = {
-  id: Int64;
-  type: 'VERIFICATION' | 'PASSWORD_RESET' | 'FIND_ID';
-  status: 'PENDING' | 'SENT' | 'SUPPRESSED' | 'FAILED' | 'THROTTLED' | 'NO_ACCOUNT' | 'NO_EMAIL';
-  email?: string | null;
-  requestedLocalId?: string | null;
-  subject?: string | null;
-  body?: string | null;
-  errorMessage?: string | null;
-  createdAt: Int64;
-  updatedAt: Int64;
-};
-
-export type AdminDiaryQuestionResponse = {
-  id: Int64;
-  question: string;
-  shortQuestion: string;
-  answers: string[];
-  shortAnswers: string[];
-  active: boolean;
-  createdAt: Int64;
-  updatedAt: Int64;
-};
-
-export type AdminDiaryDailyClassTypeResponse = {
-  id: Int64;
-  name: string;
-  active: boolean;
-  createdAt: Int64;
-  updatedAt: Int64;
+export type ProblemDetails = {
+  type: ProblemType;
+  title: string;
+  status: Int32;
+  detail: string;
+  instance: string;
+  errors: { field: string; detail: string }[];
 };
