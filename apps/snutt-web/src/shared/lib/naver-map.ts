@@ -16,6 +16,8 @@ export type NaverMaps = {
 export type NaverLatLng = object;
 export type NaverMap = {
   fitBounds: (bounds: unknown, margin?: { top: number; right: number; bottom: number; left: number }) => void;
+  getZoom: () => number;
+  setZoom: (zoom: number, effect?: boolean) => void;
   destroy: () => void;
 };
 

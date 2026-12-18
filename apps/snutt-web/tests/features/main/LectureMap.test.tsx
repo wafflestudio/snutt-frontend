@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import type { SnuttV2 } from '@sf/snutt-api';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,7 +12,7 @@ import { api, server } from '../../msw/server';
 // 네이버 지도 SDK 는 브라우저 밖이라 가짜로 바꾼다. 만든 지도 · 마커를 기록한다
 const sdk = vi.hoisted(() => ({
   available: true,
-  maps: [] as { center: unknown; destroyed: boolean; bounds: unknown }[],
+  maps: [] as { center: unknown; destroyed: boolean; bounds: unknown; zoom: number; scrollWheel: unknown }[],
   markers: [] as { title: string; label: string | null }[],
   fail: false,
 }));
@@ -36,10 +36,24 @@ vi.mock('@/shared/lib/naver-map', () => ({
       },
       Point: class {},
       Map: class {
-        record = { center: null as unknown, destroyed: false, bounds: null as unknown };
-        constructor(_element: HTMLElement, options: { center: unknown }) {
+        record = {
+          center: null as unknown,
+          destroyed: false,
+          bounds: null as unknown,
+          zoom: 0,
+          scrollWheel: null as unknown,
+        };
+        constructor(_element: HTMLElement, options: { center: unknown; zoom: number; scrollWheel: unknown }) {
           this.record.center = options.center;
+          this.record.zoom = options.zoom;
+          this.record.scrollWheel = options.scrollWheel;
           sdk.maps.push(this.record);
+        }
+        getZoom() {
+          return this.record.zoom;
+        }
+        setZoom(zoom: number) {
+          this.record.zoom = zoom;
         }
         fitBounds(bounds: unknown) {
           this.record.bounds = bounds;
@@ -88,7 +102,7 @@ beforeEach(() => {
 afterEach(() => vi.clearAllMocks());
 
 describe('LectureMap', () => {
-  it('강의 장소를 쉼표로 이어 건물을 묻고, 펼치면 위치를 아는 건물에만 마커를 둔다', async () => {
+  it('강의 장소를 쉼표로 이어 건물을 묻고, 펼친 지도에 위치를 아는 건물에만 마커를 둔다', async () => {
     const query = vi.fn();
     server.use(
       http.get(api('/v2/buildings'), ({ request }) => {
@@ -98,20 +112,41 @@ describe('LectureMap', () => {
     );
     renderMap([time('301-118'), time('999-1'), time('301-118')]);
 
-    const toggle = await screen.findByRole('button', { name: '지도에서 보기' });
+    // 처음부터 펼쳐 둔다
+    const toggle = await screen.findByRole('button', { name: '지도 접기' });
     expect(query).toHaveBeenCalledWith('301-118,999-1');
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('region', { name: '강의실 지도' })).toBeInTheDocument();
     await waitFor(() => expect(sdk.markers).toEqual([{ title: '신공학관1', label: '301동' }]));
     expect(sdk.maps).toHaveLength(1);
     // 한 곳이면 맞추지 않고 그 건물을 가운데에 둔다
     expect(sdk.maps[0].bounds).toBeNull();
 
-    await userEvent.click(screen.getByRole('button', { name: '지도 접기' }));
+    await userEvent.click(toggle);
     expect(screen.queryByRole('region', { name: '강의실 지도' })).not.toBeInTheDocument();
     expect(sdk.maps[0].destroyed).toBe(true);
+    expect(screen.getByRole('button', { name: '지도에서 보기' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('그냥 휠은 페이지로 넘기고 방법을 알려 주며, ⌘ / Ctrl + 휠로만 확대 · 축소한다', async () => {
+    server.use(http.get(api('/v2/buildings'), () => HttpResponse.json(BUILDINGS)));
+    renderMap([time('301-118')]);
+    const region = await screen.findByRole('region', { name: '강의실 지도' });
+    await waitFor(() => expect(sdk.maps).toHaveLength(1));
+    expect(sdk.maps[0].scrollWheel).toBe(false);
+
+    // 막지 않으면 true 를 돌려준다
+    expect(fireEvent.wheel(region, { deltaY: 100 })).toBe(true);
+    expect(sdk.maps[0].zoom).toBe(17);
+    expect(screen.getByRole('status')).toHaveTextContent('스크롤로 지도를 확대 · 축소할 수 있어요');
+
+    expect(fireEvent.wheel(region, { deltaY: -100, ctrlKey: true })).toBe(false);
+    expect(sdk.maps[0].zoom).toBe(18);
+    // 핀치처럼 작은 이동은 모아서 한 단계
+    fireEvent.wheel(region, { deltaY: 30, metaKey: true });
+    expect(sdk.maps[0].zoom).toBe(18);
+    fireEvent.wheel(region, { deltaY: 30, metaKey: true });
+    expect(sdk.maps[0].zoom).toBe(17);
   });
 
   it('여러 건물이면 모두 보이게 맞춘다', async () => {
@@ -124,8 +159,7 @@ describe('LectureMap', () => {
       ),
     );
     renderMap([time('301-118'), time('83-604')]);
-    await userEvent.click(await screen.findByRole('button', { name: '지도에서 보기' }));
-    await waitFor(() => expect(sdk.maps[0]?.bounds).not.toBeNull());
+    await waitFor(() => expect(sdk.maps[0]?.bounds).toBeTruthy());
     expect(sdk.markers.map(({ label }) => label)).toEqual(['301동', '83동']);
   });
 
@@ -151,7 +185,6 @@ describe('LectureMap', () => {
     sdk.fail = true;
     server.use(http.get(api('/v2/buildings'), () => HttpResponse.json(BUILDINGS)));
     renderMap([time('301-118')]);
-    await userEvent.click(await screen.findByRole('button', { name: '지도에서 보기' }));
     expect(await screen.findByText('지도를 불러오지 못했습니다')).toBeInTheDocument();
   });
 });
