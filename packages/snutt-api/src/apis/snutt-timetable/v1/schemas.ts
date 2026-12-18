@@ -1,24 +1,12 @@
 // 자동 생성 파일. 직접 수정하지 않는다. (yarn generate:snutt-timetable)
 // 출처: https://snutt-api-dev.wafflestudio.com/v3/api-docs/v1compat
-import { DateTime, Int64, Int32, Double, LocalDate } from '../types';
+import { DateTime, Int64, Int32, Double } from '../types';
 
 export type LegacyChangePasswordRequest = { old_password: string; new_password: string };
 
 export type LegacyTokenResponse = { token: string };
 
-export type LegacyTimetableModifyRequest = { title: string };
-
-export type LegacyTimetableBriefDto = {
-  _id: string;
-  year: Int32;
-  semester: 1 | 2 | 3 | 4;
-  title: string;
-  isPrimary: boolean;
-  updated_at: DateTime;
-  total_credit: Int32;
-};
-
-export type LegacyTimetableModifyThemeRequest = { theme?: Int32 | null; themeId?: Int64 | null };
+export type LegacyTimetableModifyThemeRequest = { theme?: Int32 | null; themeId?: string | null };
 
 export type LegacyClassPlaceAndTimeFullDto = {
   day: Int32;
@@ -36,7 +24,7 @@ export type LegacyColorSetDto = { bg?: string | null; fg?: string | null };
 export type LegacyEvLectureIdDto = { evLectureId: Int64 };
 
 export type LegacyTimetableDto = {
-  _id?: string;
+  _id?: string | null;
   user_id: string;
   year: Int32;
   semester: 1 | 2 | 3 | 4;
@@ -49,25 +37,37 @@ export type LegacyTimetableDto = {
 };
 
 export type LegacyTimetableLectureDto = {
-  _id?: string;
-  academic_year?: string;
+  _id?: string | null;
+  academic_year?: string | null;
   category?: string | null;
   class_time_json: LegacyClassPlaceAndTimeFullDto[];
   classification?: string | null;
   credit?: Int32 | null;
   department?: string | null;
   instructor?: string | null;
-  lecture_number?: string;
+  lecture_number?: string | null;
   quota?: Int32 | null;
-  freshman_quota?: Int32;
+  freshman_quota?: Int32 | null;
   remark?: string | null;
-  course_number?: string;
+  course_number?: string | null;
   course_title: string;
   color?: LegacyColorSetDto;
   colorIndex: Int32;
-  lecture_id?: string;
+  lecture_id?: string | null;
   snuttEvLecture?: LegacyEvLectureIdDto;
   categoryPre2025?: string | null;
+};
+
+export type LegacyForcedRequest = { is_forced?: boolean | null };
+
+export type LegacyReminderModifyRequest = {
+  option: 'NONE' | 'TEN_MINUTES_BEFORE' | 'ZERO_MINUTE' | 'TEN_MINUTES_AFTER';
+};
+
+export type LegacyReminderDto = {
+  timetableLectureId: string;
+  courseTitle: string;
+  option: 'NONE' | 'TEN_MINUTES_BEFORE' | 'ZERO_MINUTE' | 'TEN_MINUTES_AFTER';
 };
 
 export type LegacyClassTimeRequest = {
@@ -80,45 +80,47 @@ export type LegacyClassTimeRequest = {
 export type LegacyColorRequest = { bg?: string | null; fg?: string | null };
 
 export type LegacyModifyLectureRequest = {
-  course_title?: string;
-  academic_year?: string;
+  course_title?: string | null;
+  academic_year?: string | null;
   category?: string | null;
   classification?: string | null;
   categoryPre2025?: string | null;
   instructor?: string | null;
   credit?: Int32 | null;
-  class_time_json?: LegacyClassTimeRequest[];
+  class_time_json?: LegacyClassTimeRequest[] | null;
   remark?: string | null;
   color?: LegacyColorRequest;
   colorIndex?: Int32 | null;
-  is_forced?: boolean;
+  is_forced?: boolean | null;
 };
 
-export type LegacyForcedRequest = { is_forced?: boolean };
+export type LegacyTimetableModifyRequest = { title: string };
 
-export type LegacyReminderModifyRequest = {
-  option: 'NONE' | 'TEN_MINUTES_BEFORE' | 'ZERO_MINUTE' | 'TEN_MINUTES_AFTER';
-};
-
-export type LegacyReminderDto = {
-  timetableLectureId: string;
-  courseTitle: string;
-  option: 'NONE' | 'TEN_MINUTES_BEFORE' | 'ZERO_MINUTE' | 'TEN_MINUTES_AFTER';
+export type LegacyTimetableBriefDto = {
+  _id: string;
+  year: Int32;
+  semester: 1 | 2 | 3 | 4;
+  title: string;
+  isPrimary: boolean;
+  updated_at: DateTime;
+  total_credit: Int32;
 };
 
 export type LegacySocialTokenRequest = { token: string };
 
 export type LegacyAttachLocalRequest = { id: string; password: string };
 
-export type SendVerificationEmailRequest = { email: string };
-
-export type LegacyOkResponse = { message: string };
-
 export type VerificationCodeRequest = { code: string };
 
 export type LegacyEmailVerificationResponse = { is_email_verified: boolean };
 
-export type LegacyThemeAddRequest = { name: string; colors: LegacyColorRequest[] };
+export type SendVerificationEmailRequest = { email: string };
+
+export type LegacyOkResponse = { message: string };
+
+export type LegacyThemePublishRequest = { publishName: string; isAnonymous: boolean };
+
+export type LegacyThemeDownloadRequest = { name: string };
 
 export type LegacyThemeDto = {
   id?: string | null;
@@ -137,24 +139,22 @@ export type LegacyThemeOriginDto = { originId: string; authorId: string };
 
 export type LegacyThemePublishInfoDto = { publishName: string; authorName?: string | null; downloads: Int64 };
 
-export type LegacyThemePublishRequest = { publishName: string; isAnonymous: boolean };
-
-export type LegacyThemeDownloadRequest = { name: string };
-
 export type LegacyPageResponseLegacyThemeDto = { content: LegacyThemeDto[]; totalCount: Int32 };
 
-export type LegacyTimetableAddRequest = { year: Int32; semester: 1 | 2 | 3 | 4; title: string };
+export type LegacyThemeAddRequest = { name: string; colors: LegacyColorRequest[] };
 
 export type LegacyCustomLectureRequest = {
   course_title: string;
   instructor?: string | null;
   credit?: Int32 | null;
-  class_time_json?: LegacyClassTimeRequest[];
+  class_time_json?: LegacyClassTimeRequest[] | null;
   remark?: string | null;
   color?: LegacyColorRequest;
   colorIndex?: Int32 | null;
-  is_forced?: boolean;
+  is_forced?: boolean | null;
 };
+
+export type LegacyTimetableAddRequest = { year: Int32; semester: 1 | 2 | 3 | 4; title: string };
 
 export type LegacySearchQuery = {
   year: Int32;
@@ -162,8 +162,8 @@ export type LegacySearchQuery = {
   title?: string | null;
   classification?: string[] | null;
   credit?: Int32[] | null;
-  course_number?: string[];
-  academic_year?: string[];
+  course_number?: string[] | null;
+  academic_year?: string[] | null;
   department?: string[] | null;
   category?: string[] | null;
   times?: SearchTime[] | null;
@@ -181,21 +181,21 @@ export type SearchTime = { day: 0 | 1 | 2 | 3 | 4 | 5 | 6; startMinute: Int32; e
 export type LegacyEvSummary = { evLectureId: Int64; avgRating?: Double | null; evaluationCount: Int64 };
 
 export type LegacyLectureDto = {
-  _id?: string;
-  academic_year?: string;
+  _id?: string | null;
+  academic_year?: string | null;
   category?: string | null;
   class_time_json: LegacyClassPlaceAndTimeFullDto[];
   classification?: string | null;
   credit?: Int32 | null;
   department?: string | null;
   instructor?: string | null;
-  lecture_number?: string;
+  lecture_number?: string | null;
   quota?: Int32 | null;
   freshmanQuota?: Int32 | null;
   remark?: string | null;
   semester: Int32;
   year: Int32;
-  course_number?: string;
+  course_number?: string | null;
   course_title: string;
   registrationCount: Int32;
   wasFull: boolean;
@@ -210,8 +210,6 @@ export type PushPreferenceItem = {
   isEnabled: boolean;
 };
 
-export type LegacyFriendRequest = { nickname: string };
-
 export type LegacyFriendDto = {
   id: string;
   userId: string;
@@ -221,6 +219,8 @@ export type LegacyFriendDto = {
 };
 
 export type LegacyFriendNicknameDto = { nickname: string; tag?: string | null };
+
+export type LegacyFriendRequest = { nickname: string };
 
 export type LegacyFeedbackRequest = { email?: string | null; message: string };
 
@@ -235,12 +235,12 @@ export type LegacyEvaluationWriteRequest = {
 
 export type LegacyEvaluationCreateResponse = {
   id?: Int64 | null;
-  user_id?: string;
+  user_id?: string | null;
   content: string;
-  grade_satisfaction?: Double;
-  teaching_skill?: Double;
+  grade_satisfaction?: Double | null;
+  teaching_skill?: Double | null;
   gains?: Double | null;
-  life_balance?: Double;
+  life_balance?: Double | null;
   rating: Double;
   like_count: Int64;
   is_hidden: boolean;
@@ -253,23 +253,14 @@ export type LegacyEvaluationReportRequest = { content: string };
 export type LegacyEvaluationReportResponse = {
   id?: Int64 | null;
   lecture_evaluation_id: Int64;
-  user_id?: string;
+  user_id?: string | null;
   content: string;
   is_hidden: boolean;
 };
 
 export type LegacyEvaluationLikeResponse = { like_count: Int64; is_liked: boolean };
 
-export type LegacyDiarySubmissionRequest = {
-  lectureId: Int64;
-  dailyClassTypes: string[];
-  questionAnswers: QuestionAnswer[];
-  comment: string;
-};
-
-export type QuestionAnswer = { questionId: Int64; answerIndex: Int32 };
-
-export type LegacyDiaryQuestionnaireRequest = { lectureId: Int64; dailyClassTypes: string[] };
+export type LegacyDiaryQuestionnaireRequest = { lectureId: string; dailyClassTypes: string[] };
 
 export type LegacyDiaryQuestionDto = { id: string; question: string; answers: string[] };
 
@@ -281,19 +272,26 @@ export type LegacyDiaryQuestionnaireResponse = {
 
 export type LegacyDiaryTargetLectureDto = { lectureId?: string | null; courseTitle: string };
 
-export type LegacyBookmarkLectureRequest = { lecture_id: Int64 };
+export type LegacyDiaryQuestionAnswer = { questionId: string; answerIndex: Int32 };
 
-export type LegacyTokenExchangeRequest = { legacyToken: string };
+export type LegacyDiarySubmissionRequest = {
+  lectureId: string;
+  dailyClassTypes: string[];
+  questionAnswers: LegacyDiaryQuestionAnswer[];
+  comment: string;
+};
 
-export type LegacyTokenExchangeResponse = { userId: string; accessToken: string; refreshToken: string };
+export type LegacyDeeplinkResolveRequest = { timetableId?: Int64 | null; lectureId?: Int64 | null };
+
+export type LegacyDeeplinkResolveResponse = { timetableId?: string | null; lectureId?: string | null };
+
+export type LegacyBookmarkLectureRequest = { lecture_id: string };
 
 export type LegacyLocalRegisterRequest = { id: string; password: string; email: string };
 
 export type LegacyLoginResponse = { user_id: string; token: string; message: string };
 
-export type LegacyResetPasswordRequest = { user_id: string; password: string; code: string };
-
-export type LegacyVerifyResetCodeRequest = { user_id?: string; code: string };
+export type LegacyVerifyResetCodeRequest = { user_id?: string | null; code: string };
 
 export type LegacySendEmailRequest = { email: string };
 
@@ -301,7 +299,9 @@ export type LegacyMaskedEmailRequest = { user_id: string };
 
 export type LegacyMaskedEmailResponse = { email: string };
 
-export type LegacyLogoutRequest = { registration_id?: string };
+export type LegacyResetPasswordRequest = { user_id: string; password: string; code: string };
+
+export type LegacyLogoutRequest = { registration_id?: string | null };
 
 export type LegacyLocalLoginRequest = { id: string; password: string };
 
@@ -328,22 +328,22 @@ export type LegacyFriendDisplayNameRequest = { displayName: string };
 
 export type LegacyEvaluationUpdateRequest = {
   content?: string | null;
-  grade_satisfaction?: Double;
-  teaching_skill?: Double;
+  grade_satisfaction?: Double | null;
+  teaching_skill?: Double | null;
   gains?: Double | null;
-  life_balance?: Double;
+  life_balance?: Double | null;
   rating?: Double | null;
-  semester_lecture_id?: string;
+  semester_lecture_id?: string | null;
 };
 
 export type LegacyEvaluationWithSemesterDto = {
   id?: Int64 | null;
-  user_id?: string;
+  user_id?: string | null;
   content: string;
-  grade_satisfaction?: Double;
-  teaching_skill?: Double;
+  grade_satisfaction?: Double | null;
+  teaching_skill?: Double | null;
   gains?: Double | null;
-  life_balance?: Double;
+  life_balance?: Double | null;
   rating: Double;
   like_count: Int64;
   is_hidden: boolean;
@@ -358,9 +358,9 @@ export type LegacyEvaluationWithSemesterDto = {
   is_mine: boolean;
 };
 
-export type LegacyVacancyLecturesResponse = { lectures: LegacyLectureDto[] };
-
 export type LegacyExistsResponse = { exists: boolean };
+
+export type LegacyVacancyLecturesResponse = { lectures: LegacyLectureDto[] };
 
 export type LegacySocialProvidersResponse = {
   local: boolean;
@@ -375,9 +375,11 @@ export type LegacyUserInfoDto = {
   regDate: DateTime;
   notificationCheckedAt: DateTime;
   email?: string | null;
-  local_id?: string;
-  fb_name?: string;
+  local_id?: string | null;
+  fb_name?: string | null;
 };
+
+export type LegacyTagUpdateTimeResponse = { updated_at: Int64 };
 
 export type LegacyTagListResponse = {
   classification: string[];
@@ -390,8 +392,6 @@ export type LegacyTagListResponse = {
   updated_at: Int64;
   categoryPre2025: string[];
 };
-
-export type LegacyTagUpdateTimeResponse = { updated_at: Int64 };
 
 export type LegacySemesterStatusResponse = { current?: LegacyYearAndSemesterDto; next: LegacyYearAndSemesterDto };
 
@@ -408,19 +408,17 @@ export type LegacyPopupDto = {
   hiddenDays?: Int32 | null;
 };
 
+export type LegacyNotificationCountResponse = { count: Int64 };
+
 export type LegacyNotificationDto = {
   _id: string;
-  user_id?: string;
+  user_id?: string | null;
   title: string;
   message: string;
   type: Int32;
   deeplink?: string | null;
   created_at: DateTime;
 };
-
-export type LegacyNotificationCountResponse = { count: Int64 };
-
-export type LegacyPageResponseLegacyFriendDto = { content: LegacyFriendDto[]; totalCount: Int32 };
 
 export type LegacyFriendCoursebookDto = { year: Int32; semester: Int32 };
 
@@ -467,6 +465,8 @@ export type LegacyFriendTimetableLectureDto = {
 
 export type LegacyFriendLinkResponse = { requestToken: string };
 
+export type LegacyPageResponseLegacyFriendDto = { content: LegacyFriendDto[]; totalCount: Int32 };
+
 export type LegacyTakenLectureDto = {
   id?: Int64 | null;
   title: string;
@@ -474,12 +474,12 @@ export type LegacyTakenLectureDto = {
   department?: string | null;
   course_number: string;
   credit?: Int32 | null;
-  academic_year?: string;
+  academic_year?: string | null;
   category?: string | null;
   classification?: string | null;
   taken_year: Int32;
   taken_semester: Int32;
-  avg_rating?: Double;
+  avg_rating?: Double | null;
   evaluation_count: Int64;
   my_evaluation_exists: boolean;
   recent_evaluations: LegacyEvaluationWithSemesterDto[];
@@ -510,19 +510,19 @@ export type LegacyEvCursorPageLegacyEvaluationWithLectureDto = {
   cursor?: string | null;
   size: Int32;
   last: boolean;
-  total_count?: Int64;
+  total_count?: Int64 | null;
 };
 
 export type LegacyEvaluationCourseDto = { id?: Int64 | null; title: string; instructor: string };
 
 export type LegacyEvaluationWithLectureDto = {
   id?: Int64 | null;
-  user_id?: string;
+  user_id?: string | null;
   content: string;
-  grade_satisfaction?: Double;
-  teaching_skill?: Double;
+  grade_satisfaction?: Double | null;
+  teaching_skill?: Double | null;
   gains?: Double | null;
-  life_balance?: Double;
+  life_balance?: Double | null;
   rating: Double;
   like_count: Int64;
   is_hidden: boolean;
@@ -544,15 +544,15 @@ export type LegacyEvCursorPageLegacyEvaluationWithSemesterDto = {
   cursor?: string | null;
   size: Int32;
   last: boolean;
-  total_count?: Int64;
+  total_count?: Int64 | null;
 };
 
 export type LegacyEvAveragesDto = {
-  avg_grade_satisfaction?: Double;
-  avg_teaching_skill?: Double;
-  avg_gains?: Double;
-  avg_life_balance?: Double;
-  avg_rating?: Double;
+  avg_grade_satisfaction?: Double | null;
+  avg_teaching_skill?: Double | null;
+  avg_gains?: Double | null;
+  avg_life_balance?: Double | null;
+  avg_rating?: Double | null;
   evaluation_count: Int64;
 };
 
@@ -563,7 +563,7 @@ export type LegacyEvLectureSummaryResponse = {
   department?: string | null;
   course_number: string;
   credit?: Int32 | null;
-  academic_year?: string;
+  academic_year?: string | null;
   category?: string | null;
   classification?: string | null;
   evaluation: LegacyEvAveragesDto;
@@ -576,7 +576,7 @@ export type LegacyCourseWithSemestersResponse = {
   department?: string | null;
   course_number: string;
   credit?: Int32 | null;
-  academic_year?: string;
+  academic_year?: string | null;
   category?: string | null;
   classification?: string | null;
   semester_lectures: LegacySemesterLectureDto[];
@@ -603,13 +603,13 @@ export type LegacyCourseDto = {
   department?: string | null;
   course_number: string;
   credit?: Int32 | null;
-  academic_year?: string;
+  academic_year?: string | null;
   category?: string | null;
   classification?: string | null;
   evaluation: LegacyCourseEvaluationSummaryDto;
 };
 
-export type LegacyCourseEvaluationSummaryDto = { avg_rating?: Double; evaluation_count: Int64 };
+export type LegacyCourseEvaluationSummaryDto = { avg_rating?: Double | null; evaluation_count: Int64 };
 
 export type LegacyCourseSearchResponse = {
   content: LegacyCourseDto[];
@@ -642,32 +642,7 @@ export type LegacyCoursebookDto = { year: Int32; semester: Int32; updated_at: Da
 
 export type LegacyCoursebookOfficialResponse = { noProxyUrl: string; proxyUrl?: string | null; url: string };
 
-export type JsonNode = {
-  empty: boolean;
-  array: boolean;
-  null: boolean;
-  object: boolean;
-  float: boolean;
-  number: boolean;
-  nodeType: 'ARRAY' | 'BINARY' | 'BOOLEAN' | 'MISSING' | 'NULL' | 'NUMBER' | 'OBJECT' | 'POJO' | 'STRING';
-  string: boolean;
-  integralNumber: boolean;
-  missingNode: boolean;
-  valueNode: boolean;
-  container: boolean;
-  pojo: boolean;
-  floatingPointNumber: boolean;
-  short: boolean;
-  int: boolean;
-  long: boolean;
-  double: boolean;
-  bigDecimal: boolean;
-  bigInteger: boolean;
-  textual: boolean;
-  boolean: boolean;
-  binary: boolean;
-  embeddedValue: boolean;
-};
+export type JsonNode = unknown;
 
 export type LegacyGeoCoordinateDto = { latitude: Double; longitude: Double };
 
@@ -684,92 +659,22 @@ export type LegacyLectureBuildingDto = {
 export type LegacyPageResponseLegacyLectureBuildingDto = { content: LegacyLectureBuildingDto[]; totalCount: Int32 };
 
 export type LegacyBookmarkLectureDto = {
-  _id?: string;
-  academic_year?: string;
+  _id?: string | null;
+  academic_year?: string | null;
   category?: string | null;
   class_time_json: LegacyClassPlaceAndTimeFullDto[];
   classification?: string | null;
   credit?: Int32 | null;
   department?: string | null;
   instructor?: string | null;
-  lecture_number?: string;
+  lecture_number?: string | null;
   quota?: Int32 | null;
   freshmanQuota?: Int32 | null;
   remark?: string | null;
-  course_number?: string;
+  course_number?: string | null;
   course_title: string;
   snuttEvLecture?: LegacyEvSummary;
   categoryPre2025?: string | null;
 };
 
 export type LegacyBookmarksResponse = { year: Int32; semester: Int32; lectures: LegacyBookmarkLectureDto[] };
-
-export type LegacyAdminUserSearchResponse = {
-  id: string;
-  email?: string | null;
-  isEmailVerified: boolean;
-  nickname: string;
-  localId?: string | null;
-  isAdmin: boolean;
-  active: boolean;
-  regDate: DateTime;
-  lastLoginTimestamp: Int64;
-  authProviders: ('LOCAL' | 'FACEBOOK' | 'APPLE' | 'GOOGLE' | 'KAKAO')[];
-  socialAccounts: LegacySocialAccounts;
-};
-
-export type LegacySocialAccounts = {
-  googleEmail?: string | null;
-  kakaoEmail?: string | null;
-  appleEmail?: string | null;
-  facebookName?: string | null;
-};
-
-export type RegistrationDate = {
-  date: LocalDate;
-  vacantSeatRegistrationTimes: RegistrationTimeSlot[];
-  phase: 'CURRENT_STUDENT' | 'FRESHMAN' | 'COURSE_CHANGE';
-};
-
-export type RegistrationTimeSlot = { startMinute: Int32; endMinute: Int32 };
-
-export type SemesterRegistrationPeriod = {
-  year: Int32;
-  semester: 1 | 2 | 3 | 4;
-  registrationPeriodList: RegistrationDate[];
-  id?: Int64 | null;
-  createdAt?: DateTime | null;
-  updatedAt?: DateTime | null;
-};
-
-export type LegacyAdminMailLogResponse = {
-  id: string;
-  type: 'VERIFICATION' | 'PASSWORD_RESET' | 'FIND_ID';
-  status: 'PENDING' | 'SENT' | 'SUPPRESSED' | 'FAILED' | 'THROTTLED' | 'NO_ACCOUNT' | 'NO_EMAIL';
-  email?: string | null;
-  requestedLocalId?: string | null;
-  subject?: string | null;
-  body?: string | null;
-  errorMessage?: string | null;
-  createdAt: Int64;
-  updatedAt: Int64;
-};
-
-export type DiaryQuestion = {
-  question: string;
-  shortQuestion: string;
-  answerList: string[];
-  shortAnswerList: string[];
-  active: boolean;
-  id?: Int64 | null;
-  createdAt?: DateTime | null;
-  updatedAt?: DateTime | null;
-};
-
-export type DiaryDailyClassType = {
-  name: string;
-  active: boolean;
-  id?: Int64 | null;
-  createdAt?: DateTime | null;
-  updatedAt?: DateTime | null;
-};

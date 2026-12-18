@@ -144,7 +144,7 @@ dev 서버 OpenAPI 명세(`https://snutt-api-dev.wafflestudio.com/v3/api-docs`)�
 | 빈자리 알림 등록 여부 | `GET /v2/vacancy-notifications/lectures/{lectureId}/state` | |
 | 로그인/회원가입 | `POST /v2/auth/login`, `/v2/auth/login/{provider}`, `/v2/auth/register` | 가입 시 `email` 필수 (2026-11-28 명세부터. 그 전에는 선택). 로그인 실패는 403 `password-mismatch` · `unregistered-local-id`, 가입 실패는 400 `invalid-password`(영문 · 숫자를 포함한 6~20자) · 409 `duplicate-local-id`. 서버 문구를 그대로 보여 준다 (dev 서버 확인) |
 | 토큰 갱신 · 로그아웃 | `POST /v2/auth/refresh`, `POST /v2/auth/logout` | access token 은 2시간 JWT. refresh token 은 갱신할 때마다 새것으로 바뀌고 쓴 것은 401 `invalid-refresh-token`. 로그아웃은 refresh token 만 폐기하고 access token 은 만료까지 남는다 (dev 서버 확인) |
-| 내 정보 | `GET, PATCH, DELETE /v2/users/me` | 응답에 아이디(localId)가 없다 (명세, 9-3). PATCH 는 닉네임만 바꾸고 서버가 태그를 다시 붙인다 |
+| 내 정보 | `GET, PATCH, DELETE /v2/users/me` | 응답에 아이디 `localId` 가 있다 (2026-12-18 명세부터. 그 전에는 없어서 9-3 에서 아이디 줄을 뺐다). 명세상 null 일 수 있다. PATCH 는 닉네임만 바꾸고 서버가 태그를 다시 붙인다 |
 | 소셜 연동/해제 | `POST, DELETE /v2/users/me/social/{provider}` | |
 | 비밀번호 | `POST, PATCH /v2/users/me/password` | PATCH(변경)는 새 토큰을 준다. 받은 토큰을 저장한다 (9-3) |
 | 알림 | `GET /v2/notifications`, `GET /v2/notifications/count` | cursor 기반. `type` 은 0 ~ 7 숫자(snutt-webclient v1 매핑을 따르고 7 은 일반으로 읽음) |

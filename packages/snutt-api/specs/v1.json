@@ -2,6 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
+    "description": "모든 요청에 클라이언트 정보 헤더를 보낸다: `x-os-type`, `x-app-version`, `x-app-type`, `x-os-version`, `x-device-id`, `x-device-model`, `x-language`. 응답의 문구 언어는 `x-language`를 따른다.",
     "version": "v0"
   },
   "servers": [
@@ -81,6 +82,313 @@
         ]
       }
     },
+    "/v1/tables/{timetableId}/theme": {
+      "put": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "modifyTimetableTheme",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyTimetableModifyThemeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTimetableDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/lecture/{timetableLectureId}/reset": {
+      "put": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "resetTimetableLecture",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timetableLectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isForced",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyForcedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTimetableDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/lecture/{timetableLectureId}/reminder": {
+      "get": {
+        "tags": [
+          "v-1-compat-reminder-controller"
+        ],
+        "operationId": "getReminder",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timetableLectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyReminderDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "v-1-compat-reminder-controller"
+        ],
+        "operationId": "modifyReminder",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timetableLectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyReminderModifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyReminderDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/lecture/{timetableLectureId}": {
+      "put": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "modifyTimetableLecture",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timetableLectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isForced",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyModifyLectureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTimetableDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "deleteTimetableLecture",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timetableLectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTimetableDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
     "/v1/tables/{timetableId}": {
       "get": {
         "tags": [
@@ -92,62 +400,6 @@
             "name": "timetableId",
             "in": "path",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -183,8 +435,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -231,8 +482,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -259,548 +509,6 @@
         ]
       }
     },
-    "/v1/tables/{timetableId}/theme": {
-      "put": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "modifyTimetableTheme",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyTimetableModifyThemeRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTimetableDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/tables/{timetableId}/lecture/{timetableLectureId}": {
-      "put": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "modifyTimetableLecture",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "timetableLectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "isForced",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyModifyLectureRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTimetableDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "deleteTimetableLecture",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "timetableLectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTimetableDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/tables/{timetableId}/lecture/{timetableLectureId}/reset": {
-      "put": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "resetTimetableLecture",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "timetableLectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "isForced",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyForcedRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTimetableDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/tables/{timetableId}/lecture/{timetableLectureId}/reminder": {
-      "get": {
-        "tags": [
-          "v-1-compat-reminder-controller"
-        ],
-        "operationId": "getReminder",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "timetableLectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyReminderDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      },
-      "put": {
-        "tags": [
-          "v-1-compat-reminder-controller"
-        ],
-        "operationId": "modifyReminder",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "timetableLectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyReminderModifyRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyReminderDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/vacancy-notifications/lectures/{lectureId}": {
       "post": {
         "tags": [
@@ -813,8 +521,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -841,8 +548,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -926,6 +632,42 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LegacyTokenResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/user/email/verification/code": {
+      "post": {
+        "tags": [
+          "v-1-compat-user-controller"
+        ],
+        "operationId": "confirmEmailVerification",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationCodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyEmailVerificationResponse"
                 }
               }
             }
@@ -1023,42 +765,6 @@
         ]
       }
     },
-    "/v1/user/email/verification/code": {
-      "post": {
-        "tags": [
-          "v-1-compat-user-controller"
-        ],
-        "operationId": "confirmEmailVerification",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/VerificationCodeRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyEmailVerificationResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/user/device/{registrationId}": {
       "post": {
         "tags": [
@@ -1070,62 +776,6 @@
             "name": "registrationId",
             "in": "path",
             "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
             "schema": {
               "type": "string"
             }
@@ -1185,69 +835,6 @@
         ]
       }
     },
-    "/v1/themes": {
-      "get": {
-        "tags": [
-          "v-1-compat-theme-controller"
-        ],
-        "operationId": "getThemes",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LegacyThemeDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "v-1-compat-theme-controller"
-        ],
-        "operationId": "addTheme",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyThemeAddRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyThemeDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/themes/{themeId}/publish": {
       "post": {
         "tags": [
@@ -1260,8 +847,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1305,8 +891,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1335,8 +920,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1382,8 +966,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1417,8 +1000,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1454,8 +1036,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1587,6 +1168,279 @@
         ]
       }
     },
+    "/v1/themes": {
+      "get": {
+        "tags": [
+          "v-1-compat-theme-controller"
+        ],
+        "operationId": "getThemes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LegacyThemeDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "v-1-compat-theme-controller"
+        ],
+        "operationId": "addTheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyThemeAddRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyThemeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/primary": {
+      "post": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "setPrimary",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "unsetPrimary",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/lecture/{lectureId}": {
+      "post": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "addLecture",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isForced",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyForcedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTimetableDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/lecture": {
+      "post": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "addCustomLecture",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isForced",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyCustomLectureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTimetableDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tables/{timetableId}/copy": {
+      "post": {
+        "tags": [
+          "v-1-compat-timetable-controller"
+        ],
+        "operationId": "copyTimetable",
+        "parameters": [
+          {
+            "name": "timetableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LegacyTimetableBriefDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
     "/v1/tables": {
       "get": {
         "tags": [
@@ -1626,8 +1480,7 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -1664,398 +1517,12 @@
         ]
       }
     },
-    "/v1/tables/{timetableId}/primary": {
-      "post": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "setPrimary",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "unsetPrimary",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/tables/{timetableId}/lecture": {
-      "post": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "addCustomLecture",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "isForced",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyCustomLectureRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTimetableDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/tables/{timetableId}/lecture/{lectureId}": {
-      "post": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "addLecture",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "lectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "isForced",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyForcedRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTimetableDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/tables/{timetableId}/copy": {
-      "post": {
-        "tags": [
-          "v-1-compat-timetable-controller"
-        ],
-        "operationId": "copyTimetable",
-        "parameters": [
-          {
-            "name": "timetableId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LegacyTimetableBriefDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/search_query": {
       "post": {
         "tags": [
           "v-1-compat-lecture-search-controller"
         ],
         "operationId": "searchLectures",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2141,6 +1608,100 @@
         ]
       }
     },
+    "/v1/friends/{friendId}/decline": {
+      "post": {
+        "tags": [
+          "v-1-compat-friend-controller"
+        ],
+        "operationId": "declineFriend",
+        "parameters": [
+          {
+            "name": "friendId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/friends/{friendId}/accept": {
+      "post": {
+        "tags": [
+          "v-1-compat-friend-controller"
+        ],
+        "operationId": "acceptFriend",
+        "parameters": [
+          {
+            "name": "friendId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/friends/accept-link/{requestToken}": {
+      "post": {
+        "tags": [
+          "v-1-compat-friend-controller"
+        ],
+        "operationId": "acceptFriendByLink",
+        "parameters": [
+          {
+            "name": "requestToken",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyFriendDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
     "/v1/friends": {
       "get": {
         "tags": [
@@ -2204,166 +1765,12 @@
         ]
       }
     },
-    "/v1/friends/{friendId}/decline": {
-      "post": {
-        "tags": [
-          "v-1-compat-friend-controller"
-        ],
-        "operationId": "declineFriend",
-        "parameters": [
-          {
-            "name": "friendId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/friends/{friendId}/accept": {
-      "post": {
-        "tags": [
-          "v-1-compat-friend-controller"
-        ],
-        "operationId": "acceptFriend",
-        "parameters": [
-          {
-            "name": "friendId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/friends/accept-link/{requestToken}": {
-      "post": {
-        "tags": [
-          "v-1-compat-friend-controller"
-        ],
-        "operationId": "acceptFriendByLink",
-        "parameters": [
-          {
-            "name": "requestToken",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyFriendDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/feedback": {
       "post": {
         "tags": [
           "v-1-compat-feedback-controller"
         ],
         "operationId": "postFeedback",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2559,6 +1966,42 @@
         ]
       }
     },
+    "/v1/diary/questionnaire": {
+      "post": {
+        "tags": [
+          "v-1-compat-diary-controller"
+        ],
+        "operationId": "getQuestionnaire",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyDiaryQuestionnaireRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyDiaryQuestionnaireResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
     "/v1/diary": {
       "post": {
         "tags": [
@@ -2595,75 +2038,19 @@
         ]
       }
     },
-    "/v1/diary/questionnaire": {
+    "/v1/deeplinks/resolve": {
       "post": {
         "tags": [
-          "v-1-compat-diary-controller"
+          "v-1-compat-deeplink-controller"
         ],
-        "operationId": "getQuestionnaire",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "summary": "딥링크의 v2 id를 ObjectId로 변환",
+        "description": "timetableId와 lectureId 중 하나 이상을 보낸다. 시간표는 요청한 사용자의 소유여야 한다.",
+        "operationId": "resolve",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LegacyDiaryQuestionnaireRequest"
+                "$ref": "#/components/schemas/LegacyDeeplinkResolveRequest"
               }
             }
           },
@@ -2675,7 +2062,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LegacyDiaryQuestionnaireResponse"
+                  "$ref": "#/components/schemas/LegacyDeeplinkResolveResponse"
                 }
               }
             }
@@ -2694,7 +2081,7 @@
         "tags": [
           "v-1-compat-bookmark-controller"
         ],
-        "operationId": "addLecture_1",
+        "operationId": "addBookmarkLecture",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2721,7 +2108,7 @@
         "tags": [
           "v-1-compat-bookmark-controller"
         ],
-        "operationId": "deleteLecture",
+        "operationId": "deleteBookmarkLecture",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2741,41 +2128,6 @@
           {
             "legacyApiKey": [],
             "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/auth/token/exchange": {
-      "post": {
-        "tags": [
-          "v-1-compat-auth-controller"
-        ],
-        "operationId": "exchangeLegacyToken",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyTokenExchangeRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTokenExchangeResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": []
           }
         ]
       }
@@ -2803,41 +2155,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LegacyLoginResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": []
-          }
-        ]
-      }
-    },
-    "/v1/auth/password/reset": {
-      "post": {
-        "tags": [
-          "v-1-compat-auth-controller"
-        ],
-        "operationId": "resetPassword",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LegacyResetPasswordRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyOkResponse"
                 }
               }
             }
@@ -2943,6 +2260,41 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LegacyMaskedEmailResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": []
+          }
+        ]
+      }
+    },
+    "/v1/auth/password/reset": {
+      "post": {
+        "tags": [
+          "v-1-compat-auth-controller"
+        ],
+        "operationId": "resetPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyResetPasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyOkResponse"
                 }
               }
             }
@@ -3342,8 +2694,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -3377,8 +2728,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -3405,8 +2755,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -3452,8 +2801,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -3590,65 +2938,17 @@
         ]
       }
     },
-    "/v1/vacancy-notifications/lectures": {
+    "/v1/vacancy-notifications/lectures/{lectureId}/state": {
       "get": {
         "tags": [
           "v-1-compat-vacancy-notification-controller"
         ],
-        "operationId": "getLectures",
+        "operationId": "exists",
         "parameters": [
           {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
+            "name": "lectureId",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -3660,7 +2960,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LegacyVacancyLecturesResponse"
+                  "$ref": "#/components/schemas/LegacyExistsResponse"
                 }
               }
             }
@@ -3674,30 +2974,19 @@
         ]
       }
     },
-    "/v1/vacancy-notifications/lectures/{lectureId}/state": {
+    "/v1/vacancy-notifications/lectures": {
       "get": {
         "tags": [
           "v-1-compat-vacancy-notification-controller"
         ],
-        "operationId": "exists",
-        "parameters": [
-          {
-            "name": "lectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
+        "operationId": "getLectures",
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LegacyExistsResponse"
+                  "$ref": "#/components/schemas/LegacyVacancyLecturesResponse"
                 }
               }
             }
@@ -3863,114 +3152,6 @@
         ]
       }
     },
-    "/v1/tags/{year}/{semester}": {
-      "get": {
-        "tags": [
-          "v-1-compat-tag-controller"
-        ],
-        "operationId": "getTagList",
-        "parameters": [
-          {
-            "name": "year",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "semester",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "enum": [
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyTagListResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/tags/{year}/{semester}/update_time": {
       "get": {
         "tags": [
@@ -4001,62 +3182,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4066,6 +3191,58 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LegacyTagUpdateTimeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
+    "/v1/tags/{year}/{semester}": {
+      "get": {
+        "tags": [
+          "v-1-compat-tag-controller"
+        ],
+        "operationId": "getTagList",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "semester",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "enum": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyTagListResponse"
                 }
               }
             }
@@ -4109,62 +3286,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4202,8 +3323,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -4236,64 +3356,6 @@
           "v-1-compat-timetable-controller"
         ],
         "operationId": "getMostRecentlyUpdatedTimetable",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -4365,6 +3427,32 @@
         ]
       }
     },
+    "/v1/notification/count": {
+      "get": {
+        "tags": [
+          "v-1-compat-notification-controller"
+        ],
+        "operationId": "getUnreadCount",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyNotificationCountResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
     "/v1/notification": {
       "get": {
         "tags": [
@@ -4401,62 +3489,6 @@
               "format": "int32",
               "default": 0
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4482,46 +3514,19 @@
         ]
       }
     },
-    "/v1/notification/count": {
-      "get": {
-        "tags": [
-          "v-1-compat-notification-controller"
-        ],
-        "operationId": "getUnreadCount",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyNotificationCountResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
     "/v1/friends/{friendId}/registered-course-books": {
       "get": {
         "tags": [
           "v-1-compat-friend-controller"
         ],
-        "operationId": "getCoursebooks",
+        "operationId": "getFriendCoursebooks",
         "parameters": [
           {
             "name": "friendId",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -4553,15 +3558,14 @@
         "tags": [
           "v-1-compat-friend-controller"
         ],
-        "operationId": "getCoursebooks_1",
+        "operationId": "getFriendCoursebooks_1",
         "parameters": [
           {
             "name": "friendId",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -4600,8 +3604,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           },
           {
@@ -4626,62 +3629,6 @@
                 3,
                 4
               ]
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -4743,8 +3690,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -4777,62 +3723,6 @@
           {
             "name": "filter",
             "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
             "required": false,
             "schema": {
               "type": "string"
@@ -4908,62 +3798,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4992,64 +3826,6 @@
           "v-1-compat-ev-controller"
         ],
         "operationId": "getMainTags",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -5213,62 +3989,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5305,62 +4025,6 @@
             "schema": {
               "type": "integer",
               "format": "int64"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -5477,62 +4141,6 @@
                 "format": "int64"
               }
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5565,62 +4173,6 @@
           {
             "name": "cursor",
             "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
             "required": false,
             "schema": {
               "type": "string"
@@ -5677,62 +4229,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5761,64 +4257,6 @@
           "v-1-compat-diary-controller"
         ],
         "operationId": "getMySubmissions",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -5867,34 +4305,6 @@
           {
             "legacyApiKey": [],
             "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/course_books": {
-      "get": {
-        "tags": [
-          "v-1-compat-coursebook-controller"
-        ],
-        "operationId": "getCoursebooks_2",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LegacyCoursebookDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": []
           }
         ]
       }
@@ -5991,70 +4401,40 @@
         ]
       }
     },
+    "/v1/course_books": {
+      "get": {
+        "tags": [
+          "v-1-compat-coursebook-controller"
+        ],
+        "operationId": "getCoursebooks",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LegacyCoursebookDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": []
+          }
+        ]
+      }
+    },
     "/v1/configs": {
       "get": {
         "tags": [
           "v-1-compat-config-controller"
         ],
         "operationId": "getConfigs",
-        "parameters": [
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -6112,6 +4492,42 @@
         ]
       }
     },
+    "/v1/bookmarks/lectures/{lectureId}/state": {
+      "get": {
+        "tags": [
+          "v-1-compat-bookmark-controller"
+        ],
+        "operationId": "existsBookmarkLecture",
+        "parameters": [
+          {
+            "name": "lectureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyExistsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "legacyApiKey": [],
+            "legacyToken": []
+          }
+        ]
+      }
+    },
     "/v1/bookmarks": {
       "get": {
         "tags": [
@@ -6142,62 +4558,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-os-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -6207,268 +4567,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LegacyBookmarksResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/bookmarks/lectures/{lectureId}/state": {
-      "get": {
-        "tags": [
-          "v-1-compat-bookmark-controller"
-        ],
-        "operationId": "existsBookmarkLecture",
-        "parameters": [
-          {
-            "name": "lectureId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LegacyExistsResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/admin/users/search": {
-      "get": {
-        "tags": [
-          "v-1-admin-controller"
-        ],
-        "operationId": "searchUsersByEmail",
-        "parameters": [
-          {
-            "name": "email",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LegacyAdminUserSearchResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/admin/registrationPeriods": {
-      "get": {
-        "tags": [
-          "v-1-admin-controller"
-        ],
-        "operationId": "getSemesterRegistrationPeriods",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/SemesterRegistrationPeriod"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/admin/registrationPeriods/{year}/{semester}": {
-      "get": {
-        "tags": [
-          "v-1-admin-controller"
-        ],
-        "operationId": "getSemesterRegistrationPeriod",
-        "parameters": [
-          {
-            "name": "year",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "semester",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "enum": [
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SemesterRegistrationPeriod"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/admin/mailLogs": {
-      "get": {
-        "tags": [
-          "v-1-admin-controller"
-        ],
-        "operationId": "getMailLogs",
-        "parameters": [
-          {
-            "name": "email",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "localId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LegacyAdminMailLogResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/admin/diary/questions": {
-      "get": {
-        "tags": [
-          "v-1-admin-controller"
-        ],
-        "operationId": "getDiaryQuestions",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DiaryQuestion"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "legacyApiKey": [],
-            "legacyToken": []
-          }
-        ]
-      }
-    },
-    "/v1/admin/diary/dailyClassTypes": {
-      "get": {
-        "tags": [
-          "v-1-admin-controller"
-        ],
-        "operationId": "getAllDiaryDailyClassTypes",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DiaryDailyClassType"
-                  }
                 }
               }
             }
@@ -6520,8 +4618,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -6550,8 +4647,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           }
         ],
@@ -6604,62 +4700,6 @@
           "token"
         ]
       },
-      "LegacyTimetableModifyRequest": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "title"
-        ]
-      },
-      "LegacyTimetableBriefDto": {
-        "type": "object",
-        "properties": {
-          "_id": {
-            "type": "string"
-          },
-          "year": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "semester": {
-            "type": "integer",
-            "format": "int32",
-            "enum": [
-              1,
-              2,
-              3,
-              4
-            ]
-          },
-          "title": {
-            "type": "string"
-          },
-          "isPrimary": {
-            "type": "boolean"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "total_credit": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "required": [
-          "_id",
-          "isPrimary",
-          "semester",
-          "title",
-          "total_credit",
-          "updated_at",
-          "year"
-        ]
-      },
       "LegacyTimetableModifyThemeRequest": {
         "type": "object",
         "properties": {
@@ -6672,10 +4712,9 @@
           },
           "themeId": {
             "type": [
-              "integer",
+              "string",
               "null"
-            ],
-            "format": "int64"
+            ]
           }
         }
       },
@@ -6756,7 +4795,10 @@
         "type": "object",
         "properties": {
           "_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "user_id": {
             "type": "string"
@@ -6817,10 +4859,16 @@
         "type": "object",
         "properties": {
           "_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -6860,7 +4908,10 @@
             ]
           },
           "lecture_number": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "quota": {
             "type": [
@@ -6870,7 +4921,10 @@
             "format": "int32"
           },
           "freshman_quota": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "format": "int32"
           },
           "remark": {
@@ -6880,7 +4934,10 @@
             ]
           },
           "course_number": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "course_title": {
             "type": "string"
@@ -6893,7 +4950,10 @@
             "format": "int32"
           },
           "lecture_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "snuttEvLecture": {
             "$ref": "#/components/schemas/LegacyEvLectureIdDto"
@@ -6909,6 +4969,59 @@
           "class_time_json",
           "colorIndex",
           "course_title"
+        ]
+      },
+      "LegacyForcedRequest": {
+        "type": "object",
+        "properties": {
+          "is_forced": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "LegacyReminderModifyRequest": {
+        "type": "object",
+        "properties": {
+          "option": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "TEN_MINUTES_BEFORE",
+              "ZERO_MINUTE",
+              "TEN_MINUTES_AFTER"
+            ]
+          }
+        },
+        "required": [
+          "option"
+        ]
+      },
+      "LegacyReminderDto": {
+        "type": "object",
+        "properties": {
+          "timetableLectureId": {
+            "type": "string"
+          },
+          "courseTitle": {
+            "type": "string"
+          },
+          "option": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "TEN_MINUTES_BEFORE",
+              "ZERO_MINUTE",
+              "TEN_MINUTES_AFTER"
+            ]
+          }
+        },
+        "required": [
+          "courseTitle",
+          "option",
+          "timetableLectureId"
         ]
       },
       "LegacyClassTimeRequest": {
@@ -6969,10 +5082,16 @@
         "type": "object",
         "properties": {
           "course_title": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -7006,7 +5125,10 @@
             "format": "int32"
           },
           "class_time_json": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "$ref": "#/components/schemas/LegacyClassTimeRequest"
             }
@@ -7028,58 +5150,67 @@
             "format": "int32"
           },
           "is_forced": {
-            "type": "boolean"
-          }
-        }
-      },
-      "LegacyForcedRequest": {
-        "type": "object",
-        "properties": {
-          "is_forced": {
-            "type": "boolean"
-          }
-        }
-      },
-      "LegacyReminderModifyRequest": {
-        "type": "object",
-        "properties": {
-          "option": {
-            "type": "string",
-            "enum": [
-              "NONE",
-              "TEN_MINUTES_BEFORE",
-              "ZERO_MINUTE",
-              "TEN_MINUTES_AFTER"
+            "type": [
+              "boolean",
+              "null"
             ]
+          }
+        }
+      },
+      "LegacyTimetableModifyRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
           }
         },
         "required": [
-          "option"
+          "title"
         ]
       },
-      "LegacyReminderDto": {
+      "LegacyTimetableBriefDto": {
         "type": "object",
         "properties": {
-          "timetableLectureId": {
+          "_id": {
             "type": "string"
           },
-          "courseTitle": {
-            "type": "string"
+          "year": {
+            "type": "integer",
+            "format": "int32"
           },
-          "option": {
-            "type": "string",
+          "semester": {
+            "type": "integer",
+            "format": "int32",
             "enum": [
-              "NONE",
-              "TEN_MINUTES_BEFORE",
-              "ZERO_MINUTE",
-              "TEN_MINUTES_AFTER"
+              1,
+              2,
+              3,
+              4
             ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "isPrimary": {
+            "type": "boolean"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "total_credit": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "required": [
-          "courseTitle",
-          "option",
-          "timetableLectureId"
+          "_id",
+          "isPrimary",
+          "semester",
+          "title",
+          "total_credit",
+          "updated_at",
+          "year"
         ]
       },
       "LegacySocialTokenRequest": {
@@ -7108,28 +5239,6 @@
           "password"
         ]
       },
-      "SendVerificationEmailRequest": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email"
-        ]
-      },
-      "LegacyOkResponse": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "message"
-        ]
-      },
       "VerificationCodeRequest": {
         "type": "object",
         "properties": {
@@ -7152,21 +5261,51 @@
           "is_email_verified"
         ]
       },
-      "LegacyThemeAddRequest": {
+      "SendVerificationEmailRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "LegacyOkResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "LegacyThemePublishRequest": {
+        "type": "object",
+        "properties": {
+          "publishName": {
+            "type": "string"
+          },
+          "isAnonymous": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "isAnonymous",
+          "publishName"
+        ]
+      },
+      "LegacyThemeDownloadRequest": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string"
-          },
-          "colors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LegacyColorRequest"
-            }
           }
         },
         "required": [
-          "colors",
           "name"
         ]
       },
@@ -7266,32 +5405,6 @@
           "publishName"
         ]
       },
-      "LegacyThemePublishRequest": {
-        "type": "object",
-        "properties": {
-          "publishName": {
-            "type": "string"
-          },
-          "isAnonymous": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "isAnonymous",
-          "publishName"
-        ]
-      },
-      "LegacyThemeDownloadRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
       "LegacyPageResponseLegacyThemeDto": {
         "type": "object",
         "properties": {
@@ -7309,6 +5422,79 @@
         "required": [
           "content",
           "totalCount"
+        ]
+      },
+      "LegacyThemeAddRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LegacyColorRequest"
+            }
+          }
+        },
+        "required": [
+          "colors",
+          "name"
+        ]
+      },
+      "LegacyCustomLectureRequest": {
+        "type": "object",
+        "properties": {
+          "course_title": {
+            "type": "string"
+          },
+          "instructor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "credit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "class_time_json": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/LegacyClassTimeRequest"
+            }
+          },
+          "remark": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "color": {
+            "$ref": "#/components/schemas/LegacyColorRequest"
+          },
+          "colorIndex": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "is_forced": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "course_title"
         ]
       },
       "LegacyTimetableAddRequest": {
@@ -7336,55 +5522,6 @@
           "semester",
           "title",
           "year"
-        ]
-      },
-      "LegacyCustomLectureRequest": {
-        "type": "object",
-        "properties": {
-          "course_title": {
-            "type": "string"
-          },
-          "instructor": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "credit": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32"
-          },
-          "class_time_json": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LegacyClassTimeRequest"
-            }
-          },
-          "remark": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "color": {
-            "$ref": "#/components/schemas/LegacyColorRequest"
-          },
-          "colorIndex": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32"
-          },
-          "is_forced": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "course_title"
         ]
       },
       "LegacySearchQuery": {
@@ -7430,13 +5567,19 @@
             }
           },
           "course_number": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string"
             }
           },
           "academic_year": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string"
             }
@@ -7583,10 +5726,16 @@
         "type": "object",
         "properties": {
           "_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -7626,7 +5775,10 @@
             ]
           },
           "lecture_number": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "quota": {
             "type": [
@@ -7657,7 +5809,10 @@
             "format": "int32"
           },
           "course_number": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "course_title": {
             "type": "string"
@@ -7723,17 +5878,6 @@
           "type"
         ]
       },
-      "LegacyFriendRequest": {
-        "type": "object",
-        "properties": {
-          "nickname": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "nickname"
-        ]
-      },
       "LegacyFriendDto": {
         "type": "object",
         "properties": {
@@ -7775,6 +5919,17 @@
               "string",
               "null"
             ]
+          }
+        },
+        "required": [
+          "nickname"
+        ]
+      },
+      "LegacyFriendRequest": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string"
           }
         },
         "required": [
@@ -7845,17 +6000,26 @@
             "format": "int64"
           },
           "user_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "content": {
             "type": "string"
           },
           "grade_satisfaction": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "teaching_skill": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "gains": {
@@ -7866,7 +6030,10 @@
             "format": "double"
           },
           "life_balance": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "rating": {
@@ -7922,7 +6089,10 @@
             "format": "int64"
           },
           "user_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "content": {
             "type": "string"
@@ -7953,59 +6123,11 @@
           "like_count"
         ]
       },
-      "LegacyDiarySubmissionRequest": {
-        "type": "object",
-        "properties": {
-          "lectureId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "dailyClassTypes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "questionAnswers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/QuestionAnswer"
-            }
-          },
-          "comment": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "comment",
-          "dailyClassTypes",
-          "lectureId",
-          "questionAnswers"
-        ]
-      },
-      "QuestionAnswer": {
-        "type": "object",
-        "properties": {
-          "questionId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "answerIndex": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "required": [
-          "answerIndex",
-          "questionId"
-        ]
-      },
       "LegacyDiaryQuestionnaireRequest": {
         "type": "object",
         "properties": {
           "lectureId": {
-            "type": "integer",
-            "format": "int64"
+            "type": "string"
           },
           "dailyClassTypes": {
             "type": "array",
@@ -8079,46 +6201,96 @@
           "courseTitle"
         ]
       },
+      "LegacyDiaryQuestionAnswer": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "answerIndex": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "answerIndex",
+          "questionId"
+        ]
+      },
+      "LegacyDiarySubmissionRequest": {
+        "type": "object",
+        "properties": {
+          "lectureId": {
+            "type": "string"
+          },
+          "dailyClassTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "questionAnswers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LegacyDiaryQuestionAnswer"
+            }
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "comment",
+          "dailyClassTypes",
+          "lectureId",
+          "questionAnswers"
+        ]
+      },
+      "LegacyDeeplinkResolveRequest": {
+        "type": "object",
+        "properties": {
+          "timetableId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "lectureId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "LegacyDeeplinkResolveResponse": {
+        "type": "object",
+        "properties": {
+          "timetableId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lectureId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "LegacyBookmarkLectureRequest": {
         "type": "object",
         "properties": {
           "lecture_id": {
-            "type": "integer",
-            "format": "int64"
+            "type": "string"
           }
         },
         "required": [
           "lecture_id"
-        ]
-      },
-      "LegacyTokenExchangeRequest": {
-        "type": "object",
-        "properties": {
-          "legacyToken": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "legacyToken"
-        ]
-      },
-      "LegacyTokenExchangeResponse": {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "string"
-          },
-          "accessToken": {
-            "type": "string"
-          },
-          "refreshToken": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "accessToken",
-          "refreshToken",
-          "userId"
         ]
       },
       "LegacyLocalRegisterRequest": {
@@ -8159,30 +6331,14 @@
           "user_id"
         ]
       },
-      "LegacyResetPasswordRequest": {
-        "type": "object",
-        "properties": {
-          "user_id": {
-            "type": "string"
-          },
-          "password": {
-            "type": "string"
-          },
-          "code": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "code",
-          "password",
-          "user_id"
-        ]
-      },
       "LegacyVerifyResetCodeRequest": {
         "type": "object",
         "properties": {
           "user_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "code": {
             "type": "string"
@@ -8225,11 +6381,33 @@
           "email"
         ]
       },
+      "LegacyResetPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "password",
+          "user_id"
+        ]
+      },
       "LegacyLogoutRequest": {
         "type": "object",
         "properties": {
           "registration_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -8375,11 +6553,17 @@
             ]
           },
           "grade_satisfaction": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "teaching_skill": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "gains": {
@@ -8390,7 +6574,10 @@
             "format": "double"
           },
           "life_balance": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "rating": {
@@ -8401,7 +6588,10 @@
             "format": "double"
           },
           "semester_lecture_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -8416,17 +6606,26 @@
             "format": "int64"
           },
           "user_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "content": {
             "type": "string"
           },
           "grade_satisfaction": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "teaching_skill": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "gains": {
@@ -8437,7 +6636,10 @@
             "format": "double"
           },
           "life_balance": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "rating": {
@@ -8498,6 +6700,17 @@
           "year"
         ]
       },
+      "LegacyExistsResponse": {
+        "type": "object",
+        "properties": {
+          "exists": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "exists"
+        ]
+      },
       "LegacyVacancyLecturesResponse": {
         "type": "object",
         "properties": {
@@ -8510,17 +6723,6 @@
         },
         "required": [
           "lectures"
-        ]
-      },
-      "LegacyExistsResponse": {
-        "type": "object",
-        "properties": {
-          "exists": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "exists"
         ]
       },
       "LegacySocialProvidersResponse": {
@@ -8571,16 +6773,34 @@
             ]
           },
           "local_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "fb_name": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "isAdmin",
           "notificationCheckedAt",
           "regDate"
+        ]
+      },
+      "LegacyTagUpdateTimeResponse": {
+        "type": "object",
+        "properties": {
+          "updated_at": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "updated_at"
         ]
       },
       "LegacyTagListResponse": {
@@ -8648,18 +6868,6 @@
           "department",
           "instructor",
           "sortCriteria",
-          "updated_at"
-        ]
-      },
-      "LegacyTagUpdateTimeResponse": {
-        "type": "object",
-        "properties": {
-          "updated_at": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
           "updated_at"
         ]
       },
@@ -8755,6 +6963,18 @@
           "key"
         ]
       },
+      "LegacyNotificationCountResponse": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
       "LegacyNotificationDto": {
         "type": "object",
         "properties": {
@@ -8762,7 +6982,10 @@
             "type": "string"
           },
           "user_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "title": {
             "type": "string"
@@ -8791,37 +7014,6 @@
           "message",
           "title",
           "type"
-        ]
-      },
-      "LegacyNotificationCountResponse": {
-        "type": "object",
-        "properties": {
-          "count": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "count"
-        ]
-      },
-      "LegacyPageResponseLegacyFriendDto": {
-        "type": "object",
-        "properties": {
-          "content": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LegacyFriendDto"
-            }
-          },
-          "totalCount": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "required": [
-          "content",
-          "totalCount"
         ]
       },
       "LegacyFriendCoursebookDto": {
@@ -9066,6 +7258,25 @@
           "requestToken"
         ]
       },
+      "LegacyPageResponseLegacyFriendDto": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LegacyFriendDto"
+            }
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "content",
+          "totalCount"
+        ]
+      },
       "LegacyTakenLectureDto": {
         "type": "object",
         "properties": {
@@ -9099,7 +7310,10 @@
             "format": "int32"
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -9122,7 +7336,10 @@
             "format": "int32"
           },
           "avg_rating": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "evaluation_count": {
@@ -9276,7 +7493,10 @@
             "type": "boolean"
           },
           "total_count": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "format": "int64"
           }
         },
@@ -9319,17 +7539,26 @@
             "format": "int64"
           },
           "user_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "content": {
             "type": "string"
           },
           "grade_satisfaction": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "teaching_skill": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "gains": {
@@ -9340,7 +7569,10 @@
             "format": "double"
           },
           "life_balance": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "rating": {
@@ -9436,7 +7668,10 @@
             "type": "boolean"
           },
           "total_count": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "format": "int64"
           }
         },
@@ -9450,23 +7685,38 @@
         "type": "object",
         "properties": {
           "avg_grade_satisfaction": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "avg_teaching_skill": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "avg_gains": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "avg_life_balance": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "avg_rating": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "evaluation_count": {
@@ -9514,7 +7764,10 @@
             "format": "int32"
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -9571,7 +7824,10 @@
             "format": "int32"
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -9702,7 +7958,10 @@
             "format": "int32"
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -9731,7 +7990,10 @@
         "type": "object",
         "properties": {
           "avg_rating": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "format": "double"
           },
           "evaluation_count": {
@@ -9907,95 +8169,7 @@
           "url"
         ]
       },
-      "JsonNode": {
-        "type": "object",
-        "properties": {
-          "empty": {
-            "type": "boolean"
-          },
-          "array": {
-            "type": "boolean"
-          },
-          "null": {
-            "type": "boolean"
-          },
-          "object": {
-            "type": "boolean"
-          },
-          "float": {
-            "type": "boolean"
-          },
-          "number": {
-            "type": "boolean"
-          },
-          "nodeType": {
-            "type": "string",
-            "enum": [
-              "ARRAY",
-              "BINARY",
-              "BOOLEAN",
-              "MISSING",
-              "NULL",
-              "NUMBER",
-              "OBJECT",
-              "POJO",
-              "STRING"
-            ]
-          },
-          "string": {
-            "type": "boolean"
-          },
-          "integralNumber": {
-            "type": "boolean"
-          },
-          "missingNode": {
-            "type": "boolean"
-          },
-          "valueNode": {
-            "type": "boolean"
-          },
-          "container": {
-            "type": "boolean"
-          },
-          "pojo": {
-            "type": "boolean"
-          },
-          "floatingPointNumber": {
-            "type": "boolean"
-          },
-          "short": {
-            "type": "boolean"
-          },
-          "int": {
-            "type": "boolean"
-          },
-          "long": {
-            "type": "boolean"
-          },
-          "double": {
-            "type": "boolean"
-          },
-          "bigDecimal": {
-            "type": "boolean"
-          },
-          "bigInteger": {
-            "type": "boolean"
-          },
-          "textual": {
-            "type": "boolean",
-            "deprecated": true
-          },
-          "boolean": {
-            "type": "boolean"
-          },
-          "binary": {
-            "type": "boolean"
-          },
-          "embeddedValue": {
-            "type": "boolean"
-          }
-        }
-      },
+      "JsonNode": {},
       "LegacyGeoCoordinateDto": {
         "type": "object",
         "properties": {
@@ -10069,10 +8243,16 @@
         "type": "object",
         "properties": {
           "_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "academic_year": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "category": {
             "type": [
@@ -10112,7 +8292,10 @@
             ]
           },
           "lecture_number": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "quota": {
             "type": [
@@ -10135,7 +8318,10 @@
             ]
           },
           "course_number": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "course_title": {
             "type": "string"
@@ -10177,361 +8363,6 @@
           "lectures",
           "semester",
           "year"
-        ]
-      },
-      "LegacyAdminUserSearchResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "email": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "isEmailVerified": {
-            "type": "boolean"
-          },
-          "nickname": {
-            "type": "string"
-          },
-          "localId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "isAdmin": {
-            "type": "boolean"
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "regDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "lastLoginTimestamp": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "authProviders": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "LOCAL",
-                "FACEBOOK",
-                "APPLE",
-                "GOOGLE",
-                "KAKAO"
-              ]
-            }
-          },
-          "socialAccounts": {
-            "$ref": "#/components/schemas/LegacySocialAccounts"
-          }
-        },
-        "required": [
-          "active",
-          "authProviders",
-          "id",
-          "isAdmin",
-          "isEmailVerified",
-          "lastLoginTimestamp",
-          "nickname",
-          "regDate",
-          "socialAccounts"
-        ]
-      },
-      "LegacySocialAccounts": {
-        "type": "object",
-        "properties": {
-          "googleEmail": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "kakaoEmail": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "appleEmail": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "facebookName": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        }
-      },
-      "RegistrationDate": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "vacantSeatRegistrationTimes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegistrationTimeSlot"
-            }
-          },
-          "phase": {
-            "type": "string",
-            "enum": [
-              "CURRENT_STUDENT",
-              "FRESHMAN",
-              "COURSE_CHANGE"
-            ]
-          }
-        },
-        "required": [
-          "date",
-          "phase",
-          "vacantSeatRegistrationTimes"
-        ]
-      },
-      "RegistrationTimeSlot": {
-        "type": "object",
-        "properties": {
-          "startMinute": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "endMinute": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "required": [
-          "endMinute",
-          "startMinute"
-        ]
-      },
-      "SemesterRegistrationPeriod": {
-        "type": "object",
-        "properties": {
-          "year": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "semester": {
-            "type": "integer",
-            "format": "int32",
-            "enum": [
-              1,
-              2,
-              3,
-              4
-            ]
-          },
-          "registrationPeriodList": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegistrationDate"
-            }
-          },
-          "id": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64"
-          },
-          "createdAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "registrationPeriodList",
-          "semester",
-          "year"
-        ]
-      },
-      "LegacyAdminMailLogResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "VERIFICATION",
-              "PASSWORD_RESET",
-              "FIND_ID"
-            ]
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "PENDING",
-              "SENT",
-              "SUPPRESSED",
-              "FAILED",
-              "THROTTLED",
-              "NO_ACCOUNT",
-              "NO_EMAIL"
-            ]
-          },
-          "email": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "requestedLocalId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "subject": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "body": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "errorMessage": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "createdAt",
-          "id",
-          "status",
-          "type",
-          "updatedAt"
-        ]
-      },
-      "DiaryQuestion": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string"
-          },
-          "shortQuestion": {
-            "type": "string"
-          },
-          "answerList": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "shortAnswerList": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64"
-          },
-          "createdAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "active",
-          "answerList",
-          "question",
-          "shortAnswerList",
-          "shortQuestion"
-        ]
-      },
-      "DiaryDailyClassType": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64"
-          },
-          "createdAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "active",
-          "name"
         ]
       }
     },
