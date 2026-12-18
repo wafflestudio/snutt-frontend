@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 import { callApi, clearAuthTokens, getAuthTokens, setAuthTokens, subscribeAuthTokens } from './client';
 
-// 아이디 로그인 · 회원가입 · 로그아웃. 소셜 로그인은 3-2, 비밀번호 재설정은 3-3
+// 아이디 로그인 · 회원가입 · 로그아웃. 소셜 로그인은 3-2. 비밀번호 재설정 · 아이디 찾기는 3-3
 
 /**
  * 로그인했는지. 토큰이 바뀌면(다른 탭 포함) 다시 그린다.
@@ -55,3 +55,45 @@ export const useLogout = () => {
     if (tokens) await callApi('POST /v2/auth/logout', { body: { refreshToken: tokens.refreshToken } }).catch(() => {});
   };
 };
+
+// ── 비밀번호 재설정 (3-3) ─────────────────────────────────────────────────────
+// v2 흐름: request(아이디 → 이메일 전송 + 가린 이메일 반환) → verify(코드 확인 → resetToken) → confirm(새 비밀번호)
+
+/**
+ * 비밀번호 재설정 1단계: 아이디로 이메일 확인 + 인증코드 전송.
+ * 응답에 가린 이메일(`h**@example.com`)을 돌려준다.
+ */
+export const usePasswordResetRequest = () =>
+  useMutation({
+    mutationFn: (body: { localId: string }) => callApi('POST /v2/auth/password/reset/request', { body }),
+  });
+
+/**
+ * 비밀번호 재설정 2단계: 인증코드 확인.
+ * 성공하면 최종 단계에 쓸 `resetToken` 을 돌려준다.
+ */
+export const usePasswordResetVerify = () =>
+  useMutation({
+    mutationFn: (body: { localId: string; code: string }) => callApi('POST /v2/auth/password/reset/verify', { body }),
+  });
+
+/**
+ * 비밀번호 재설정 3단계: resetToken 과 새 비밀번호로 재설정.
+ * 성공하면 응답 본문이 없다(null).
+ */
+export const usePasswordResetConfirm = () =>
+  useMutation({
+    mutationFn: (body: { resetToken: string; newPassword: string }) =>
+      callApi('POST /v2/auth/password/reset/confirm', { body }),
+  });
+
+// ── 아이디 찾기 (3-3) ─────────────────────────────────────────────────────────
+
+/**
+ * 아이디 찾기: 이메일로 아이디를 전송한다.
+ * 성공하면 응답 본문이 없다(null). 가입된 이메일이 아니어도 같은 응답을 보낼 수 있다.
+ */
+export const useFindId = () =>
+  useMutation({
+    mutationFn: (body: { email: string }) => callApi('POST /v2/auth/id/find', { body }),
+  });
