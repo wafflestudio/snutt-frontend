@@ -1,25 +1,19 @@
-import { themeService } from "@/services/ThemeService";
+import { themeService, ThemeListType } from "@/services/ThemeService";
 import { cookieService } from "@/services/CookieService";
-import { DEFAULT_PAGE } from "@/repositories/ThemeRepository";
 
 import { MainHeader } from "@/app/_pages/Main/Header/MainHeader";
 import { ThemeListWithInifiniteScorll } from "@/app/_components/Theme/List/ThemeListWithInfiniteScroll";
 import { Back } from "@/app/_components/Common/Back";
+import { withSession } from "@/app/_components/Session/withSession";
 
 import styles from "./index.module.css";
 
 interface Props {
-  type: "BEST" | "FRIENDS";
+  type: ThemeListType;
 }
 
 export const ThemeListPage = async ({ type }: Props) => {
-  const accessToken = cookieService.getAccessToken();
-
-  const { content: themes } = await themeService.getThemes(
-    type,
-    DEFAULT_PAGE,
-    accessToken
-  );
+  const credentials = cookieService.getCredentials();
 
   return (
     <>
@@ -27,20 +21,21 @@ export const ThemeListPage = async ({ type }: Props) => {
       <section className={styles.main}>
         <Back className={styles.prev} />
         <div className={styles.themes}>
-          <ThemeListWithInifiniteScorll
-            defaultThemes={themes}
-            getMoreThemes={async (page: number) => {
-              "use server";
+          {await withSession(async () => {
+            const { content: themes, cursor } = await themeService.getThemes(
+              type,
+              undefined,
+              credentials
+            );
 
-              const { content: themes } = await themeService.getThemes(
-                type,
-                page,
-                accessToken
-              );
-
-              return themes;
-            }}
-          />
+            return (
+              <ThemeListWithInifiniteScorll
+                type={type}
+                defaultThemes={themes}
+                defaultCursor={cursor}
+              />
+            );
+          })}
         </div>
       </section>
     </>

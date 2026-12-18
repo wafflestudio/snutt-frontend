@@ -10,8 +10,12 @@ import { cookieService } from "@/services/CookieService";
 import { authService } from "@/services/AuthService";
 
 import { ThemeStoreProvider } from "@/app/_providers/ThemeProvider";
+import { SessionRefresh } from "@/app/_components/Session/SessionRefresh";
 import { UserStoreProvider } from "../_providers/UserProvider";
 import { ColorSchemeProvider } from "../_providers/ColorSchemeProvider";
+
+import { isUnauthorized } from "@/entities/Error";
+import { User } from "@/entities/User";
 
 import styles from "./index.module.css";
 import { ModalStoreProvider } from "../_providers/ModalProvider";
@@ -34,18 +38,27 @@ interface Props {
 
 export default async function RootLayout({ children }: Props) {
   const themeMode = cookieService.get("theme", "light");
-  const accessToken = cookieService.getAccessToken();
+  const credentials = cookieService.getCredentials();
 
-  const user = await authService.me(accessToken);
+  // users/me 가 실패해도 화면은 그린다. 401 이면 앱에서 새 토큰을 받은 뒤 다시 그린다
+  let user: User | null = null;
+  let unauthorized = false;
+  try {
+    user = await authService.me(credentials);
+  } catch (err) {
+    unauthorized = isUnauthorized(err);
+  }
   const buildNumber = process.env.NEXT_PUBLIC_BUILD_NUMBER;
 
   return (
     <html lang="ko" data-theme={themeMode}>
       <body className={styles.layout}>
         <ColorSchemeProvider>
-          <UserStoreProvider user={user} accessToken={accessToken!!}>
+          <UserStoreProvider user={user} credentials={credentials}>
             <ThemeStoreProvider>
-              <ModalStoreProvider>{children}</ModalStoreProvider>
+              <ModalStoreProvider>
+                {unauthorized ? <SessionRefresh key={Date.now()} /> : children}
+              </ModalStoreProvider>
             </ThemeStoreProvider>
           </UserStoreProvider>
         </ColorSchemeProvider>

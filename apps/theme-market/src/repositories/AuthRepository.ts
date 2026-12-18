@@ -1,14 +1,18 @@
-import { httpClient } from "@/clients/HttpClient";
+import { callApi } from "@/clients/HttpClient";
+import { Credentials } from "@/entities/Credentials";
 import { User } from "@/entities/User";
 
 type AuthRepository = {
-  me: (accessToken?: string) => Promise<User>;
+  me: (credentials: Credentials) => Promise<User>;
 };
 
 export const authRepositry: AuthRepository = {
-  me: async (accessToken?: string) => {
-    const res = await httpClient.get<User>("/v1/users/me", accessToken);
+  me: async (credentials) => {
+    const res = await callApi(credentials, "GET /v2/users/me");
 
-    return res;
+    return {
+      id: res.id,
+      nickname: { nickname: res.nickname, tag: res.nicknameTag },
+    };
   },
 };
