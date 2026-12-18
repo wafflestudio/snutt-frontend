@@ -62,7 +62,7 @@ function FindIdForm() {
         disabled={isSuccess}
       />
       {isSuccess && (
-        <p className="text-13-regular text-blue-600">이메일이 전송되었습니다.</p>
+        <p role="status" className="text-13-regular text-alternative">이메일이 전송되었습니다.</p>
       )}
       {findId.error && (
         <p role="alert" className="text-13-regular text-warning">
