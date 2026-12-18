@@ -124,13 +124,13 @@ export const MainScreen = () => {
         {
           onSuccess: (data) => {
             const response = data as AcceptFriendWithKakaoResponse;
-            const nickname = response.nickname;
-            Alert.alert(`${nickname.nickname}#${nickname.tag}님과\n친구가 되었습니다.`);
+            Alert.alert(`${response.nickname}#${response.nicknameTag}님과\n친구가 되었습니다.`);
 
             dispatch({ type: 'setFriend', friendId: response.id });
           },
           onError: (err) => {
-            const message = get(err, ['displayMessage']);
+            // v2 에러: RFC 7807 { type, title, status, detail }
+            const message = get(err, ['detail']) ?? get(err, ['displayMessage']);
             Alert.alert(message ? `${message}` : '친구 추가를 실패했습니다.\n잠시 후, 다시 시도해 주세요.');
           },
         },

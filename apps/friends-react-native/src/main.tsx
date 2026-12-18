@@ -1,4 +1,4 @@
-import { API_URL, ASSET_URL } from '@env';
+import { API_URL, ASSET_URL, CLIENT_KEY } from '@env';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 
@@ -36,12 +36,14 @@ type ExternalProps = {
 
 export const Main = ({
   'x-access-token': xAccessToken,
-  'x-access-apikey': xAccessApikey,
+  // native host 가 계속 전달할 수 있으므로 prop 타입은 남긴다. v2 에서는 사용하지 않는다.
+  'x-access-apikey': _xAccessApikey,
   theme,
   allowFontScaling = false,
   feature = [],
 }: ExternalProps) => {
-  const fetchClient = createFetchClient(API_URL, xAccessToken, xAccessApikey);
+  // v2: Authorization: Bearer <token>, x-os-type: web, x-client-key: <CLIENT_KEY>
+  const fetchClient = createFetchClient(API_URL, xAccessToken, CLIENT_KEY ?? '');
   const friendRepository = createFriendRepository(fetchClient);
   const assetService = createAssetService({ baseUrl: ASSET_URL });
   const timetableViewService = createTimetableViewService();

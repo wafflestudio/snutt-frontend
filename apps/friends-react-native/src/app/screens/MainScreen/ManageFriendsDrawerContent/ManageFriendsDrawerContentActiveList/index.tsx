@@ -121,7 +121,8 @@ export const ManageFriendsDrawerContentActiveList = ({ onClickFriend }: Props) =
                   patchDisplayName(bottomSheetState, {
                     onSuccess: () => setBottomSheetState({ isOpen: false }),
                     onError: (err) => {
-                      const message = get(err, ['displayMessage']);
+                      // v2 에러: RFC 7807 { type, title, status, detail }
+                      const message = get(err, ['detail']) ?? get(err, ['displayMessage']);
                       Alert.alert(message ? `${message}` : '오류가 발생했습니다.');
                     },
                   }),
