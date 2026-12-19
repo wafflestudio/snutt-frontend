@@ -9,16 +9,16 @@ snutt-web 개발 중 디자인에서 확인이 필요한 내용입니다. 답을
 
 | 프레임              | 링크                                                                                                                    |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Variables           | [Semantic](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?view=variables&var-set-id=3034-18970) |
-| 메인                | [home(1200 ~)](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-71539)               |
-| 강의 상세           | [강의 상세](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-82418)                  |
-| 강의평              | [강의평](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-80835)                     |
-| 강의 편집           | [강의상세 패널\_수정시](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3626-57185)      |
-| 필터                | [필터](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-90077)                       |
-| 직접 추가           | [직접 추가](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-87728)                  |
-| 팝업                | [팝업 예시](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-93870)                  |
-| 컴포넌트            | [Web 컴포넌트](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3214-8621)                |
-| 강의평 탭 (작업 중) | [강의평 메인](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3258-28072)                |
+| Variables           | [Semantic](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?view=variables&var-set-id=3034-18970) |
+| 메인                | [home(1200 ~)](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-71539)               |
+| 강의 상세           | [강의 상세](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-82418)                  |
+| 강의평              | [강의평](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-80835)                     |
+| 강의 편집           | [강의상세 패널\_수정시](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3626-57185)      |
+| 필터                | [필터](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-90077)                       |
+| 직접 추가           | [직접 추가](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-87728)                  |
+| 팝업                | [팝업 예시](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-93870)                  |
+| 컴포넌트            | [Web 컴포넌트](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3214-8621)                |
+| 강의평 탭 (작업 중) | [강의평 메인](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3258-28072)                |
 
 ---
 
@@ -195,7 +195,7 @@ Variable 에 연결만 하면 됩니다.
 
 ### 4-8. 직접 추가
 
-[직접 추가](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-87728) · `시간 추가 클릭시` 프레임을 기준으로 만들면서 정해지지 않은 것입니다. 지금 개발한 동작은 [5장](#5-개발에서-임시로-정한-것)에 있습니다.
+[직접 추가](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-87728) · `시간 추가 클릭시` 프레임을 기준으로 만들면서 정해지지 않은 것입니다. 지금 개발한 동작은 [5장](#5-개발에서-임시로-정한-것)에 있습니다.
 
 1. **`<` 와 `×`**: 폼 위의 두 버튼이 하는 일이 궁금합니다. 지금은 `<` 와 취소는 검색 목록으로 돌아가고, `×` 는 패널을 접습니다. 강의 상세 위의 `<` · `×` 는 둘 다 상세만 닫고 목록 패널은 남깁니다(11-14 에 `×` 가 패널을 접던 것을 바꿈). 강의 상세에서 두 버튼이 같은 일을 하는데, 하나만 두어도 될까요?
 2. **시간 선택 목록**: 시작 · 끝 시간을 몇 분 단위로, 몇 시부터 몇 시까지 고르게 할까요? Figma 에는 처음 값(월 오전 9:00 ~ 오전 10:00)만 있습니다. 수업이 :15, :45, :50 에 끝나는 경우가 많아 지금은 5분 단위, 오전 6:00 ~ 자정으로 했습니다.
@@ -209,7 +209,7 @@ Variable 에 연결만 하면 됩니다.
 
 ### 4-9. 강의 상세
 
-[강의 상세](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3177-82418) 와 그 옆의 상세 패널 프레임(430 × 1221)을 기준으로 만들면서 정해지지 않은 것입니다.
+[강의 상세](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3177-82418) 와 그 옆의 상세 패널 프레임(430 × 1221)을 기준으로 만들면서 정해지지 않은 것입니다.
 
 1. **직접 추가한 강의의 상세**: 직접 추가한 강의는 수강편람 정보(학과, 강좌번호 등)가 없습니다. 지금은 `수강 정보` 와 `강의계획서` 를 빼고, 학점을 강의명 · 교수 아래에 둡니다. 이렇게 보여 줘도 될까요?
 2. **정원(재학생)**: `정원(재학생)` 을 `80(60)` 처럼 정원 뒤 괄호에 재학생 정원(정원 − 신입생 정원)을 쓰는 것으로 이해했습니다. 맞나요?
@@ -228,7 +228,7 @@ Variable 에 연결만 하면 됩니다.
 
 ### 4-11. 검색 결과
 
-[Web 컴포넌트](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3214-8621) 의 `cell` · `검색 목록 영역` 을 기준으로 만들면서 정해지지 않은 것입니다.
+[Web 컴포넌트](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3214-8621) 의 `cell` · `검색 목록 영역` 을 기준으로 만들면서 정해지지 않은 것입니다.
 
 1. **검색어가 없을 때**: 서버가 검색어 없이도 학기의 모든 강의를 주어서, 검색 탭을 열면 바로 전체 강의를 보여 줍니다. 검색어를 쳐야 결과를 보여 주는 쪽이 맞을까요?
 2. ~~**회색 배경 `cell`**~~ ✅ 해소 (10-13): 두 번째 변형의 이름이 `호버` 로 정해져 커서를 올렸을 때로 쓴 것이 맞습니다.
@@ -320,7 +320,7 @@ Figma 에 친구 화면이 아직 없어(완료 · 작업 중 영역 모두, 10-
 
 ### 4-19. 강의평 보기
 
-완료 영역 `home` 섹션의 [강의평 상세](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3406-36178) 프레임을 기준으로 강의 상세의 `강의평` 쪽을 만들면서 정해지지 않은 것입니다. 강의평 작성 · 좋아요 · ⋮ 메뉴는 다음 단위(8-5)에서 만듭니다.
+완료 영역 `home` 섹션의 [강의평 상세](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3406-36178) 프레임을 기준으로 강의 상세의 `강의평` 쪽을 만들면서 정해지지 않은 것입니다. 강의평 작성 · 좋아요 · ⋮ 메뉴는 다음 단위(8-5)에서 만듭니다.
 
 1. **태그 탭 통계**: `성적 · 과제 · 수강신청 · 팀플` 탭과 `한 만큼 나와요 90%` 같은 막대를 주는 API 가 없습니다(v2 명세에 없음, 백엔드 문의 중). 가짜 값을 보여 줄 수 없어 지금은 탭 자체를 뺐습니다. 서버가 생기기 전까지 빼 두어도 될까요?
 2. **이메일 인증**: 강의평은 이메일 인증을 한 사용자만 볼 수 있습니다(서버가 403). 지금은 강의평 자리에 서버 문구 `이메일 인증이 완료된 후 강의평을 확인할 수 있습니다` 만 띄웁니다. 인증 화면 · 인증하러 가는 버튼 디자인이 필요합니다.
@@ -406,7 +406,7 @@ Figma 에 친구 화면이 아직 없어(완료 · 작업 중 영역 모두, 10-
 
 ### 4-27. 강의평 작성 · 좋아요 · ⋮ 메뉴
 
-완료 영역 `home` 섹션의 [강의평 상세](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3406-36178) 프레임에는 `강의평 작성` 버튼과 좋아요 수(누르지 않은 모양)만 있어서, 나머지는 기존 모달 · 드롭다운 · 팝업으로 만들었습니다(8-5).
+완료 영역 `home` 섹션의 [강의평 상세](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3406-36178) 프레임에는 `강의평 작성` 버튼과 좋아요 수(누르지 않은 모양)만 있어서, 나머지는 기존 모달 · 드롭다운 · 팝업으로 만들었습니다(8-5).
 
 1. **작성 화면**: 버튼을 누르면 폭 400 모달을 엽니다. 위에서부터 제목 `강의평 작성` 과 강의명, `수강 학기` 드롭다운, `총점`(별 28px), `항목별 점수`(성적 · 강의력 · 유익함 · 널널함, 별 20px), 본문 입력칸(6줄), `취소` · `등록` 입니다. 모두 채워야 `등록` 을 누를 수 있습니다. 모달이 아니라 패널 안에서 쓰는 화면이 따로 있을까요?
    ✅ 해소 (2026-11-26): `강의평` 섹션의 `강의평_강의평 작성` 이 패널 안 화면이라 모달을 없애고 같은 폼으로 바꿨습니다. 강의 상세에서는 강의평 자리에 폼을 그리고(위의 강의명 · 전환 버튼은 그대로), 강의평 탭에서는 패널 전체를 씁니다. 질문 문구 · `작성완료` 도 프레임대로 바꿨습니다(`강의 리뷰 선택` 은 [4-30](#4-30-강의평-탭) 9번). 남은 것은 [4-30](#4-30-강의평-탭) 7 ~ 9번.
@@ -437,7 +437,7 @@ Figma 에 친구 화면이 아직 없어(11-14 확인) 메인 화면의 시간�
 
 ### 4-31. 친구 (11-25 프레임)
 
-작업 중 영역의 [`친구시간표`](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3465-22634) 섹션을 완료로 보고 8-1 · 8-2 · 8-3 을 맞췄습니다. 프레임으로 정해지지 않은 것은 아래처럼 임시로 정했습니다.
+작업 중 영역의 [`친구시간표`](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3465-22634) 섹션을 완료로 보고 8-1 · 8-2 · 8-3 을 맞췄습니다. 프레임으로 정해지지 않은 것은 아래처럼 임시로 정했습니다.
 
 1. **고른 친구 표시**: 목록에서 지금 시간표를 보고 있는 친구의 줄에 표시가 없습니다. 지금은 고른 줄과 커서를 올린 줄을 `Background/light`(둥글기 6)로 칠합니다. 고른 모양을 알려 주세요.
 2. **붙인 이름이 있는 친구**: 프레임의 줄 · 헤더는 모두 `닉네임#태그` 입니다. 지금은 이름을 붙였으면 그 이름만, 없으면 `닉네임#태그` 를 보여 줍니다. 붙인 이름과 `닉네임#태그` 를 함께 보여 줘야 할까요?
@@ -456,7 +456,7 @@ Figma 에 친구 화면이 아직 없어(11-14 확인) 메인 화면의 시간�
 
 ### 4-29. 11-24 수정분
 
-1. **강의 편집에서 고칠 수 있는 칸**: 새 [강의상세 패널\_수정시](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3626-57185) 프레임도 강의명만 입력칸이고 교수 · 비고 · 시간 및 장소는 글자 그대로입니다. 지금은 4-14 1번처럼 강의명 · 교수 · 색상 · 비고 · 시간 및 장소(직접 추가한 강의는 학점도)를 고칩니다. 강의명 · 색상만 고치는 것이 맞을까요?
+1. **강의 편집에서 고칠 수 있는 칸**: 새 [강의상세 패널\_수정시](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3626-57185) 프레임도 강의명만 입력칸이고 교수 · 비고 · 시간 및 장소는 글자 그대로입니다. 지금은 4-14 1번처럼 강의명 · 교수 · 색상 · 비고 · 시간 및 장소(직접 추가한 강의는 학점도)를 고칩니다. 강의명 · 색상만 고치는 것이 맞을까요?
 2. **편집 중 아래 링크**: 프레임에서는 편집 중에도 `지도에서 보기`, `강의계획서` · `강의편집` · `삭제` 가 그대로 있고 그 아래 20px 에 `취소` · `저장` 이 있습니다. 지금은 편집 중에 이 링크들을 숨기고 그 자리에 버튼만 둡니다. 편집 중에 `강의편집` 을 다시 누를 일이 없어 그대로 두었는데, 링크를 보여 줘야 할까요?
 3. **`button` 변형 이름**: 변형이 `disabled`(회색, 예시 `취소`) · `enabled`(민트, 예시 `추가`)입니다. 회색이 `취소` 같은 보조 버튼 모양인지, `추가` · `저장` 을 누를 수 없을 때의 모양인지 알려 주세요. 지금은 회색을 보조 버튼에 쓰고, 누를 수 없는 버튼은 원래 색을 40% 로 흐리게 그립니다. 회색 배경은 hex `#F7F7F7` 이라 같은 값의 `Background/light` 를 씁니다.
 4. **`button` 글자**: 15px Medium, 줄 높이 22, 자간 −0.408px 로 텍스트 스타일이 없습니다. 지금은 임시 스타일 `15-medium`(줄 높이 120%, 자간 0)을 씁니다. 버튼 높이는 38 로 같습니다. 텍스트 스타일을 만들어 주실 수 있을까요?
@@ -466,7 +466,7 @@ Figma 에 친구 화면이 아직 없어(11-14 확인) 메인 화면의 시간�
 
 ### 4-30. 강의평 탭
 
-작업 중 영역의 [강의평](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3258-28071) 섹션을 완료로 보고 좌측 바 `강의평` 탭(`/reviews`)을 만들면서 정해지지 않은 것 · 프레임끼리 다른 것입니다(8-6). 시간표 쪽은 메인 화면과 같고, 패널 자리에 강의평을 둡니다.
+작업 중 영역의 [강의평](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3258-28071) 섹션을 완료로 보고 좌측 바 `강의평` 탭(`/reviews`)을 만들면서 정해지지 않은 것 · 프레임끼리 다른 것입니다(8-6). 시간표 쪽은 메인 화면과 같고, 패널 자리에 강의평을 둡니다.
 
 1. **태그 칩과 정렬**: 서버의 둘러보기 태그는 `최신` · `추천` · `명강` · `꿀강` 등이고 제목은 서버가 줍니다. `강의평 메인` 은 `명강` 칩과 `추천순` 을 함께 고른 모양인데, 서버는 태그 하나로만 목록을 줍니다. 지금은 `최신` · `추천` 태그를 `최신순` · `추천순` 버튼으로 두고 나머지만 칩으로 보여 주며, 칩을 고르면 정렬 버튼을 숨깁니다. 처음에는 칩 없이 `추천순` 이고 같은 칩을 다시 누르면 풀립니다. 칩과 정렬을 어떻게 함께 쓰는지 알려 주세요.
 2. **검색과 필터**: 검색어가 있으면 강좌(강의명 · 교수명)를 찾아 `강의명`, `★ 4.0 (12)` · 교수 줄로 보여 주고, 누르면 그 강좌의 강의평을 엽니다. `검색 목록 영역` 은 적용한 필터 칩(`3학점` · `평점 높은 순` · `명강`)과 강의평 목록인데, 검색 결과가 강좌 목록인지 강의평 목록인지, 필터 모달은 메인 검색 필터와 같은지 알려 주세요. 지금은 검색창의 필터 버튼과 필터 칩을 뺐습니다.
@@ -481,7 +481,7 @@ Figma 에 친구 화면이 아직 없어(11-14 확인) 메인 화면의 시간�
 
 ### 4-32. 더보기
 
-작업 중 영역의 [더보기](https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/SNUTT_web-171016~-?node-id=3518-29790) 섹션을 완료로 보고 만들면서 정해지지 않은 것입니다.
+작업 중 영역의 [더보기](https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web?node-id=3518-29790) 섹션을 완료로 보고 만들면서 정해지지 않은 것입니다.
 
 1. **패널 위치**: 좌측 바 `더보기` 를 누르면 목록 패널 자리(430px)에 더보기 패널을 열고 시간표는 옆에 그대로 둡니다. 안의 화면은 `<` 로 더보기 목록에, `×` 로 패널을 접고, 목록의 `dock_to_right` 도 패널을 접습니다. 다시 펼치는 것은 다른 패널처럼 좌측 바입니다. 맞을까요?
 2. **아이디**: `더보기_내 계정` 의 `보안 > 아이디` 는 서버의 내 정보에 아이디가 없어 줄을 뺐습니다. 서버에 추가를 요청할까요, 줄을 뺄까요?

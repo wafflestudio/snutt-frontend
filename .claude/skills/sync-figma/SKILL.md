@@ -1,11 +1,13 @@
 ---
 name: sync-figma
-description: Figma `SNUTT_web(171016~)` 의 완료 영역(`home` 섹션, `Web 컴포넌트` 섹션)에서 마지막 반영 이후 바뀐 디자인을 찾아 snutt-web 코드와 문서(개발 플랜, 디자인 문의)에 반영한다. "피그마 업데이트 반영", "완료 탭 바뀐 거 반영", "디자인 바뀌었대" 같은 요청에 쓴다.
+description: Figma `SNUTT Web` 의 완료 영역(`Web 컴포넌트` · `home` · `강의평` · `친구시간표` · `더보기` · `다크모드` 섹션)에서 마지막 반영 이후 바뀐 디자인을 찾아 snutt-web 코드와 문서(개발 플랜, 디자인 문의)에 반영한다. "피그마 업데이트 반영", "완료 탭 바뀐 거 반영", "디자인 바뀌었대" 같은 요청에 쓴다.
 ---
 
 # Figma 완료 영역 반영
 
-Figma 는 Chrome 확장(claude-in-chrome)으로 Dev Mode 로 본다. 레이어 복사 · Code 탭 · 내보내기는 막혀 있어 화면과 Inspect 패널의 값을 읽는다.
+Figma 파일: `SNUTT Web` (https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web) 의 `웹 업데이트` 페이지. 2026-12 에 `SNUTT_web(171016~)` (`LkgyyqYOaZXnbXcCGobavU`) 에서 옮겨 왔고 node-id 는 그대로다.
+
+Chrome 확장(claude-in-chrome)으로 본다. 이 파일은 보기 권한뿐이라 **Dev Mode 가 막혀 있다**(`&m=dev` 로 열면 "Upgrade to work in Dev Mode" 가 뜬다. `Not now` 로 닫으면 디자인 모드로 열린다). 디자인 모드의 오른쪽 Properties 패널에서 크기 · 글꼴 · 색을 읽는다. 에셋 내보내기는 된다: 새 아이콘 · 이미지는 레이어를 골라 Properties 아래 Export 로 SVG 를 받아 `apps/snutt-web/design-icons/` 에 넣고(색은 `currentColor` 로 바꾼다) `yarn generate:icons` 를 돌린다.
 
 ## 1. 작업 공간
 
@@ -24,14 +26,24 @@ cd ../snutt-frontend-figma && yarn install --frozen-lockfile   # 몇 분 걸린�
 
 ## 3. 바뀐 것 찾기
 
-1. 섹션을 연다: `home` 은 `?node-id=3177-70222&m=dev`, `Web 컴포넌트` 는 `?node-id=3214-8621&m=dev`. 렌더링이 느려 10초 이상 기다린다.
-2. 오른쪽 Inspect 의 **Compare with previous versions** → 왼쪽 History 에서 마지막 반영 날짜 **직전** 버전을 고른다. 아래 Layers 에 `Added` / `Edited` / `Removed` 가 나온다.
-   - `Web 컴포넌트` 는 컴포넌트 · 변형 단위로 나와 쓸 만하다. 항목을 누르면 오른쪽에 속성 변경(크기, 여백 등)이 보인다.
-   - `home` 은 디자이너가 프레임을 새로 만들어 바꾸는 일이 많아 대부분 `Added` 로만 나온다. 이때는 프레임을 하나씩 열어 지금 앱과 직접 비교한다.
+1. 섹션을 연다 (`?node-id=...`, 렌더링이 느려 10초 이상 기다린다):
+
+   | 섹션           | node-id      |
+   | -------------- | ------------ |
+   | `Web 컴포넌트` | `3214-8621`  |
+   | `home`         | `3177-70222` |
+   | `강의평`       | `3258-28071` |
+   | `친구시간표`   | `3465-22634` |
+   | `더보기`       | `3743-49458` |
+   | `다크모드`     | `3729-31649` |
+
+   `다크모드` 는 `home` · `강의평` · `친구시간표` · `더보기` 의 다크 버전 프레임을 모아 둔 섹션이다.
+
+2. 바뀐 곳 찾기: Dev Mode 의 **Compare with previous versions** 는 쓸 수 없다. 파일 이름 옆 `⌄` → **Show version history** 에서 마지막 반영 날짜 **직전** 버전을 열어 지금 버전과 번갈아 본다. 무료 팀이라 기록은 최근 30일 정도만 남는다. 기록에 없는 오래된 변경은 프레임을 하나씩 열어 지금 앱과 직접 비교한다.
 3. 프레임 보기:
    - 섹션 화면에서 프레임 이름을 누르고 `Shift+2` 로 확대, `Cmd+\` 로 UI 를 숨기고 스크린샷. 다음 프레임은 URL 로 섹션을 다시 열어 이름을 누른다.
    - `Tab` / `Shift+Tab` 은 형제 레이어로 넘어가지만 레이어 순서가 캔버스 배치와 달라 빠뜨리기 쉽다.
-   - 값 읽기: `Cmd+클릭` 으로 가장 안쪽 레이어, `Shift+Enter` 로 부모. Inspect 에 크기 · 여백 · 색 토큰 이름(`Background/deem` 등)이 나온다. 색이 토큰이 아니면 hex 가 나온다.
+   - 값 읽기: `Cmd+클릭` 으로 가장 안쪽 레이어, `Shift+Enter` 로 부모. 오른쪽 Properties 에 크기 · 여백 · 색이 나온다 (Dev Mode 때는 색 토큰 이름(`Background/deem` 등)이 보였는데, 디자인 모드에서도 보이는지는 아직 확인 안 함).
 4. 지금 앱과 비교한다: 개발 서버(`localhost:3000`)에서 같은 상태를 띄워 나란히 본다. 로그인 토큰은 origin 별로 저장되므로 워크트리 코드를 볼 때도 3000 번 포트를 쓴다 (기존 서버를 잠시 멈추고 워크트리에서 `yarn dev`, 끝나면 되돌린다).
 
 ## 4. 나누기
