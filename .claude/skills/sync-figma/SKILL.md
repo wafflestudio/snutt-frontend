@@ -7,7 +7,7 @@ description: Figma `SNUTT Web` 의 완료 영역(`Web 컴포넌트` · `home` ·
 
 Figma 파일: `SNUTT Web` (https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web) 의 `웹 업데이트` 페이지. 2026-12 에 `SNUTT_web(171016~)` (`LkgyyqYOaZXnbXcCGobavU`) 에서 옮겨 왔고 node-id 는 그대로다.
 
-Chrome 확장(claude-in-chrome)으로 본다. 이 파일은 보기 권한뿐이라 **Dev Mode 가 막혀 있다**(`&m=dev` 로 열면 "Upgrade to work in Dev Mode" 가 뜬다. `Not now` 로 닫으면 디자인 모드로 열린다). 디자인 모드의 오른쪽 Properties 패널에서 크기 · 글꼴 · 색을 읽는다.
+Chrome 확장(claude-in-chrome)으로 본다. 이 파일은 보기 권한뿐이라 **Dev Mode 가 막혀 있다**(`&m=dev` 로 열면 "Upgrade to work in Dev Mode" 가 뜬다. `Not now` 로 닫으면 디자인 모드로 열린다). 디자인 모드의 오른쪽 Properties 패널에서 크기 · 글꼴 · 색을 읽는다. 에셋 내보내기는 된다: 새 아이콘 · 이미지는 레이어를 골라 Properties 아래 Export 로 SVG 를 받아 `apps/snutt-web/design-icons/` 에 넣고(색은 `currentColor` 로 바꾼다) `yarn generate:icons` 를 돌린다.
 
 ## 1. 작업 공간
 
