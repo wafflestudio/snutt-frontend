@@ -1,6 +1,6 @@
 # snutt-web 디자인 스펙
 
-> Figma 레퍼런스: https://www.figma.com/design/LkgyyqYOaZXnbXcCGobavU/ (임시)
+> Figma 레퍼런스: https://www.figma.com/design/W2ktdwCWfBIRGBOyPTht37/SNUTT-Web
 > 조사 기준: 레퍼런스 페이지 프로토타입 (100 프레임)
 
 ---
