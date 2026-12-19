@@ -40,10 +40,12 @@ cd ../snutt-frontend-figma && yarn install --frozen-lockfile   # 몇 분 걸린�
    `다크모드` 는 `home` · `강의평` · `친구시간표` · `더보기` 의 다크 버전 프레임을 모아 둔 섹션이다.
 
 2. 바뀐 곳 찾기: Dev Mode 의 **Compare with previous versions** 는 쓸 수 없다. 파일 이름 옆 `⌄` → **Show version history** 에서 마지막 반영 날짜 **직전** 버전을 열어 지금 버전과 번갈아 본다. 무료 팀이라 기록은 최근 30일 정도만 남는다. 기록에 없는 오래된 변경은 프레임을 하나씩 열어 지금 앱과 직접 비교한다.
+   - 12-02 이전 변경은 예전 파일(`LkgyyqYOaZXnbXcCGobavU`)의 `home` 섹션에서 Dev Mode **Compare with previous versions** 로 아직 볼 수 있다(2026-12-19 확인). 예전 파일에는 `home` 만 남았다.
+   - 버전 기록에서 변경 대부분은 색을 Variables 로 다시 연결한 것이다. 항목을 눌러 오른쪽에 Color 값이 바뀐 것만 보면 된다.
 3. 프레임 보기:
    - 섹션 화면에서 프레임 이름을 누르고 `Shift+2` 로 확대, `Cmd+\` 로 UI 를 숨기고 스크린샷. 다음 프레임은 URL 로 섹션을 다시 열어 이름을 누른다.
    - `Tab` / `Shift+Tab` 은 형제 레이어로 넘어가지만 레이어 순서가 캔버스 배치와 달라 빠뜨리기 쉽다.
-   - 값 읽기: `Cmd+클릭` 으로 가장 안쪽 레이어, `Shift+Enter` 로 부모. 오른쪽 Properties 에 크기 · 여백 · 색이 나온다 (Dev Mode 때는 색 토큰 이름(`Background/deem` 등)이 보였는데, 디자인 모드에서도 보이는지는 아직 확인 안 함).
+   - 값 읽기: `Cmd+클릭` 으로 가장 안쪽 레이어, `Shift+Enter` 로 부모. 오른쪽 Properties 에 크기 · 여백 · 색이 나온다 (디자인 모드에서도 색 토큰 이름(`Background/Normal` 등)이 hex 옆에 보인다. 2026-12-19 확인).
 4. 지금 앱과 비교한다: 개발 서버(`localhost:3000`)에서 같은 상태를 띄워 나란히 본다. 로그인 토큰은 origin 별로 저장되므로 워크트리 코드를 볼 때도 3000 번 포트를 쓴다 (기존 서버를 잠시 멈추고 워크트리에서 `yarn dev`, 끝나면 되돌린다).
 
 ## 4. 나누기
