@@ -1,11 +1,10 @@
 import { FriendId } from '../../entities/friend';
 import { UserId } from '../../entities/user';
 
+/** v2 `POST /v2/friends/accept-link/{requestToken}` 응답 */
 export type AcceptFriendWithKakaoResponse = {
   id: FriendId;
   userId: UserId;
-  nickname: {
-    nickname: string;
-    tag: string;
-  };
+  nickname: string;
+  nicknameTag: string;
 };

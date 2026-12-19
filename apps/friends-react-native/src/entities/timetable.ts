@@ -1,7 +1,6 @@
 export type FullTimetable = {
   id: string;
-  theme: number;
-  lectures: ({
+  lectures: {
     id: string;
     courseTitle: string;
     classPlaceAndTimes: {
@@ -10,8 +9,7 @@ export type FullTimetable = {
       startMinute: number;
       endMinute: number;
     }[];
-  } & (
-    | { color: Record<'bg' | 'fg', never>; colorIndex: 0 }
-    | { color: Record<'bg' | 'fg', string>; colorIndex: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 }
-  ))[];
+    /** v2 API 에서 서버가 친구 테마를 적용해 계산한 색. bg/fg 모두 항상 존재한다. */
+    color: { bg: string; fg: string };
+  }[];
 };

@@ -8,19 +8,18 @@ import { Year } from '../entities/year';
 import { AcceptFriendWithKakaoResponse } from './responses/Friend';
 
 export type FriendRepository = {
-  listFriends: (req: { state: 'ACTIVE' | 'REQUESTED' | 'REQUESTING' }) => Promise<{
-    content: {
+  listFriends: (req: { state: 'ACTIVE' | 'REQUESTED' | 'REQUESTING' }) => Promise<
+    {
       id: FriendId;
       userId: UserId;
-      displayName?: DisplayName;
-      nickname: { nickname: Nickname; tag: NicknameTag };
+      displayName?: DisplayName | null;
+      nickname: Nickname;
+      nicknameTag: NicknameTag;
       createdAt: Timestamp;
-    }[];
-    totalCount: number;
-    nextPageToken: null; // 현재는 페이징이 없으므로 무조건 null
-  }>;
+    }[]
+  >;
 
-  requestFriend: (req: { nickname: Nickname }) => Promise<void>;
+  requestFriend: (req: { nickname: Nickname; nicknameTag: NicknameTag }) => Promise<void>;
 
   acceptFriend: (req: { friendId: FriendId }) => Promise<void>;
 

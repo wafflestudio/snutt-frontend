@@ -37,11 +37,13 @@ type ExternalProps = {
 export const Main = ({
   'x-access-token': xAccessToken,
   'x-access-apikey': xAccessApikey,
+  'x-os-type': xOsType,
   theme,
   allowFontScaling = false,
   feature = [],
 }: ExternalProps) => {
-  const fetchClient = createFetchClient(API_URL, xAccessToken, xAccessApikey);
+  // v2 헤더: Authorization: Bearer <xAccessToken>, x-client-key: <xAccessApikey>, x-os-type: <xOsType>
+  const fetchClient = createFetchClient(API_URL, xAccessToken, xAccessApikey, xOsType);
   const friendRepository = createFriendRepository(fetchClient);
   const assetService = createAssetService({ baseUrl: ASSET_URL });
   const timetableViewService = createTimetableViewService();

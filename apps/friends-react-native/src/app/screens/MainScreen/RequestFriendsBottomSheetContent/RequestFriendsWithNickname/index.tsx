@@ -35,8 +35,9 @@ export const RequestFriendsWithNickname = () => {
                 closeAddFriendModal();
               },
               onError: (err) => {
-                const displayMessage = get(err, ['displayMessage']);
-                Alert.alert(displayMessage ? `${displayMessage}` : '오류가 발생했습니다.');
+                // v2 에러: RFC 7807 { type, title, status, detail }
+                const message = get(err, ['detail']) ?? get(err, ['displayMessage']);
+                Alert.alert(message ? `${message}` : '오류가 발생했습니다.');
               },
             }),
           disabled: !isValid,
