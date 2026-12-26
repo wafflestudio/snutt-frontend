@@ -75,10 +75,15 @@ snutt-web 개발 중 디자인에서 확인이 필요한 내용입니다. 답을
 
 ✅ 대부분 해소 (2026-11-14): 11-09 에 아이콘이 `Icon/*` 컴포넌트가 되었고 SVG 21개와 로고를 받아 모두 바꿨습니다(`apps/snutt-web/design-icons/`). 아직 받지 못해 Material Symbols 로 남은 것은 아래입니다. 받을 수 있을까요?
 
-- 검색창의 검색 아이콘(`Icon/glass`)과 필터 아이콘(`ic/condition/normal`)
-- 담긴 강의의 빼기 `−`, 강의계획서 `↗`, 별점 `★`, 기본 시간표 체크, 학기 선택 `⌄`
-- 공유 · 다운로드([4-20](#4-20-시간표-내보내기-공유--다운로드)), 강의 상세의 복사 · 새로고침, 강의평 좋아요
-- 11-18 에 `Web 컴포넌트` 에 추가된 `Icon/duplicate`. 어디에 쓰는 아이콘인지도 알려 주세요(완료 영역 화면에는 아직 없습니다)
+- ~~검색창의 검색 아이콘(`Icon/glass`)과 필터 아이콘(`ic/condition/normal`)~~ ✅ (12-19) `Input/SearchBar` 의 `Search Icon` · `ic_search_condition` 에서 내보내 바꿨습니다
+- 담긴 강의의 빼기 `−`, ~~강의계획서 `↗`, 별점 `★`, 기본 시간표 체크, 학기 선택 `⌄`~~
+  - ✅ (12-19) `↗` · `★` 는 `List/CourseItem`, 체크는 `Input/Checkbox`(`checked=true`), 학기 `⌄` 는 `Header/SemesterSelector`, 다른 `⌄`(셀렉트 · 펼치기)는 `Icon/Arrow`(`small, down`)에서 내보내 바꿨습니다
+  - 빼기 `−` 는 Figma 에 없어(`Button/Add` 는 `+` 만) Material 로 남겼습니다. 필터 모달 별점의 빈 별(☆)도 Figma 에 없어 Material 입니다
+  - 체크의 흰 체크 표시는 지금처럼 비워서(배경이 보이게) 그립니다. 흰색으로 칠해야 하면 알려 주세요
+- 공유 · 다운로드([4-20](#4-20-시간표-내보내기-공유--다운로드)), 강의 상세의 복사 · 새로고침, ~~강의평 좋아요~~
+  - ✅ (12-19) 좋아요는 `Button/Like` 의 엄지(`unselected` · `selected`)로 바꿨습니다. 누르면 채운 엄지입니다
+  - 공유 · 다운로드 · 새로고침은 Figma 에 없어 Material 로 남겼습니다
+- ~~11-18 에 `Web 컴포넌트` 에 추가된 `Icon/duplicate`~~ ✅ (12-19) `Icon/Duplicate`(30px)를 받아 두었습니다(`IconDuplicate`). 어디에 쓰는 아이콘인지 알려 주세요(완료 영역 화면에는 아직 없습니다)
 
 ---
 
