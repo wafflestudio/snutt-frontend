@@ -7,7 +7,7 @@ const getOrigin = (page: Page) => new URL(page.url()).origin;
 const login = async (page: Page) => {
   await page.getByRole('textbox', { name: '아이디' }).fill('snutt');
   await page.getByLabel('비밀번호').fill('password1');
-  await page.getByRole('button', { name: '로그인' }).click();
+  await page.getByRole('button', { name: '로그인', exact: true }).click();
 };
 
 test('허용 안 된 origin 이면 오류 화면을 보여 주고 목록이 없다', async ({ page }) => {
@@ -27,7 +27,9 @@ test('미로그인 상태에서 접근하면 로그인 폼을 보여 준다', as
   await page.goto('/');
   const origin = getOrigin(page);
   await page.goto(`/timetable-picker?origin=${encodeURIComponent(origin)}`);
-  await expect(page.getByRole('button', { name: '로그인' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '로그인', exact: true })).toBeVisible();
+  // 소셜 로그인은 넣지 않는다 (InlineLogin)
+  await expect(page.getByRole('button', { name: /로 로그인$/ })).toHaveCount(0);
 });
 
 /**
@@ -115,7 +117,7 @@ test('모바일 뷰포트에서도 로그인 · 목록 · 확인이 보인다', 
   await pickerPage.waitForLoadState();
 
   // 로그인 폼이 보인다
-  await expect(pickerPage.getByRole('button', { name: '로그인' })).toBeVisible();
+  await expect(pickerPage.getByRole('button', { name: '로그인', exact: true })).toBeVisible();
   await login(pickerPage);
 
   // 목록이 보인다 (세로 레이아웃)

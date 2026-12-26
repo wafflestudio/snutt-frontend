@@ -4,7 +4,7 @@ import { ACCOUNT, expect, FRIEND_INVITE_TOKEN, test } from './fixtures';
 const login = async (page: Page) => {
   await page.getByRole('textbox', { name: '아이디' }).fill(ACCOUNT.localId);
   await page.getByLabel('비밀번호').fill(ACCOUNT.password);
-  await page.getByRole('button', { name: '로그인' }).click();
+  await page.getByRole('button', { name: '로그인', exact: true }).click();
 };
 
 /** 시간표의 강의 블록 (요일마다 하나씩 있어서 첫 블록만 본다) */
@@ -18,7 +18,7 @@ test('로그인하지 않았으면 로그인 화면으로 보내고, 틀리면 �
 
   await page.getByRole('textbox', { name: '아이디' }).fill(ACCOUNT.localId);
   await page.getByLabel('비밀번호').fill('wrong');
-  await page.getByRole('button', { name: '로그인' }).click();
+  await page.getByRole('button', { name: '로그인', exact: true }).click();
   await expect(page.getByText('아이디 또는 비밀번호가 올바르지 않습니다')).toBeVisible();
 });
 

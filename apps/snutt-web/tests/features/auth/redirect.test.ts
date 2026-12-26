@@ -17,4 +17,12 @@ describe('getNextPath', () => {
     expect(getNextPath('?next=https%3A%2F%2Fevil.example')).toBe('/');
     expect(getNextPath('?next=%2F%5Cevil.example')).toBe('/');
   });
+
+  it('브라우저가 다른 사이트로 읽는 경로도 막는다 (탭 · 줄바꿈은 지워지고 `.` 은 접힌다)', () => {
+    expect(getNextPath('?next=%2F%09%2Fevil.example')).toBe('/');
+    expect(getNextPath('?next=%2F%0A%2Fevil.example')).toBe('/');
+    expect(getNextPath('?next=%2F%0D%5Cevil.example')).toBe('/');
+    expect(getNextPath('?next=%2F.%2F%2Fevil.example')).toBe('/');
+    expect(getNextPath('?next=%2F%2F%5B')).toBe('/');
+  });
 });
