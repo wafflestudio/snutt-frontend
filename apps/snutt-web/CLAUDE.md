@@ -85,6 +85,7 @@ export const timetableQueries = {
 - 접속 주소와 앱 key 는 `.env.local` 의 `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_CLIENT_KEY` (git 에 올리지 않는다). `x-os-type` 은 `web` 고정.
 - 소셜 로그인 앱 키: `NEXT_PUBLIC_KAKAO_REST_API_KEY`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_FACEBOOK_APP_ID` (공개 값. 배포 workflow 는 이름 앞에 `SNUTT_WEB_` 를 붙인 secret 에서 읽는다. 예: `SNUTT_WEB_KAKAO_REST_API_KEY`). provider 토큰 받기는 `shared/lib/social-auth.ts` 한 곳에 있다. 카카오 Redirect URI 는 `<origin>/oauth/kakao`.
 - 네이버 지도 Client ID: `NEXT_PUBLIC_NAVER_MAP_CLIENT_ID` (공개 값. 배포는 secret `SNUTT_WEB_NAVER_MAP_CLIENT_ID`). SDK 로드는 `shared/lib/naver-map.ts`. 없으면 강의 상세의 지도를 숨긴다.
+- 카카오 JavaScript 키: `NEXT_PUBLIC_KAKAO_JS_KEY` (공개 값. 배포는 secret `SNUTT_WEB_KAKAO_JS_KEY`). SDK 로드는 `shared/lib/kakao.ts`. 없으면 친구 초대에서 `카카오톡으로 보내기` 를 숨기고 링크 복사만 남긴다.
 - `NEXT_PUBLIC_TIMETABLE_PICKER_ORIGINS`: timetable-picker 팝업/WebView 를 열 수 있는 origin 목록(콤마 구분). 빌드 시 번들에 inlined. 없으면 모든 요청을 거부한다.
 - 실제 서버와의 연결은 개발 서버의 `/login` 에서 로그인해서 확인한다. (`/api-check` 는 응답을 그대로 보는 개발 페이지)
 

@@ -48,3 +48,13 @@ export const isValidDisplayName = (name: string) => {
     trimmed.length > 0 && trimmed.length <= DISPLAY_NAME_MAX_LENGTH && /^[ㄱ-ㅎㅏ-ㅣ가-힣a-zA-Z0-9 ]+$/.test(trimmed)
   );
 };
+
+/**
+ * 초대 링크(`/friends/invite?token=…`)의 토큰. 없으면 null.
+ * `.` · `..` 은 인코딩해도 주소에서 경로 이동으로 읽혀 토큰으로 받지 않는다
+ */
+export const parseInviteToken = (value: string | null): string | null =>
+  value && value !== '.' && value !== '..' ? value : null;
+
+/** 초대를 받는 화면의 경로. 배포가 정적 파일이라 토큰은 쿼리로 받는다 */
+export const getInvitePath = (token: string) => `/friends/invite?token=${encodeURIComponent(token)}`;

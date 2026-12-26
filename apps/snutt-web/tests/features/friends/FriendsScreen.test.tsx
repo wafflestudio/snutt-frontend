@@ -75,14 +75,6 @@ describe('친구 목록', () => {
     expect(screen.getByText('잠시 후 다시 시도해 주세요.')).toBeInTheDocument();
   });
 
-  it('카카오톡 친구 초대는 아직 준비 중이라고 알린다', async () => {
-    server.use(...fakeFriends({ ACTIVE: FRIEND_RESPONSES }).handlers);
-    renderFriends();
-
-    await userEvent.click(await screen.findByRole('button', { name: '카카오톡 친구 초대' }));
-    expect(await alertDialog()).toHaveTextContent('카카오톡 친구 초대는 아직 준비 중입니다.');
-  });
-
   it('패널을 접고 시간표 헤더의 버튼으로 다시 펼친다', async () => {
     server.use(...fakeFriends({ ACTIVE: FRIEND_RESPONSES }).handlers);
     renderFriends();

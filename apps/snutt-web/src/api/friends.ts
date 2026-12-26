@@ -44,6 +44,17 @@ export const friendQueries = {
         }
       },
     }),
+  /**
+   * 내 초대 링크의 토큰. 부를 때마다 서버가 새로 만들어서, 쓰는 화면이 있는 동안만 들고 있다
+   * (다시 열면 새로 받는다)
+   */
+  inviteToken: () =>
+    queryOptions({
+      queryKey: [...friendQueries.all(), 'invite-token'],
+      queryFn: async () => (await callApi('GET /v2/friends/generate-link')).requestToken,
+      staleTime: Infinity,
+      gcTime: 0,
+    }),
 };
 
 const removeFromList = (queryClient: QueryClient, state: FriendState, id: FriendId) =>
@@ -62,6 +73,23 @@ export const useAcceptFriend = () => {
       removeFromList(queryClient, 'requested', id);
       return queryClient.invalidateQueries({ queryKey: friendQueries.list('active').queryKey });
     },
+  });
+};
+
+/**
+ * 초대 링크를 수락해 친구가 된다. 응답은 새 친구다. 목록은 모두 다시 받는다(그 사람과 주고받은 요청이 있었을 수 있다).
+ * 토큰은 주소에서 온 값이라 경로에 넣기 전에 인코딩한다
+ */
+export const useAcceptFriendInvite = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (token: string): Promise<Friend> =>
+      toFriend(
+        await callApi('POST /v2/friends/accept-link/:requestToken', {
+          params: { requestToken: encodeURIComponent(token) },
+        }),
+      ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: [...friendQueries.all(), 'list'] }),
   });
 };
 
