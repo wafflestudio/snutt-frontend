@@ -9,6 +9,9 @@ import { api, API_BASE_URL } from '../tests/msw/server';
 /** 가짜 서버의 계정 */
 export const ACCOUNT = { localId: 'snutt', password: 'password1' };
 
+/** 다른 사용자가 보낸 친구 초대 토큰 */
+export const FRIEND_INVITE_TOKEN = 'friend+invite/token=';
+
 const authHandlers = [
   http.post(api('/v2/auth/login'), async ({ request }) => {
     const { localId, password } = (await request.json()) as typeof ACCOUNT;
@@ -42,7 +45,10 @@ export const test = base.extend<{ fakeApi: void }>({
           palette: SAMPLE_PALETTE,
           coursebook: SAMPLE_COURSEBOOK,
         }).handlers,
-        ...fakeFriends({ ACTIVE: FRIEND_RESPONSES }).handlers,
+        ...fakeFriends({
+          ACTIVE: FRIEND_RESPONSES,
+          invites: { [FRIEND_INVITE_TOKEN]: { userId: 70003, nickname: '초대한친구', nicknameTag: '4563' } },
+        }).handlers,
       ];
       const unhandled: string[] = [];
 

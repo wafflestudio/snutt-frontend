@@ -37,6 +37,7 @@ jobs:
           NEXT_PUBLIC_CLIENT_KEY=${{ secrets.SNUTT_WEB_CLIENT_KEY }} \
           NEXT_PUBLIC_TIMETABLE_PICKER_ORIGINS=${{ secrets.TIMETABLE_PICKER_ORIGINS }} \
           NEXT_PUBLIC_NAVER_MAP_CLIENT_ID=${{ secrets.SNUTT_WEB_NAVER_MAP_CLIENT_ID }} \
+          NEXT_PUBLIC_KAKAO_JS_KEY=${{ secrets.SNUTT_WEB_KAKAO_JS_KEY }} \
             yarn build
 
       - name: Deploy to S3 and Invalidate Cloudfront

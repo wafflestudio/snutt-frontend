@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { ACCOUNT, expect, test } from './fixtures';
+import { ACCOUNT, expect, FRIEND_INVITE_TOKEN, test } from './fixtures';
 
 const login = async (page: Page) => {
   await page.getByRole('textbox', { name: '아이디' }).fill(ACCOUNT.localId);
@@ -61,4 +61,17 @@ test('주소로 바로 들어가면 로그인한 뒤 그 화면으로 돌아온�
   // 정적 파일에서도 /friends 를 새로 고치면 친구 화면이다
   await page.reload();
   await expect(friendList.getByRole('button', { name: '와플#7052', exact: true })).toBeVisible();
+});
+
+test('친구 초대 링크는 로그인한 뒤에도 토큰이 남고, 수락하면 친구 목록으로 간다', async ({ page }) => {
+  const invite = `/friends/invite?token=${encodeURIComponent(FRIEND_INVITE_TOKEN)}`;
+  await page.goto(invite);
+  await expect(page).toHaveURL(/\/login/);
+  await login(page);
+  await expect(page).toHaveURL(invite);
+
+  await page.getByRole('button', { name: '수락' }).click();
+  await expect(page).toHaveURL('/friends');
+  const friendList = page.getByRole('complementary', { name: '친구 목록' });
+  await expect(friendList.getByRole('button', { name: '초대한친구#4563', exact: true })).toBeVisible();
 });

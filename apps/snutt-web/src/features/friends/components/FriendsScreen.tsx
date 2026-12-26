@@ -14,6 +14,7 @@ import { FriendList } from './FriendList';
 import { FriendRequestList } from './FriendRequestList';
 import { FriendTimetable } from './FriendTimetable';
 import { InlineFieldForm } from './InlineFieldForm';
+import { InviteDialog } from './InviteDialog';
 
 type FriendsTab = 'friends' | 'requests';
 
@@ -28,7 +29,7 @@ const CONFIRM_MESSAGES: Record<Confirm['type'], string> = {
 /**
  * 친구 화면 (`/friends`, Figma `친구시간표` 섹션). 왼쪽 430px 패널에 제목 · 패널 접기, `친구 목록` · `친구 요청` 탭,
  * 오른쪽에 고른 친구의 시간표. 처음에는 목록 첫 친구의 시간표를 보여 준다.
- * - 친구 목록: 카카오톡 친구 초대 · 닉네임으로 친구 요청, 줄마다 ⋮ (친구 이름 설정 · 목록에서 삭제)
+ * - 친구 목록: 카카오톡 친구 초대(초대 링크 모달) · 닉네임으로 친구 요청, 줄마다 ⋮ (친구 이름 설정 · 목록에서 삭제)
  * - 친구 요청: 받은 요청의 거절(확인 팝업) · 수락(알림 팝업)
  */
 export function FriendsScreen() {
@@ -38,6 +39,7 @@ export function FriendsScreen() {
   const [renamingId, setRenamingId] = useState<FriendId | null>(null);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [inviting, setInviting] = useState(false);
 
   const friends = useQuery(friendQueries.list('active'));
   const requests = useQuery(friendQueries.list('requested'));
@@ -58,6 +60,8 @@ export function FriendsScreen() {
   return (
     <div className="flex min-w-0 flex-1">
       <NoticeDialog open={notice !== null} onOpenChange={(open) => !open && setNotice(null)} message={notice} />
+      {/* 목록이 비고 차는 것에 따라 버튼 자리가 다시 그려져서 모달은 여기에 둔다 */}
+      <InviteDialog open={inviting} onOpenChange={setInviting} />
       <ConfirmDialog
         open={confirm !== null}
         onOpenChange={(open) => !open && setConfirm(null)}
@@ -94,7 +98,9 @@ export function FriendsScreen() {
                   title: '추가한 친구가 없습니다.',
                   description: '시간표를 공유하고 싶은 친구에게\n요청을 보내보세요!',
                 }}
-                header={(empty) => <AddFriendActions centered={empty} onNotice={setNotice} />}
+                header={(empty) => (
+                  <AddFriendActions centered={empty} onInvite={() => setInviting(true)} onNotice={setNotice} />
+                )}
               >
                 {(list) => (
                   <FriendList
@@ -201,7 +207,15 @@ function EmptyMessage({ title, description, children }: { title: string; descrip
 }
 
 /** `카카오톡 친구 초대` · `닉네임으로 친구 요청` 버튼과 닉네임 입력 상자 (Figma `친구 시간표_친구 추가`) */
-function AddFriendActions({ centered, onNotice }: { centered: boolean; onNotice: (message: string) => void }) {
+function AddFriendActions({
+  centered,
+  onInvite,
+  onNotice,
+}: {
+  centered: boolean;
+  onInvite: () => void;
+  onNotice: (message: string) => void;
+}) {
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const request = useRequestFriend();
@@ -215,12 +229,7 @@ function AddFriendActions({ centered, onNotice }: { centered: boolean; onNotice:
     <div className="flex flex-col gap-2.5 pb-1 text-left">
       {/* Figma: 헤더의 시간표 비교 버튼과 같은 모양 (14/Regular, 여백 4 · 10, 아이콘 16) */}
       <div className={centered ? 'flex justify-center gap-2' : 'flex gap-2'}>
-        <Button
-          variant="outline"
-          size="sm"
-          // 카카오 JavaScript SDK 와 앱 키가 아직 없어 초대 링크를 보낼 수 없다 (디자인 문의 4-31)
-          onClick={() => onNotice('카카오톡 친구 초대는 아직 준비 중입니다.')}
-        >
+        <Button variant="outline" size="sm" aria-haspopup="dialog" onClick={onInvite}>
           <IconKakaotalk />
           카카오톡 친구 초대
         </Button>
