@@ -21,9 +21,9 @@ export type SelectOption<Value extends string | number> = {
 export type SelectVariant = 'field' | 'title' | 'compact';
 
 const TRIGGER_CLASSES: Record<SelectVariant, string> = {
-  // Figma (직접 추가의 요일 · 시간): 높이 36, 여백 왼쪽 6 · 오른쪽 7~9. 요일 칸이 50px 이라 여백이 좁다
+  // Figma (직접 추가의 요일 · 시간): 높이 36, 둥글기 5, 여백 왼쪽 6 · 오른쪽 7~9. 요일 칸이 50px 이라 여백이 좁다
   field: clsx(
-    'flex h-9 min-w-0 justify-between gap-1 rounded-md border border-line-light bg-normal pr-2 pl-1.5 text-14-regular text-plain',
+    'flex h-9 min-w-0 justify-between gap-1 rounded-[5px] border border-line-light bg-normal pr-2 pl-1.5 text-14-regular text-plain',
     'focus-visible:border-snutt-mint data-popup-open:border-snutt-mint',
   ),
   // Figma `Header/SemesterSelector`: 22/Bold, 화살표(Text/Normal, 14 × 9)와 간격 10px

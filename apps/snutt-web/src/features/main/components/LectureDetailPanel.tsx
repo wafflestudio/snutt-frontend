@@ -278,7 +278,8 @@ function LectureInfo({ lecture, semester, palette, onColorChange, onEdit, onRemo
 function RemarkSection({ remark }: { remark: string | null }) {
   return (
     <InfoSection title="비고">
-      <p className="text-14-regular whitespace-pre-line text-plain">{remark ?? <Empty />}</p>
+      {/* Figma `강의상세 패널_색상선택`: 14px, 줄 높이 140% (여러 줄일 때 14/Regular 의 120% 보다 넓다) */}
+      <p className="text-14-body-regular whitespace-pre-line text-plain">{remark ?? <Empty />}</p>
     </InfoSection>
   );
 }
@@ -555,12 +556,12 @@ type InfoRowProps = {
   className?: string;
 };
 
-/** Figma: 라벨 80px, 라벨과 값 사이 20, 한 줄 20 */
+/** Figma: 라벨 80px, 라벨과 값 사이 20, 한 줄 20 (값은 14px · 줄 높이 140% 라 두 줄이 되어도 줄 사이가 같다) */
 function InfoRow({ label, children, className }: InfoRowProps) {
   return (
     <div className={clsx('flex min-h-5 gap-5', className ?? 'items-start')}>
-      <dt className="w-20 shrink-0 text-14-regular text-alternative">{label}</dt>
-      <dd className="min-w-0 text-14-regular break-keep text-plain">{children ?? <Empty />}</dd>
+      <dt className="w-20 shrink-0 text-14-body-regular text-alternative">{label}</dt>
+      <dd className="min-w-0 text-14-body-regular break-keep text-plain">{children ?? <Empty />}</dd>
     </div>
   );
 }
