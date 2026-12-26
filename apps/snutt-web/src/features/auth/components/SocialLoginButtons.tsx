@@ -35,8 +35,12 @@ export function SocialLoginButtons({ next }: { next: string }) {
     login.reset();
     setPending(provider);
     try {
-      // 카카오는 페이지를 떠나므로 버튼을 막아 둔 채로 둔다
-      if (provider === 'kakao') return startKakaoAuth({ purpose: 'login', next });
+      if (provider === 'kakao') {
+        startKakaoAuth({ purpose: 'login', next });
+        // 뒤로 가기로 돌아오면 브라우저가 떠날 때 화면을 그대로 되살릴 수 있어(bfcache) 버튼을 막아 두지 않는다
+        setPending(null);
+        return;
+      }
       const token = await getPopupAccessToken(provider);
       await login.mutateAsync({ provider, token });
       setPending(null);

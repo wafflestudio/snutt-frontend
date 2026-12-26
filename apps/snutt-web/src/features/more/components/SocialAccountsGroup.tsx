@@ -39,9 +39,13 @@ export function SocialAccountsGroup({ user, onDone }: SocialAccountsGroupProps) 
     if (!isSocialLoginProvider(provider)) return;
     setPending(provider);
     try {
-      if (provider === 'kakao')
-        // 다녀와서 지금 화면(더보기 → 내 계정)으로 돌아온다. 페이지를 떠나므로 버튼을 막아 둔 채로 둔다
-        return startKakaoAuth({ purpose: 'link', next: window.location.pathname + window.location.search });
+      if (provider === 'kakao') {
+        // 다녀와서 지금 화면(더보기 → 내 계정)으로 돌아온다
+        startKakaoAuth({ purpose: 'link', next: window.location.pathname + window.location.search });
+        // 뒤로 가기로 돌아오면 브라우저가 떠날 때 화면을 그대로 되살릴 수 있어(bfcache) 버튼을 막아 두지 않는다
+        setPending(null);
+        return;
+      }
       const token = await getPopupAccessToken(provider);
       await link.mutateAsync({ provider, token });
       setPending(null);

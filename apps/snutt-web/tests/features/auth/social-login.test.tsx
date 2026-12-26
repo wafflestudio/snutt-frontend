@@ -82,6 +82,8 @@ describe('LoginForm 소셜 로그인', () => {
     renderWithQuery(<LoginForm />);
     await userEvent.click(screen.getByRole('button', { name: '카카오로 로그인' }));
     expect(startKakaoAuth).toHaveBeenCalledWith({ purpose: 'login', next: '/friends' });
+    // 카카오 화면에서 뒤로 가기로 돌아와도 다시 누를 수 있다
+    expect(screen.getByRole('button', { name: '카카오로 로그인' })).toBeEnabled();
   });
 
   it('timetable-picker 의 인라인 로그인에는 소셜 로그인이 없다', () => {
