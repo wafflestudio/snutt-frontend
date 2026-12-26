@@ -312,7 +312,8 @@ function SyllabusLink({ href }: { href: string }) {
   return (
     <a href={href} target="_blank" rel="noreferrer" onClick={openInPopup} className={ACTION_CLASSES}>
       강의계획서
-      <IconArrowOutward className="size-5" />
+      {/* Figma `List/CourseItem` 의 8px 화살표. Material 아이콘(20px 상자)일 때와 같은 크기로 그린다 */}
+      <IconArrowOutward className="size-2.5" />
     </a>
   );
 }

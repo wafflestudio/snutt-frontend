@@ -21,7 +21,7 @@ import type { CourseId, Lecture, LectureId, TimetableLecture } from '@/domain/le
 import { formatSemesterShortTitle, formatSemesterTitle } from '@/domain/semester';
 import { ConfirmDialog, NoticeDialog, PromptDialog } from '@/shared/ui/Dialog';
 import { IconButton } from '@/shared/ui/IconButton';
-import { IconEdit, IconMoreVertical, IconStarFill, IconThumbUp } from '@/shared/ui/icons';
+import { IconEdit, IconMoreVertical, IconStarFill, IconThumbUp, IconThumbUpFill } from '@/shared/ui/icons';
 import { Menu, MenuItem } from '@/shared/ui/Menu';
 import { Toast } from '@/shared/ui/Toast';
 import { EmailVerificationCard } from './EmailVerificationCard';
@@ -462,7 +462,7 @@ export function EvaluationItem({ evaluation, heading, liking, onLike, onAction, 
       {heading === 'course' && (
         <p className="text-13-body-regular text-alternative">{formatSemesterShortTitle(evaluation.semester)}</p>
       )}
-      {/* Figma: 오른쪽 아래 둥근 테두리 안에 엄지 · 수. 누른 상태는 Figma 에 없어 민트로 칠한다 (디자인 문의 4-27) */}
+      {/* Figma `Button/Like`: 오른쪽 아래 둥근 테두리 안에 엄지 · 수. 누른 상태(`selected`)는 채운 엄지. 색은 Figma 에 없어 민트로 칠한다 (디자인 문의 4-27) */}
       <button
         type="button"
         aria-pressed={evaluation.isLiked}
@@ -475,7 +475,11 @@ export function EvaluationItem({ evaluation, heading, liking, onLike, onAction, 
           evaluation.isLiked ? 'border-current text-snutt-mint' : 'border-line-light text-alternative hover:bg-light',
         )}
       >
-        <IconThumbUp aria-hidden className="size-4" />
+        {evaluation.isLiked ? (
+          <IconThumbUpFill aria-hidden className="size-4" />
+        ) : (
+          <IconThumbUp aria-hidden className="size-4" />
+        )}
         {evaluation.likeCount}
       </button>
     </article>

@@ -25,7 +25,7 @@ export function Checkbox({ checked, onCheckedChange, children, className }: Chec
         onCheckedChange={onCheckedChange}
         className="flex size-3.75 shrink-0 items-center justify-center rounded-full border border-line-divider text-snutt-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snutt-mint data-checked:border-0"
       >
-        <BaseCheckbox.Indicator render={<IconCheckCircleFill className="size-4.5 shrink-0" />} />
+        <BaseCheckbox.Indicator render={<IconCheckCircleFill className="size-3.75 shrink-0" />} />
       </BaseCheckbox.Root>
       {children}
     </label>
