@@ -15,7 +15,8 @@ const VariantContext = createContext<TabsVariant>('underline');
 
 const LIST_CLASSES: Record<TabsVariant, string> = {
   underline: 'flex gap-3.75 border-b border-line-light', // Figma `상단 탭`: 간격 15px
-  segmented: 'inline-flex gap-0.75 rounded-md bg-light-field p-0.75',
+  // Figma `Navigation/TabButton`: 바탕 Background/light, 고른 칸 Background/Normal (다크에서 바탕이 패널보다 조금 밝다)
+  segmented: 'inline-flex gap-0.75 rounded-md bg-light p-0.75',
   pill: 'flex gap-1.5', // Figma: 탭 사이 6px
 };
 

@@ -3,7 +3,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
-import { IconChevronDown } from './icons';
+import { IconChevronDown, IconSemesterArrow } from './icons';
 import { POPUP_CLASSES, POPUP_ITEM_CLASSES } from './popup';
 
 export type SelectOption<Value extends string | number> = {
@@ -21,21 +21,21 @@ export type SelectOption<Value extends string | number> = {
 export type SelectVariant = 'field' | 'title' | 'compact';
 
 const TRIGGER_CLASSES: Record<SelectVariant, string> = {
-  // Figma (직접 추가의 요일 · 시간): 높이 36, 여백 왼쪽 6 · 오른쪽 7~9. 요일 칸이 50px 이라 여백이 좁다
+  // Figma (직접 추가의 요일 · 시간): 높이 36, 둥글기 5, 여백 왼쪽 6 · 오른쪽 7~9. 요일 칸이 50px 이라 여백이 좁다
   field: clsx(
-    'flex h-9 min-w-0 justify-between gap-1 rounded-md border border-line-light bg-normal pr-2 pl-1.5 text-14-regular text-plain',
+    'flex h-9 min-w-0 justify-between gap-1 rounded-[5px] border border-line-light bg-normal pr-2 pl-1.5 text-14-regular text-plain',
     'focus-visible:border-snutt-mint data-popup-open:border-snutt-mint',
   ),
-  // Figma: 22/Bold, 화살표(Text/Normal)와 간격 10px. 아이콘 상자의 여백만큼 간격을 줄였다
+  // Figma `Header/SemesterSelector`: 22/Bold, 화살표(Text/Normal, 14 × 9)와 간격 10px
   title:
-    'inline-flex gap-1 rounded-sm text-22-bold text-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snutt-mint',
+    'inline-flex gap-2.5 rounded-sm text-22-bold text-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snutt-mint',
   compact:
     'inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snutt-mint',
 };
 
 const ICON_CLASSES: Record<SelectVariant, string> = {
   field: 'text-alternative [&>svg]:size-3',
-  title: 'text-normal [&>svg]:size-5',
+  title: 'text-normal [&>svg]:size-3.5',
   compact: 'hidden',
 };
 
@@ -102,7 +102,7 @@ export function Select<Value extends string | number>({
           }
         </BaseSelect.Value>
         <BaseSelect.Icon className={clsx('shrink-0', ICON_CLASSES[variant])}>
-          <IconChevronDown />
+          {variant === 'title' ? <IconSemesterArrow /> : <IconChevronDown />}
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
       <BaseSelect.Portal>

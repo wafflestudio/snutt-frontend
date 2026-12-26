@@ -21,7 +21,7 @@ import type { CourseId, Lecture, LectureId, TimetableLecture } from '@/domain/le
 import { formatSemesterShortTitle, formatSemesterTitle } from '@/domain/semester';
 import { ConfirmDialog, NoticeDialog, PromptDialog } from '@/shared/ui/Dialog';
 import { IconButton } from '@/shared/ui/IconButton';
-import { IconEdit, IconMoreVertical, IconStarFill, IconThumbUp } from '@/shared/ui/icons';
+import { IconEdit, IconMoreVertical, IconStarFill, IconThumbUp, IconThumbUpFill } from '@/shared/ui/icons';
 import { Menu, MenuItem } from '@/shared/ui/Menu';
 import { Toast } from '@/shared/ui/Toast';
 import { EmailVerificationCard } from './EmailVerificationCard';
@@ -311,7 +311,8 @@ export function Stars({ rating }: { rating: number }) {
   );
   return (
     <span role="img" aria-label={`별점 ${rating}점`} className="relative inline-flex w-fit">
-      <span className="flex text-line-light">{stars}</span>
+      {/* 빈 별은 Figma `Neutral/92`(#DCDCDE). Semantic 에 없어 라이트 값이 같은 Line/disabled 를 쓴다 */}
+      <span className="flex text-line-disabled">{stars}</span>
       <span
         className="absolute inset-y-0 left-0 flex overflow-hidden text-snutt-yellow"
         style={{ width: `${(Math.min(Math.max(rating, 0), 5) / 5) * 100}%` }}
@@ -462,20 +463,25 @@ export function EvaluationItem({ evaluation, heading, liking, onLike, onAction, 
       {heading === 'course' && (
         <p className="text-13-body-regular text-alternative">{formatSemesterShortTitle(evaluation.semester)}</p>
       )}
-      {/* Figma: 오른쪽 아래 둥근 테두리 안에 엄지 · 수. 누른 상태는 Figma 에 없어 민트로 칠한다 (디자인 문의 4-27) */}
       <button
         type="button"
         aria-pressed={evaluation.isLiked}
         aria-label={`좋아요 ${evaluation.likeCount}개`}
         disabled={liking}
         onClick={onLike}
+        // Figma `Button/Like`: 높이 31(여백 6 · 12), 둥글기 20, 테두리 0.5 `Line/disabled`, 글자 13/body/regular `Text/med`, 사이 2.
+        // 누른 상태(`selcted`)는 색은 같고 아이콘만 채운 모양이다
         className={clsx(
-          'flex items-center gap-1 self-end rounded-full border px-2.5 py-1 text-13-regular',
+          'flex items-center gap-0.5 self-end rounded-[20px] border-[0.5px] border-line-disabled bg-normal px-3 py-1.5',
+          'text-13-body-regular text-med hover:bg-light',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snutt-mint',
-          evaluation.isLiked ? 'border-current text-snutt-mint' : 'border-line-light text-alternative hover:bg-light',
         )}
       >
-        <IconThumbUp aria-hidden className="size-4" />
+        {evaluation.isLiked ? (
+          <IconThumbUpFill aria-hidden className="size-4" />
+        ) : (
+          <IconThumbUp aria-hidden className="size-4" />
+        )}
         {evaluation.likeCount}
       </button>
     </article>

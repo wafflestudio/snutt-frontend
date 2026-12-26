@@ -94,6 +94,10 @@
   --text-14-bold: 14px; /* 강의평 작성 버튼 (Figma 14px Bold, 줄 높이 100%). 텍스트 스타일이 없어 임시 */
   --text-14-bold--font-weight: 700;
   --text-14-bold--line-height: 1;
+  --text-14-body-regular: 14px; /* 강의 상세의 값 · 비고 (Figma 14px Regular, 줄 높이 140%, 자간 −2%). 텍스트 스타일이 없어 임시 */
+  --text-14-body-regular--font-weight: 400;
+  --text-14-body-regular--line-height: 1.4;
+  --text-14-body-regular--letter-spacing: -0.02em;
 
   /*
    * 임시: Figma 에 hex 로만 있는 색 중 가까운 토큰이 없는 것. 디자이너가 토큰을 정하면 지운다 (docs/snutt-web-design-questions.md 4-18)

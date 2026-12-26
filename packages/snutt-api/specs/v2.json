@@ -2,6 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
+    "description": "모든 요청에 클라이언트 정보 헤더를 보낸다: `x-app-version`, `x-app-type`, `x-os-version`, `x-device-id`, `x-device-model`, `x-language`. 응답의 문구 언어는 `x-language`를 따른다.",
     "version": "v0"
   },
   "servers": [
@@ -26,54 +27,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -96,6 +49,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -137,6 +96,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -176,6 +141,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -223,6 +194,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -278,6 +255,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -309,6 +292,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -338,6 +327,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -392,6 +387,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -434,6 +435,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -461,6 +468,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -496,6 +509,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -533,6 +552,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -568,6 +593,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -598,6 +629,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -623,6 +660,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -660,6 +703,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -685,59 +734,17 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -766,6 +773,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -796,6 +809,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -834,6 +853,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -860,54 +885,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -930,6 +907,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -965,54 +948,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -1034,6 +969,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1060,54 +1001,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -1130,6 +1023,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1171,6 +1070,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1201,6 +1106,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1239,6 +1150,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1287,6 +1204,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1328,6 +1251,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1367,6 +1296,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1408,6 +1343,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1449,6 +1390,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1475,54 +1422,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -1545,6 +1444,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1562,56 +1467,6 @@
           "lecture-controller"
         ],
         "operationId": "searchLectures",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -1632,6 +1487,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1676,6 +1537,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1711,6 +1578,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1742,6 +1615,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1780,6 +1659,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1817,6 +1702,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1834,56 +1725,6 @@
           "feedback-controller"
         ],
         "operationId": "postFeedback",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -1897,6 +1738,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1938,6 +1785,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -1964,54 +1817,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -2024,6 +1829,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2048,54 +1859,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -2108,6 +1871,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2138,6 +1907,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2155,56 +1930,6 @@
           "diary-controller"
         ],
         "operationId": "getQuestionnaire",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -2225,6 +1950,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2241,7 +1972,7 @@
         "tags": [
           "bookmark-controller"
         ],
-        "operationId": "addLecture_1",
+        "operationId": "addBookmarkLecture",
         "parameters": [
           {
             "name": "lectureId",
@@ -2256,6 +1987,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2270,7 +2007,7 @@
         "tags": [
           "bookmark-controller"
         ],
-        "operationId": "deleteLecture",
+        "operationId": "deleteBookmarkLecture",
         "parameters": [
           {
             "name": "lectureId",
@@ -2285,6 +2022,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2292,6 +2035,48 @@
             "osType": [],
             "clientKey": [],
             "bearer": []
+          }
+        ]
+      }
+    },
+    "/v2/auth/token/exchange": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "exchangeLegacyToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LegacyTokenExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          }
+        },
+        "security": [
+          {
+            "osType": [],
+            "clientKey": []
           }
         ]
       }
@@ -2322,6 +2107,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2358,6 +2149,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2394,6 +2191,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2430,6 +2233,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2459,6 +2268,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2488,6 +2303,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2524,6 +2345,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2577,6 +2404,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -2606,381 +2439,18 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
           {
             "osType": [],
             "clientKey": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/popups": {
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "postPopup",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AdminPopupWriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminPopupResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/notifications": {
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "insertNotification",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/InsertNotificationRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/images/{source}/upload-uris": {
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getUploadUris",
-        "parameters": [
-          {
-            "name": "source",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "POPUP"
-              ]
-            }
-          },
-          {
-            "name": "count",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "default": 1
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/FileUploadUri"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/diary/questions": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getDiaryQuestions",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AdminDiaryQuestionResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "insertDiaryQuestion",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AdminDiaryQuestionWriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/diary/notifier/trigger": {
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "triggerDiaryNotifier",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/diary/daily-class-types": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getAllDiaryDailyClassTypes",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AdminDiaryDailyClassTypeResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "insertDiaryDailyClassType",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "removeDiaryDailyClassType",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/configs/{name}": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getConfigs",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AdminConfigResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "postConfig",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AdminConfigWriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminConfigResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
           }
         ]
       }
@@ -3001,6 +2471,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3019,6 +2495,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3054,6 +2536,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3080,54 +2568,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -3140,6 +2580,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3179,6 +2625,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3228,6 +2680,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3244,7 +2702,7 @@
         "tags": [
           "timetable-lecture-controller"
         ],
-        "operationId": "deleteLecture_1",
+        "operationId": "deleteLecture",
         "parameters": [
           {
             "name": "timetableId",
@@ -3263,54 +2721,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -3323,6 +2733,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3356,54 +2772,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -3426,6 +2794,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3464,6 +2838,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3503,6 +2883,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3552,6 +2938,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3600,6 +2992,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3626,54 +3024,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -3686,6 +3036,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3715,6 +3071,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -3739,54 +3101,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -3809,253 +3123,12 @@
                 }
               }
             }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/registration-periods/{year}/{semester}": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getSemesterRegistrationPeriod",
-        "parameters": [
-          {
-            "name": "year",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
           },
-          {
-            "name": "semester",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "enum": [
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminRegistrationPeriodResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "deleteSemesterRegistrationPeriod",
-        "parameters": [
-          {
-            "name": "year",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           },
-          {
-            "name": "semester",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "enum": [
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "patchSemesterRegistrationPeriod",
-        "parameters": [
-          {
-            "name": "year",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "semester",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "enum": [
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/RegistrationDate"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/configs/{name}/{configId}": {
-      "delete": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "deleteConfig",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "configId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      },
-      "patch": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "patchConfig",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "configId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AdminConfigWriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminConfigResponse"
-                }
-              }
-            }
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4073,56 +3146,6 @@
           "vacancy-notification-controller"
         ],
         "operationId": "getVacancyNotificationLectures",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -4133,6 +3156,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4171,6 +3200,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4197,54 +3232,6 @@
               "type": "boolean",
               "default": false
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4260,6 +3247,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4301,54 +3294,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4364,6 +3309,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4405,6 +3356,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4422,56 +3379,6 @@
           "timetable-controller"
         ],
         "operationId": "getMostRecentlyUpdatedTimetable",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -4482,6 +3389,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4527,6 +3440,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4565,6 +3484,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4594,6 +3519,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4624,6 +3555,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4661,6 +3598,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4702,54 +3645,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4762,6 +3657,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4779,56 +3680,6 @@
           "tag-controller"
         ],
         "operationId": "getCourseTagList",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -4839,6 +3690,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4866,6 +3723,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4895,6 +3758,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -4938,54 +3807,6 @@
               "type": "boolean",
               "default": false
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -4998,6 +3819,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5025,6 +3852,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5075,54 +3908,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5135,6 +3920,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5151,7 +3942,7 @@
         "tags": [
           "friend-controller"
         ],
-        "operationId": "getCoursebooks",
+        "operationId": "getFriendCoursebooks",
         "parameters": [
           {
             "name": "friendId",
@@ -5176,6 +3967,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5203,6 +4000,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5220,56 +4023,6 @@
           "evaluation-controller"
         ],
         "operationId": "getEvaluationTags",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -5283,6 +4036,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5324,54 +4083,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5384,6 +4095,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5409,54 +4126,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5469,6 +4138,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5510,54 +4185,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5570,6 +4197,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5600,6 +4233,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5630,6 +4269,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5755,54 +4400,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5815,6 +4412,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5841,54 +4444,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -5901,6 +4456,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -5972,54 +4533,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -6032,6 +4545,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6058,54 +4577,6 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -6121,6 +4592,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6159,6 +4636,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6175,7 +4658,7 @@
         "tags": [
           "coursebook-controller"
         ],
-        "operationId": "getCoursebooks_1",
+        "operationId": "getCoursebooks",
         "responses": {
           "200": {
             "description": "OK",
@@ -6189,6 +4672,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6215,6 +4704,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6283,6 +4778,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6298,57 +4799,7 @@
         "tags": [
           "config-controller"
         ],
-        "operationId": "getConfigs_1",
-        "parameters": [
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "operationId": "getConfigs",
         "responses": {
           "200": {
             "description": "OK",
@@ -6362,6 +4813,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6401,6 +4858,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6441,54 +4904,6 @@
                 4
               ]
             }
-          },
-          {
-            "name": "x-app-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-app-type",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-os-version",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-id",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-device-model",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-language",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
@@ -6501,6 +4916,12 @@
                 }
               }
             }
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6539,124 +4960,12 @@
                 }
               }
             }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/users/search": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "searchUsersByEmail",
-        "parameters": [
-          {
-            "name": "email",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AdminUserSearchResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/registration-periods": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getSemesterRegistrationPeriods",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AdminRegistrationPeriodResponse"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/mail-logs": {
-      "get": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "getMailLogs",
-        "parameters": [
-          {
-            "name": "email",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           },
-          {
-            "name": "localId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AdminMailLogResponse"
-                  }
-                }
-              }
-            }
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6688,6 +4997,12 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -6719,68 +5034,12 @@
         "responses": {
           "200": {
             "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/popups/{popupId}": {
-      "delete": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "deletePopup",
-        "parameters": [
-          {
-            "name": "popupId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "security": [
-          {
-            "osType": [],
-            "clientKey": [],
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/v2/admin/diary/questions/{questionId}": {
-      "delete": {
-        "tags": [
-          "admin-controller"
-        ],
-        "operationId": "removeDiaryQuestion",
-        "parameters": [
-          {
-            "name": "questionId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/ProblemDetails"
+          },
+          "5XX": {
+            "$ref": "#/components/responses/ProblemDetails"
           }
         },
         "security": [
@@ -7371,71 +5630,6 @@
           "name"
         ]
       },
-      "ThemeResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "name": {
-            "type": "string"
-          },
-          "colors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ColorSet"
-            }
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "BUILTIN",
-              "CUSTOM",
-              "DOWNLOADED"
-            ]
-          },
-          "builtinCode": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "publicationId": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64"
-          },
-          "isDefault": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "colors",
-          "id",
-          "isDefault",
-          "kind",
-          "name"
-        ]
-      },
-      "ThemePublishRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "authorAnonymous": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "authorAnonymous",
-          "name"
-        ]
-      },
       "ThemePublicationResponse": {
         "type": "object",
         "properties": {
@@ -7474,6 +5668,10 @@
           "downloadCount": {
             "type": "integer",
             "format": "int64"
+          },
+          "isMine": {
+            "type": "boolean",
+            "description": "현재 사용자가 게시한 게시물인지. 익명 게시물은 authorId가 null이므로 이 값으로 판단한다"
           }
         },
         "required": [
@@ -7481,7 +5679,77 @@
           "colors",
           "downloadCount",
           "id",
+          "isMine",
           "listed",
+          "name"
+        ]
+      },
+      "ThemeResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColorSet"
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "BUILTIN",
+              "CUSTOM",
+              "DOWNLOADED"
+            ]
+          },
+          "builtinCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publicationId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "DOWNLOADED 테마의 원본 게시물 id. CUSTOM 테마의 게시 여부는 publication을 본다"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/ThemePublicationResponse"
+          }
+        },
+        "required": [
+          "colors",
+          "id",
+          "isDefault",
+          "kind",
+          "name"
+        ]
+      },
+      "ThemePublishRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authorAnonymous": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "authorAnonymous",
           "name"
         ]
       },
@@ -8199,26 +6467,16 @@
           "lectureId"
         ]
       },
-      "RegisterLocalRequest": {
+      "LegacyTokenExchangeRequest": {
         "type": "object",
         "properties": {
-          "localId": {
-            "type": "string",
-            "minLength": 1
-          },
-          "password": {
-            "type": "string",
-            "minLength": 1
-          },
-          "email": {
+          "legacyToken": {
             "type": "string",
             "minLength": 1
           }
         },
         "required": [
-          "email",
-          "localId",
-          "password"
+          "legacyToken"
         ]
       },
       "TokenResponse": {
@@ -8239,6 +6497,28 @@
           "accessToken",
           "refreshToken",
           "userId"
+        ]
+      },
+      "RegisterLocalRequest": {
+        "type": "object",
+        "properties": {
+          "localId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          },
+          "email": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "email",
+          "localId",
+          "password"
         ]
       },
       "RefreshRequest": {
@@ -8380,371 +6660,6 @@
           "email"
         ]
       },
-      "AdminPopupWriteRequest": {
-        "type": "object",
-        "properties": {
-          "popupKey": {
-            "type": "string",
-            "minLength": 1
-          },
-          "imageOriginUri": {
-            "type": "string",
-            "minLength": 1
-          },
-          "linkUrl": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "hiddenDays": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32"
-          }
-        },
-        "required": [
-          "imageOriginUri",
-          "popupKey"
-        ]
-      },
-      "AdminPopupResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "popupKey": {
-            "type": "string"
-          },
-          "imageOriginUri": {
-            "type": "string"
-          },
-          "linkUrl": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "hiddenDays": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32"
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "createdAt",
-          "id",
-          "imageOriginUri",
-          "popupKey",
-          "updatedAt"
-        ]
-      },
-      "InsertNotificationRequest": {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64"
-          },
-          "title": {
-            "type": "string",
-            "minLength": 1
-          },
-          "titleEn": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "message": {
-            "type": "string",
-            "minLength": 1
-          },
-          "messageEn": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "type": {
-            "type": "integer",
-            "format": "int32",
-            "enum": [
-              0,
-              1,
-              2,
-              3,
-              4,
-              5,
-              6,
-              7
-            ]
-          },
-          "deeplink": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "sendPush": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "message",
-          "sendPush",
-          "title",
-          "type"
-        ]
-      },
-      "FileUploadUri": {
-        "type": "object",
-        "properties": {
-          "uploadUri": {
-            "type": "string"
-          },
-          "fileOriginUri": {
-            "type": "string"
-          },
-          "fileUri": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "fileOriginUri",
-          "fileUri",
-          "uploadUri"
-        ]
-      },
-      "AdminDiaryQuestionWriteRequest": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string",
-            "minLength": 1
-          },
-          "shortQuestion": {
-            "type": "string",
-            "minLength": 1
-          },
-          "answers": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "shortAnswers": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "targetDailyClassTypes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "answers",
-          "question",
-          "shortAnswers",
-          "shortQuestion",
-          "targetDailyClassTypes"
-        ]
-      },
-      "AdminConfigWriteRequest": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "$ref": "#/components/schemas/JsonNode"
-          },
-          "osType": {
-            "type": "string",
-            "enum": [
-              "ios",
-              "android",
-              "web",
-              "unknown"
-            ]
-          },
-          "minVersion": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "maxVersion": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "osType",
-          "value"
-        ]
-      },
-      "JsonNode": {
-        "type": "object",
-        "properties": {
-          "empty": {
-            "type": "boolean"
-          },
-          "array": {
-            "type": "boolean"
-          },
-          "null": {
-            "type": "boolean"
-          },
-          "object": {
-            "type": "boolean"
-          },
-          "float": {
-            "type": "boolean"
-          },
-          "number": {
-            "type": "boolean"
-          },
-          "nodeType": {
-            "type": "string",
-            "enum": [
-              "ARRAY",
-              "BINARY",
-              "BOOLEAN",
-              "MISSING",
-              "NULL",
-              "NUMBER",
-              "OBJECT",
-              "POJO",
-              "STRING"
-            ]
-          },
-          "string": {
-            "type": "boolean"
-          },
-          "integralNumber": {
-            "type": "boolean"
-          },
-          "missingNode": {
-            "type": "boolean"
-          },
-          "valueNode": {
-            "type": "boolean"
-          },
-          "container": {
-            "type": "boolean"
-          },
-          "pojo": {
-            "type": "boolean"
-          },
-          "floatingPointNumber": {
-            "type": "boolean"
-          },
-          "short": {
-            "type": "boolean"
-          },
-          "int": {
-            "type": "boolean"
-          },
-          "long": {
-            "type": "boolean"
-          },
-          "double": {
-            "type": "boolean"
-          },
-          "bigDecimal": {
-            "type": "boolean"
-          },
-          "bigInteger": {
-            "type": "boolean"
-          },
-          "textual": {
-            "type": "boolean",
-            "deprecated": true
-          },
-          "boolean": {
-            "type": "boolean"
-          },
-          "binary": {
-            "type": "boolean"
-          },
-          "embeddedValue": {
-            "type": "boolean"
-          }
-        }
-      },
-      "AdminConfigResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "name": {
-            "type": "string"
-          },
-          "osType": {
-            "type": "string",
-            "enum": [
-              "ios",
-              "android",
-              "web",
-              "unknown"
-            ]
-          },
-          "value": {
-            "$ref": "#/components/schemas/JsonNode"
-          },
-          "minVersion": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "maxVersion": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "createdAt",
-          "id",
-          "name",
-          "osType",
-          "updatedAt",
-          "value"
-        ]
-      },
       "UpdateUserRequest": {
         "type": "object",
         "properties": {
@@ -8763,6 +6678,12 @@
           "id": {
             "type": "integer",
             "format": "int64"
+          },
+          "localId": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "nickname": {
             "type": "string"
@@ -8912,6 +6833,13 @@
             ],
             "format": "int32"
           },
+          "legacyColorIndex": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
           "academicYear": {
             "type": [
               "string",
@@ -9030,51 +6958,6 @@
             "format": "double"
           }
         }
-      },
-      "RegistrationDate": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "format": "date"
-          },
-          "vacantSeatRegistrationTimes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegistrationTimeSlot"
-            }
-          },
-          "phase": {
-            "type": "string",
-            "enum": [
-              "CURRENT_STUDENT",
-              "FRESHMAN",
-              "COURSE_CHANGE"
-            ]
-          }
-        },
-        "required": [
-          "date",
-          "phase",
-          "vacantSeatRegistrationTimes"
-        ]
-      },
-      "RegistrationTimeSlot": {
-        "type": "object",
-        "properties": {
-          "startMinute": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "endMinute": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "required": [
-          "endMinute",
-          "startMinute"
-        ]
       },
       "VacancyNotificationLectureResponse": {
         "type": "object",
@@ -10057,6 +7940,7 @@
           "url"
         ]
       },
+      "JsonNode": {},
       "BuildingResponse": {
         "type": "object",
         "properties": {
@@ -10140,303 +8024,159 @@
           "year"
         ]
       },
-      "AdminSocialAccountsResponse": {
-        "type": "object",
-        "properties": {
-          "googleEmail": {
-            "type": [
-              "string",
-              "null"
+      "ProblemType": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "/problems/invalid-parameter",
+              "/problems/invalid-request-body",
+              "/problems/invalid-registration-for-previous-semester-course",
+              "/problems/invalid-nickname",
+              "/problems/invalid-display-name",
+              "/problems/cannot-delete-last-timetable",
+              "/problems/invalid-theme-color-count",
+              "/problems/not-default-theme",
+              "/problems/too-many-files",
+              "/problems/update-app-version",
+              "/problems/email-already-verified",
+              "/problems/too-many-verification-code-requests",
+              "/problems/invalid-verification-code",
+              "/problems/invalid-password-reset-token",
+              "/problems/already-local-account",
+              "/problems/already-social-account",
+              "/problems/not-published-theme",
+              "/problems/cannot-delete-published-theme",
+              "/problems/timetable-lecture-reminder-invalid-time",
+              "/problems/invalid-diary-question",
+              "/problems/diary-comment-too-long",
+              "/problems/evaluation-content-too-short",
+              "/problems/evaluation-rating-out-of-range",
+              "/problems/evaluation-report-content-blank",
+              "/problems/invalid-timetable-title",
+              "/problems/invalid-class-time",
+              "/problems/invalid-evaluation-sort",
+              "/problems/invalid-cursor",
+              "/problems/diary-submission-too-frequent",
+              "/problems/social-login-failed",
+              "/problems/invalid-apple-login-token",
+              "/problems/expired-access-token",
+              "/problems/invalid-refresh-token",
+              "/problems/missing-access-token",
+              "/problems/not-my-evaluation",
+              "/problems/wrong-api-key",
+              "/problems/invalid-access-token",
+              "/problems/invalid-legacy-token",
+              "/problems/user-not-admin",
+              "/problems/unregistered-local-id",
+              "/problems/password-mismatch",
+              "/problems/invalid-local-id",
+              "/problems/invalid-password",
+              "/problems/duplicate-local-id",
+              "/problems/duplicate-timetable-title",
+              "/problems/duplicate-lecture",
+              "/problems/lecture-semester-mismatch",
+              "/problems/invalid-timetable-semester",
+              "/problems/lecture-time-overlap",
+              "/problems/cannot-reset-custom-lecture",
+              "/problems/invalid-email",
+              "/problems/email-not-registered",
+              "/problems/email-not-verified",
+              "/problems/timetable-not-found",
+              "/problems/primary-timetable-not-found",
+              "/problems/config-not-found",
+              "/problems/friend-not-found",
+              "/problems/user-not-found-by-nickname",
+              "/problems/theme-not-found",
+              "/problems/evaluation-target-not-found",
+              "/problems/friend-link-not-found",
+              "/problems/social-provider-not-attached",
+              "/problems/diary-question-not-found",
+              "/problems/diary-daily-class-type-not-found",
+              "/problems/diary-target-lecture-not-found",
+              "/problems/diary-submission-not-found",
+              "/problems/evaluation-not-found",
+              "/problems/course-not-found",
+              "/problems/lecture-not-found",
+              "/problems/user-not-found",
+              "/problems/timetable-lecture-not-found",
+              "/problems/coursebook-not-found",
+              "/problems/duplicate-vacancy-notification",
+              "/problems/duplicate-email",
+              "/problems/duplicate-friend",
+              "/problems/self-friend-request",
+              "/problems/not-custom-theme",
+              "/problems/duplicate-popup-key",
+              "/problems/already-downloaded-theme",
+              "/problems/cannot-download-own-theme",
+              "/problems/duplicate-social-account",
+              "/problems/cannot-remove-last-auth-provider",
+              "/problems/duplicate-evaluation",
+              "/problems/duplicate-evaluation-report",
+              "/problems/duplicate-evaluation-like",
+              "/problems/evaluation-not-liked",
+              "/problems/my-evaluation-report",
+              "/problems/evaluation-lecture-mismatch",
+              "/problems/duplicate-nickname",
+              "/problems/social-provider-unavailable",
+              "/problems/feedback-upstream-unavailable"
             ]
           },
-          "kakaoEmail": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "appleEmail": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "facebookName": {
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        }
-      },
-      "AdminUserSearchResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "email": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "isEmailVerified": {
-            "type": "boolean"
-          },
-          "nickname": {
+          {
             "type": "string"
-          },
-          "nicknameTag": {
-            "type": "string"
-          },
-          "localId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "isAdmin": {
-            "type": "boolean"
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "lastLoginAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "authProviders": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "LOCAL",
-                "FACEBOOK",
-                "APPLE",
-                "GOOGLE",
-                "KAKAO"
-              ]
-            }
-          },
-          "socialAccounts": {
-            "$ref": "#/components/schemas/AdminSocialAccountsResponse"
           }
-        },
-        "required": [
-          "active",
-          "authProviders",
-          "createdAt",
-          "id",
-          "isAdmin",
-          "isEmailVerified",
-          "lastLoginAt",
-          "nickname",
-          "nicknameTag",
-          "socialAccounts"
         ]
       },
-      "AdminRegistrationPeriodResponse": {
+      "ProblemDetails": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
+          "type": {
+            "$ref": "#/components/schemas/ProblemType"
           },
-          "year": {
+          "title": {
+            "type": "string"
+          },
+          "status": {
             "type": "integer",
             "format": "int32"
           },
-          "semester": {
-            "type": "integer",
-            "format": "int32",
-            "enum": [
-              1,
-              2,
-              3,
-              4
-            ]
-          },
-          "registrationPeriods": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RegistrationDate"
-            }
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "createdAt",
-          "id",
-          "registrationPeriods",
-          "semester",
-          "updatedAt",
-          "year"
-        ]
-      },
-      "AdminMailLogResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "VERIFICATION",
-              "PASSWORD_RESET",
-              "FIND_ID"
-            ]
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "PENDING",
-              "SENT",
-              "SUPPRESSED",
-              "FAILED",
-              "THROTTLED",
-              "NO_ACCOUNT",
-              "NO_EMAIL"
-            ]
-          },
-          "email": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "requestedLocalId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "subject": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "body": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "errorMessage": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "createdAt",
-          "id",
-          "status",
-          "type",
-          "updatedAt"
-        ]
-      },
-      "AdminDiaryQuestionResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "question": {
+          "detail": {
             "type": "string"
           },
-          "shortQuestion": {
+          "instance": {
             "type": "string"
           },
-          "answers": {
+          "errors": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "detail",
+                "field"
+              ]
             }
-          },
-          "shortAnswers": {
-            "type": "array",
-            "items": {
-              "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "ProblemDetails": {
+        "description": "Problem details",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
             }
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
           }
-        },
-        "required": [
-          "active",
-          "answers",
-          "createdAt",
-          "id",
-          "question",
-          "shortAnswers",
-          "shortQuestion",
-          "updatedAt"
-        ]
-      },
-      "AdminDiaryDailyClassTypeResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "name": {
-            "type": "string"
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updatedAt": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "required": [
-          "active",
-          "createdAt",
-          "id",
-          "name",
-          "updatedAt"
-        ]
+        }
       }
     },
     "securitySchemes": {

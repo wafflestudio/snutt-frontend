@@ -39,6 +39,7 @@ jobs:
           NEXT_PUBLIC_KAKAO_REST_API_KEY=${{ secrets.SNUTT_WEB_KAKAO_REST_API_KEY }} \
           NEXT_PUBLIC_GOOGLE_CLIENT_ID=${{ secrets.SNUTT_WEB_GOOGLE_CLIENT_ID }} \
           NEXT_PUBLIC_FACEBOOK_APP_ID=${{ secrets.SNUTT_WEB_FACEBOOK_APP_ID }} \
+          NEXT_PUBLIC_NAVER_MAP_CLIENT_ID=${{ secrets.SNUTT_WEB_NAVER_MAP_CLIENT_ID }} \
             yarn build
 
       - name: Deploy to S3 and Invalidate Cloudfront

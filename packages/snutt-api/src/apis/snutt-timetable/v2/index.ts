@@ -40,12 +40,20 @@ import {
   EvaluationTagResponse,
   CursorPageCourseResponse,
   TakenLectureResponse,
+  // 비밀번호 재설정 · 아이디 찾기
+  RequestPasswordResetRequest,
+  RequestPasswordResetResponse,
+  VerifyPasswordResetCodeRequest,
+  VerifyPasswordResetCodeResponse,
+  ConfirmPasswordResetRequest,
+  FindIdRequest,
   // 이메일 인증
   SendVerificationEmailRequest,
   VerificationCodeRequest,
   EmailVerificationResultResponse,
   // 즐겨찾기
   BookmarkResponse,
+  BuildingResponse,
   // 빈자리 알림
   VacancyNotificationLecturesResponse,
   // 알림
@@ -119,6 +127,34 @@ export const getSnuttTimetableV2Apis = ({ callWithToken, callWithoutToken }: Get
       callWithoutToken<SuccessResponse<never>>({
         method: 'post',
         path: '/v2/auth/logout',
+        body,
+      }),
+    // 비밀번호 재설정 1단계: 아이디로 이메일 확인 및 인증코드 전송. 응답에 가린 이메일을 돌려준다
+    'POST /v2/auth/password/reset/request': ({ body }: { body: RequestPasswordResetRequest }) =>
+      callWithoutToken<SuccessResponse<RequestPasswordResetResponse>>({
+        method: 'post',
+        path: '/v2/auth/password/reset/request',
+        body,
+      }),
+    // 비밀번호 재설정 2단계: 인증코드 확인. 성공하면 resetToken 을 돌려준다
+    'POST /v2/auth/password/reset/verify': ({ body }: { body: VerifyPasswordResetCodeRequest }) =>
+      callWithoutToken<SuccessResponse<VerifyPasswordResetCodeResponse>>({
+        method: 'post',
+        path: '/v2/auth/password/reset/verify',
+        body,
+      }),
+    // 비밀번호 재설정 3단계: resetToken 과 새 비밀번호로 재설정. 응답 본문 없음
+    'POST /v2/auth/password/reset/confirm': ({ body }: { body: ConfirmPasswordResetRequest }) =>
+      callWithoutToken<SuccessResponse<never>>({
+        method: 'post',
+        path: '/v2/auth/password/reset/confirm',
+        body,
+      }),
+    // 아이디 찾기: 이메일로 아이디를 전송한다. 응답 본문 없음
+    'POST /v2/auth/id/find': ({ body }: { body: FindIdRequest }) =>
+      callWithoutToken<SuccessResponse<never>>({
+        method: 'post',
+        path: '/v2/auth/id/find',
         body,
       }),
 
@@ -714,6 +750,14 @@ export const getSnuttTimetableV2Apis = ({ callWithToken, callWithoutToken }: Get
       callWithoutToken<SuccessResponse<SemesterStatusResponse>>({
         method: 'get',
         path: '/v2/semesters/status',
+      }),
+
+    // ── 건물 ─────────────────────────────────────────────────────────────────
+    /** 강의 장소(`301-118` 등)를 쉼표로 이어 보내면 그 건물들을 돌려준다. 강의 상세의 지도에서 쓴다 */
+    'GET /v2/buildings': ({ query }: { query: { places: string } }) =>
+      callWithoutToken<SuccessResponse<BuildingResponse[]>>({
+        method: 'get',
+        path: `/v2/buildings${toQueryString(query)}`,
       }),
 
     // ── 테마 ─────────────────────────────────────────────────────────────────
