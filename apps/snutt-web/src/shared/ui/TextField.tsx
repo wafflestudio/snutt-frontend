@@ -14,8 +14,8 @@ const FIELD_CLASSES = clsx(
 );
 
 const VARIANT_CLASSES: Record<TextFieldVariant, string> = {
-  // Figma (직접 추가): 글자 왼쪽 여백 약 8
-  outline: 'rounded-md border-line-light bg-normal px-2',
+  // Figma (직접 추가, `시간 추가 클릭시`): 둥글기 5, 글자 왼쪽 여백 약 8
+  outline: 'rounded-[5px] border-line-light bg-normal px-2',
   // Figma (강의 편집의 강의명): 둥글기 5, 여백 좌우 6
   filled: 'rounded-[5px] border-transparent bg-light px-1.5',
 };
