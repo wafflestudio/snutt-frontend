@@ -55,28 +55,28 @@ export const implAuthSnuttApiRepository = ({
         body: { user_id: body.userId },
       });
       if (status === 200) return { type: 'success', data };
-      else return { type: 'error', errcode: data.errcode };
+      else return { type: 'error', errcode: data.errcode, displayMessage: data.displayMessage };
     },
     sendPasswordResetVerificationEmail: async (body) => {
       const { status, data } = await snuttApi['POST /v1/auth/password/reset/email/send']({
-        body: { user_email: body.userEmail },
+        body: { user_id: body.userId, user_email: body.userEmail },
       });
-      if (status === 200) return { type: 'success', data };
-      else throw data;
+      if (status === 200) return { type: 'success' };
+      else return { type: 'error', errcode: data.errcode, displayMessage: data.displayMessage };
     },
     verifyPasswordResetCode: async (body) => {
       const { status, data } = await snuttApi['POST /v1/auth/password/reset/verification/code']({
         body: { user_id: body.userId, code: body.code },
       });
       if (status === 200) return { type: 'success' };
-      else return { type: 'error', errcode: data.errcode };
+      else return { type: 'error', errcode: data.errcode, displayMessage: data.displayMessage };
     },
     resetPassword: async (body) => {
       const { status, data } = await snuttApi['POST /v1/auth/password/reset']({
-        body: { user_id: body.userId, password: body.password },
+        body: { user_id: body.userId, password: body.password, code: body.code },
       });
-      if (status === 200) return { type: 'success', data };
-      else throw data;
+      if (status === 200) return { type: 'success' };
+      else return { type: 'error', errcode: data.errcode, displayMessage: data.displayMessage };
     },
     deleteUser: async ({ token }) => {
       const { status, data } = await snuttApi['DELETE /v1/user/account']({ token });
