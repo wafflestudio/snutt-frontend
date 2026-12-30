@@ -24,6 +24,20 @@ import { mockUsers } from '@/mocks/fixtures/user';
 
 import { withValidateAccess } from '../utils/access';
 
+const userNotFoundError = {
+  errcode: 0x4004,
+  message: 'user not found',
+  displayMessage: '존재하지 않는 사용자입니다.',
+  ext: {},
+};
+
+const invalidCodeError = {
+  errcode: 40018,
+  message: 'invalid verification code',
+  displayMessage: '인증코드가 올바르지 않거나 만료되었습니다.',
+  ext: {},
+};
+
 export const handlers = [
   http.get(
     `*/v1/course_books`,
@@ -297,54 +311,34 @@ export const handlers = [
     `*/v1/auth/password/reset/email/check`,
     withValidateAccess(
       ({ body: { user_id: userId } }) => {
-        if (!userId)
-          return {
-            type: 'error',
-            body: { errcode: 0x1015, message: '등록된 이메일이 없습니다.', ext: {} },
-            status: 400,
-          };
+        const email = mockUsers.find((u) => u.info.local_id === userId)?.info.email;
 
-        const foundUser = mockUsers.find((u) => u.info.local_id === userId);
+        if (!email) return { type: 'error', body: userNotFoundError, status: 404 };
 
-        if (!foundUser)
-          return {
-            type: 'error',
-            body: { errcode: 0x4004, message: '해당 아이디로 가입된 사용자가 없습니다.', ext: {} },
-            status: 404,
-          };
-
-        const email = foundUser.info.email;
-
-        if (!email)
-          return {
-            type: 'error',
-            body: { errcode: 0x4006, message: '등록된 이메일이 없습니다.', ext: {} },
-            status: 404,
-          };
-
-        return { type: 'success', body: { email } };
+        return { type: 'success', body: { email: email.replace(/(?<=.{3}).(?=.*@)/g, '*') } };
       },
       { token: false },
     ),
   ),
 
-  http.post<never, { user_email: string }, { message: 'ok' } | CoreServerError>(
+  http.post<never, { user_email: string; user_id?: string }, { message: 'ok' } | CoreServerError>(
     `*/v1/auth/password/reset/email/send`,
-    withValidateAccess(() => ({ type: 'success', body: { message: 'ok' } }), { token: false }),
-  ),
-
-  http.post<never, { user_email: string }, { message: 'ok' } | CoreServerError>(
-    `*/v1/auth/password/reset/verification/code`,
     withValidateAccess(
-      ({ cookies }) => {
-        type Status = 'expired' | 'no' | 'wrong' | 'success';
+      ({ body: { user_email: userEmail, user_id: userId } }) => {
+        if (userEmail.includes('*'))
+          return {
+            type: 'error',
+            body: {
+              errcode: 40021,
+              message: 'invalid email',
+              displayMessage: '이메일 형식이 올바르지 않습니다.',
+              ext: {},
+            },
+            status: 400,
+          };
 
-        const status = (cookies.TEST_AUTH_PASSWORD_RESET_STATUS ?? 'success') as Status;
-
-        if (status === 'no') return { type: 'error', body: { errcode: 0x2009, message: '', ext: {} }, status: 409 };
-        if (status === 'expired')
-          return { type: 'error', body: { errcode: 0x2010, message: '', ext: {} }, status: 401 };
-        if (status === 'wrong') return { type: 'error', body: { errcode: 0x2011, message: '', ext: {} }, status: 401 };
+        if (userId && !mockUsers.some((u) => u.info.local_id === userId && u.info.email === userEmail))
+          return { type: 'error', body: userNotFoundError, status: 404 };
 
         return { type: 'success', body: { message: 'ok' } };
       },
@@ -352,9 +346,30 @@ export const handlers = [
     ),
   ),
 
-  http.post<never, { user_id: string; password: string }, { message: 'ok' } | CoreServerError>(
+  http.post<never, { user_id: string; code: string }, { message: 'ok' } | CoreServerError>(
+    `*/v1/auth/password/reset/verification/code`,
+    withValidateAccess(
+      ({ cookies }) => {
+        // 실제 서버는 코드가 틀림 · 만료 · 없음을 구분하지 않는다
+        if ((cookies.TEST_AUTH_PASSWORD_RESET_STATUS ?? 'success') !== 'success')
+          return { type: 'error', body: invalidCodeError, status: 400 };
+
+        return { type: 'success', body: { message: 'ok' } };
+      },
+      { token: false },
+    ),
+  ),
+
+  http.post<never, { user_id: string; password: string; code?: string }, { message: 'ok' } | CoreServerError>(
     `*/v1/auth/password/reset`,
-    withValidateAccess(() => ({ type: 'success', body: { message: 'ok' } }), { token: false }),
+    withValidateAccess(
+      ({ body: { code } }) => {
+        if (!code) return { type: 'error', body: invalidCodeError, status: 400 };
+
+        return { type: 'success', body: { message: 'ok' } };
+      },
+      { token: false },
+    ),
   ),
 
   http.put<never, { old_password: string; new_password: string }, { token: string } | CoreServerError>(

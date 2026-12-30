@@ -41,20 +41,20 @@ export const getSnuttApis = ({ callWithToken, callWithoutToken }: GetApiSpecsPar
         path: `/v1/auth/password/reset/email/check`,
         body,
       }),
-    'POST /v1/auth/password/reset/email/send': ({ body }: { body: { user_email: string } }) =>
-      callWithoutToken<SuccessResponse<{ message: 'ok' }>>({
+    'POST /v1/auth/password/reset/email/send': ({ body }: { body: { user_email: string; user_id?: string } }) =>
+      callWithoutToken<SuccessResponse<{ message: 'ok' }> | ErrorResponse<400, 40021> | ErrorResponse<404, 16388>>({
         method: 'post',
         path: `/v1/auth/password/reset/email/send`,
         body,
       }),
     'POST /v1/auth/password/reset/verification/code': ({ body }: { body: { user_id: string; code: string } }) =>
-      callWithoutToken<SuccessResponse<{ message: 'ok' }> | ErrorResponse<401, 8209>>({
+      callWithoutToken<SuccessResponse<{ message: 'ok' }> | ErrorResponse<400, 40018>>({
         method: 'post',
         path: `/v1/auth/password/reset/verification/code`,
         body,
       }),
-    'POST /v1/auth/password/reset': ({ body }: { body: { user_id: string; password: string } }) =>
-      callWithoutToken<SuccessResponse<{ message: 'ok' }>>({
+    'POST /v1/auth/password/reset': ({ body }: { body: { user_id: string; password: string; code: string } }) =>
+      callWithoutToken<SuccessResponse<{ message: 'ok' }> | ErrorResponse<400, 40018> | ErrorResponse<403, 12289>>({
         method: 'post',
         path: `/v1/auth/password/reset`,
         body,
