@@ -46,7 +46,7 @@ for (const [name, id] of [
     await submit(page, id);
 
     // test
-    await expect(page.getByTestId(testIds['오류'])).toHaveText('존재하지 않는 사용자입니다.');
+    await expect(page.getByTestId(testIds['오류'])).toHaveText('해당 정보로 가입된 사용자가 없습니다');
     await expect(page.getByTestId(testIds['설명'])).toHaveText('아래에 아이디를 입력해 주세요.');
   });
 }
@@ -83,7 +83,7 @@ test('Step 2: 이메일이 다르면 오류가 보이고, 고쳐서 진행할 �
   await submit(page, 'wrong@snu.ac.kr');
 
   // test
-  await expect(page.getByTestId(testIds['오류'])).toHaveText('가입한 이메일과 일치하는지 확인해 주세요.');
+  await expect(page.getByTestId(testIds['오류'])).toHaveText('해당 정보로 가입된 사용자가 없습니다');
   await submit(page, 'woohm402@snu.ac.kr');
   await expect(page.getByTestId(testIds['설명'])).toHaveText('인증코드를 입력해주세요.');
 });
@@ -147,7 +147,7 @@ test('Step 3: 코드가 틀리면 오류가 보인다', async ({ page, context }
   await submit(page, '코드');
 
   // test
-  await expect(page.getByTestId(testIds['오류'])).toHaveText('인증코드가 올바르지 않거나 만료되었습니다.');
+  await expect(page.getByTestId(testIds['오류'])).toHaveText('인증 코드가 유효하지 않습니다');
   await expect(page.getByTestId(testIds['설명'])).toHaveText('인증코드를 입력해주세요.');
 });
 
