@@ -96,9 +96,7 @@ export const getAuthService = ({
     sendPasswordResetVerificationEmail: async (body) => {
       const data = await authRepository.sendPasswordResetVerificationEmail(body);
       if (data.type === 'success') return { type: 'success' };
-      // 이 단계의 '유저 없음'은 입력한 이메일이 계정의 이메일과 다르다는 뜻이다
-      if (data.errcode === 0x4004) return { type: 'error', message: '가입한 이메일과 일치하는지 확인해 주세요.' };
-      return { type: 'error', message: getErrorMessage(data) };
+      else return { type: 'error', message: getErrorMessage(data) };
     },
     verifyPasswordResetCode: async (body) => {
       const data = await authRepository.verifyPasswordResetCode(body);

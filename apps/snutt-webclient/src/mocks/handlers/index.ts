@@ -27,14 +27,14 @@ import { withValidateAccess } from '../utils/access';
 const userNotFoundError = {
   errcode: 0x4004,
   message: 'user not found',
-  displayMessage: '존재하지 않는 사용자입니다.',
+  displayMessage: '해당 정보로 가입된 사용자가 없습니다',
   ext: {},
 };
 
 const invalidCodeError = {
   errcode: 40018,
   message: 'invalid verification code',
-  displayMessage: '인증코드가 올바르지 않거나 만료되었습니다.',
+  displayMessage: '인증 코드가 유효하지 않습니다',
   ext: {},
 };
 
@@ -330,8 +330,8 @@ export const handlers = [
             type: 'error',
             body: {
               errcode: 40021,
-              message: 'invalid email',
-              displayMessage: '이메일 형식이 올바르지 않습니다.',
+              message: 'update app version',
+              displayMessage: '앱 버전을 업데이트해주세요',
               ext: {},
             },
             status: 400,
