@@ -15,10 +15,24 @@ describe('toUser', () => {
     ).toEqual({
       nickname: '와플',
       nicknameTag: '0562',
+      localId: null,
       email: null,
       isEmailVerified: false,
       providers: ['local', 'facebook'],
     });
+  });
+
+  it('아이디를 옮긴다', () => {
+    const user = toUser({
+      id: 1,
+      localId: 'snutt',
+      nickname: '와플',
+      nicknameTag: '0562',
+      isEmailVerified: false,
+      authProviders: ['LOCAL'],
+      isAdmin: false,
+    });
+    expect(user.localId).toBe('snutt');
   });
 });
 

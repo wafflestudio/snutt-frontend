@@ -17,6 +17,8 @@ export type User = {
   /** 서버가 정한 닉네임과 네 자리 태그. `닉네임#0000` 으로 보여 준다 */
   nickname: string;
   nicknameTag: string;
+  /** 로그인 아이디. 없으면 null */
+  localId: string | null;
   /** 없으면 null */
   email: string | null;
   isEmailVerified: boolean;

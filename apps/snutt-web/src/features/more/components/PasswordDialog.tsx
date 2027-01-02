@@ -1,22 +1,18 @@
 'use client';
 
-import { type FormEvent, type ReactNode, useId, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { ApiError } from '@/api/client';
 import { getFailureMessage } from '@/api/errors';
 import { useChangePassword } from '@/api/users';
 import { isValidPassword } from '@/domain/user';
 import { Button } from '@/shared/ui/Button';
 import { Dialog, DialogCloseButton, DialogTitle } from '@/shared/ui/Dialog';
-import { TextField } from '@/shared/ui/TextField';
+import { DialogField, PASSWORD_MESSAGES } from './DialogField';
 
 type Errors = { current?: string; next?: string; confirm?: string; form?: string };
 
 // Figma `모달` (비밀번호 변경)의 안내 문구
-const MESSAGES = {
-  current: '비밀번호를 확인해 주세요.',
-  next: '영문과 숫자 포함 6~20자 내외여야 합니다.',
-  confirm: '비밀번호가 일치하지 않습니다.',
-};
+const MESSAGES = { current: '비밀번호를 확인해 주세요.', ...PASSWORD_MESSAGES };
 
 type PasswordDialogProps = {
   open: boolean;
@@ -85,27 +81,30 @@ function PasswordForm({ onCancel, onChanged }: { onCancel: () => void; onChanged
       </div>
 
       <div className="mt-7.5 flex flex-col gap-5">
-        <PasswordField
+        <DialogField
           id={`${id}-current`}
           label="현재 비밀번호"
+          type="password"
           placeholder="비밀번호를 입력하세요."
           autoComplete="current-password"
           value={current}
           onChange={setCurrent}
           error={errors.current}
         />
-        <PasswordField
+        <DialogField
           id={`${id}-next`}
           label="새로운 비밀번호"
+          type="password"
           placeholder="영문과 숫자 모두 포함 6~20자 내외"
           autoComplete="new-password"
           value={next}
           onChange={setNext}
           error={errors.next}
         />
-        <PasswordField
+        <DialogField
           id={`${id}-confirm`}
           label="비밀번호 확인"
+          type="password"
           placeholder="비밀번호를 한번 더 입력하세요."
           autoComplete="new-password"
           value={confirm}
@@ -126,40 +125,5 @@ function PasswordForm({ onCancel, onChanged }: { onCancel: () => void; onChanged
         </Button>
       </div>
     </form>
-  );
-}
-
-type PasswordFieldProps = {
-  id: string;
-  label: ReactNode;
-  placeholder: string;
-  autoComplete: string;
-  value: string;
-  onChange: (value: string) => void;
-  error?: string;
-};
-
-function PasswordField({ id, label, placeholder, autoComplete, value, onChange, error }: PasswordFieldProps) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-13-regular text-plain">
-        {label}
-      </label>
-      <TextField
-        id={id}
-        type="password"
-        placeholder={placeholder}
-        autoComplete={autoComplete}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-      />
-      {error && (
-        <p id={`${id}-error`} className="text-12-regular text-warning">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

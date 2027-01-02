@@ -56,7 +56,7 @@ export const useChangePassword = () =>
   });
 
 /**
- * 소셜 계정 연동 · 해제의 응답: 연결된 로그인 방법과 새 토큰(이전 토큰은 버려진다).
+ * 소셜 계정 연동 · 해제, 아이디 등록의 응답: 연결된 로그인 방법과 새 토큰(이전 토큰은 버려진다).
  * 토큰을 저장하고 내 정보의 로그인 방법을 바꾼다
  */
 const useApplyProviders = () => {
@@ -89,6 +89,23 @@ export const useUnlinkSocial = () => {
     mutationFn: (provider: SocialProvider) =>
       callApi('DELETE /v2/users/me/social/:provider', { params: { provider: toApiSocialProvider(provider) } }),
     onSuccess: applyProviders,
+  });
+};
+
+/** 소셜로만 가입한 사용자가 아이디 · 비밀번호를 등록한다 */
+export const useAttachLocalAccount = () => {
+  const queryClient = useQueryClient();
+  const applyProviders = useApplyProviders();
+  return useMutation({
+    mutationFn: (body: { localId: string; password: string }) => callApi('POST /v2/users/me/password', { body }),
+    onSuccess: (response, { localId }) => {
+      applyProviders(response);
+      // 아이디 줄이 바로 보이게 보낸 값을 넣고, 서버가 저장한 값은 내 정보를 다시 받아 맞춘다
+      queryClient.setQueryData(userQueries.me().queryKey, (user: User | undefined) =>
+        user ? { ...user, localId } : user,
+      );
+      void queryClient.invalidateQueries({ queryKey: userQueries.me().queryKey });
+    },
   });
 };
 
