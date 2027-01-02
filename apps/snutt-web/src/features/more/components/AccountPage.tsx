@@ -12,6 +12,7 @@ import { IconButton } from '@/shared/ui/IconButton';
 import { IconEdit } from '@/shared/ui/icons';
 import { TextField } from '@/shared/ui/TextField';
 import { Toast } from '@/shared/ui/Toast';
+import { LocalAccountDialog } from './LocalAccountDialog';
 import { MoreCard, MoreCardButtonRow, MoreCardRow, MoreGroup, MoreSubPage, MoreValue } from './MoreLayout';
 import { PasswordDialog } from './PasswordDialog';
 import { SocialAccountsGroup } from './SocialAccountsGroup';
@@ -19,8 +20,8 @@ import { SocialAccountsGroup } from './SocialAccountsGroup';
 type AccountPageProps = { onBack: () => void; onClose: () => void };
 
 /**
- * 내 계정 (Figma `더보기_내 계정`): 닉네임(고치기), 보안(비밀번호 변경), 이메일, SNS 계정 연동 및 해제, 계정삭제.
- * - 아이디: v2 내 정보에 아이디(localId)가 없어 줄을 뺐다 (디자인 문의 4-32)
+ * 내 계정 (Figma `더보기_내 계정`): 닉네임(고치기), 보안(아이디, 비밀번호 변경), 이메일, SNS 계정 연동 및 해제, 계정삭제.
+ * - 소셜로만 가입했으면 보안에 `아이디 · 비밀번호 등록` 을 둔다 (Figma 에 없는 임시 화면, 디자인 문의 4-32)
  * - SNS 연동 · 해제: SocialAccountsGroup
  */
 export function AccountPage({ onBack, onClose }: AccountPageProps) {
@@ -41,6 +42,7 @@ export function AccountPage({ onBack, onClose }: AccountPageProps) {
 
 function AccountDetails({ user }: { user: User }) {
   const [passwordOpen, setPasswordOpen] = useState(false);
+  const [localAccountOpen, setLocalAccountOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const deleteAccount = useDeleteAccount();
@@ -49,11 +51,20 @@ function AccountDetails({ user }: { user: User }) {
     <>
       <NicknameCard user={user} onSaved={() => setToast('닉네임을 바꿨습니다')} />
 
-      {hasLocalAccount(user) && (
-        <MoreGroup label="보안">
-          <MoreCardButtonRow label="비밀번호 변경" onClick={() => setPasswordOpen(true)} />
-        </MoreGroup>
-      )}
+      <MoreGroup label="보안">
+        {hasLocalAccount(user) ? (
+          <>
+            {user.localId !== null && (
+              <MoreCardRow label="아이디">
+                <MoreValue>{user.localId}</MoreValue>
+              </MoreCardRow>
+            )}
+            <MoreCardButtonRow label="비밀번호 변경" onClick={() => setPasswordOpen(true)} />
+          </>
+        ) : (
+          <MoreCardButtonRow label="아이디 · 비밀번호 등록" onClick={() => setLocalAccountOpen(true)} />
+        )}
+      </MoreGroup>
 
       <MoreGroup label="이메일">
         <MoreCardRow label="이메일">
@@ -78,6 +89,12 @@ function AccountDetails({ user }: { user: User }) {
         open={passwordOpen}
         onOpenChange={setPasswordOpen}
         onChanged={() => setToast('비밀번호를 바꿨습니다')}
+      />
+      {/* 등록하면 로그인 방법이 바뀌므로, 닫히기 전에 사라지지 않게 보안 묶음 밖에 둔다 */}
+      <LocalAccountDialog
+        open={localAccountOpen}
+        onOpenChange={setLocalAccountOpen}
+        onAttached={() => setToast('아이디를 등록했습니다')}
       />
       {/* Figma `alert`: `정말 SNUTT 계정을 삭제하시겠습니까?` 취소 · 삭제. 지우면 토큰이 지워져 로그인 화면으로 간다 */}
       <ConfirmDialog

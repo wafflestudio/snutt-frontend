@@ -25,6 +25,7 @@ vi.mock('@/shared/lib/social-auth', async (importOriginal) => ({
 
 const ME: SnuttV2.UserResponse = {
   id: 1,
+  localId: 'snutt',
   nickname: '고독한 초코와플',
   nicknameTag: '1234',
   email: 'waffle@snu.ac.kr',
@@ -162,11 +163,19 @@ describe('내 계정', () => {
     expect(screen.getByText('카카오 계정').parentElement).toHaveTextContent('연동됨');
   });
 
-  it('아이디로 가입하지 않았으면 비밀번호 변경이 없다', async () => {
-    server.use(http.get(api('/v2/users/me'), () => HttpResponse.json({ ...ME, authProviders: ['KAKAO'] })));
+  it('아이디로 가입했으면 아이디와 비밀번호 변경을 보여 주고, 등록은 없다', async () => {
     renderPanel('account');
     await screen.findByText('고독한 초코와플#1234');
-    expect(screen.queryByRole('button', { name: '비밀번호 변경' })).not.toBeInTheDocument();
+    expect(screen.getByText('아이디').parentElement).toHaveTextContent('snutt');
+    expect(screen.getByRole('button', { name: '비밀번호 변경' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '아이디 · 비밀번호 등록' })).not.toBeInTheDocument();
+  });
+
+  it('아이디로 가입했는데 아이디를 받지 못하면 아이디 줄을 숨긴다', async () => {
+    server.use(http.get(api('/v2/users/me'), () => HttpResponse.json({ ...ME, localId: undefined })));
+    renderPanel('account');
+    await screen.findByRole('button', { name: '비밀번호 변경' });
+    expect(screen.queryByText('아이디')).not.toBeInTheDocument();
   });
 
   it('닉네임을 바꾸면 서버가 붙인 태그와 함께 보여 준다', async () => {
@@ -266,6 +275,112 @@ describe('내 계정', () => {
     await userEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: '삭제' }));
     await waitFor(() => expect(getAuthTokens()).toBeNull());
     expect(remove).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('아이디 · 비밀번호 등록', () => {
+  const SOCIAL_ME: SnuttV2.UserResponse = { ...ME, localId: undefined, authProviders: ['KAKAO'] };
+
+  beforeEach(() => {
+    server.use(http.get(api('/v2/users/me'), () => HttpResponse.json(SOCIAL_ME)));
+  });
+
+  const openDialog = async () => {
+    renderPanel('account');
+    await userEvent.click(await screen.findByRole('button', { name: '아이디 · 비밀번호 등록' }));
+    return screen.findByRole('dialog', { name: '아이디 · 비밀번호 등록' });
+  };
+
+  const fill = async (dialog: HTMLElement, localId: string, password: string, confirm = password) => {
+    await userEvent.type(within(dialog).getByLabelText('아이디'), localId);
+    await userEvent.type(within(dialog).getByLabelText('비밀번호'), password);
+    await userEvent.type(within(dialog).getByLabelText('비밀번호 확인'), confirm);
+    await userEvent.click(within(dialog).getByRole('button', { name: '등록' }));
+  };
+
+  const reject = (status: number, type: string, detail: string) =>
+    server.use(
+      http.post(api('/v2/users/me/password'), () =>
+        HttpResponse.json(problem(status, type, 'Error', detail), { status }),
+      ),
+    );
+
+  it('소셜로만 가입했으면 아이디 · 비밀번호 변경 대신 등록 버튼이 있다', async () => {
+    renderPanel('account');
+    expect(await screen.findByRole('button', { name: '아이디 · 비밀번호 등록' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '비밀번호 변경' })).not.toBeInTheDocument();
+    expect(screen.queryByText('아이디')).not.toBeInTheDocument();
+  });
+
+  it('입력을 확인하고, 닫았다 열면 비어 있다', async () => {
+    const attach = vi.fn(() => new HttpResponse(null, { status: 200 }));
+    server.use(http.post(api('/v2/users/me/password'), attach));
+    const dialog = await openDialog();
+
+    await fill(dialog, '   ', 'abc', 'abd');
+    expect(within(dialog).getByText('아이디를 입력해 주세요.')).toBeInTheDocument();
+    expect(within(dialog).getByText('영문과 숫자 포함 6~20자 내외여야 합니다.')).toBeInTheDocument();
+    expect(within(dialog).getByText('비밀번호가 일치하지 않습니다.')).toBeInTheDocument();
+    expect(attach).not.toHaveBeenCalled();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: '취소' }));
+    await userEvent.click(screen.getByRole('button', { name: '아이디 · 비밀번호 등록' }));
+    const reopened = await screen.findByRole('dialog', { name: '아이디 · 비밀번호 등록' });
+    expect(within(reopened).getByLabelText('비밀번호')).toHaveValue('');
+    expect(within(reopened).queryByText('아이디를 입력해 주세요.')).not.toBeInTheDocument();
+  });
+
+  it('등록하면 새 토큰을 저장하고, 서버가 저장한 아이디와 비밀번호 변경을 보여 준다', async () => {
+    const body = vi.fn();
+    const meTokens: (string | null)[] = [];
+    let me = SOCIAL_ME;
+    server.use(
+      http.get(api('/v2/users/me'), ({ request }) => {
+        meTokens.push(request.headers.get('authorization'));
+        return HttpResponse.json(me);
+      }),
+      http.post(api('/v2/users/me/password'), async ({ request }) => {
+        body(await request.json());
+        // 서버가 아이디를 바꿔 저장해도 그 값을 보여 준다
+        me = { ...ME, localId: 'waffle', authProviders: ['KAKAO', 'LOCAL'] };
+        return HttpResponse.json({ authProviders: me.authProviders, accessToken: 'new', refreshToken: 'new-r' });
+      }),
+    );
+    const dialog = await openDialog();
+    await fill(dialog, ' Waffle ', 'abc123');
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(body).toHaveBeenCalledWith({ localId: 'Waffle', password: 'abc123' });
+    expect(getAuthTokens()).toEqual({ accessToken: 'new', refreshToken: 'new-r' });
+    expect(await screen.findByRole('status')).toHaveTextContent('아이디를 등록했습니다');
+    await waitFor(() => expect(screen.getByText('아이디').parentElement).toHaveTextContent('waffle'));
+    expect(meTokens.at(-1)).toBe('Bearer new');
+    expect(screen.getByRole('button', { name: '비밀번호 변경' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '아이디 · 비밀번호 등록' })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    { status: 409, type: 'duplicate-local-id', field: '아이디' },
+    { status: 400, type: 'invalid-local-id', field: '아이디' },
+    { status: 400, type: 'invalid-password', field: '비밀번호' },
+  ])('$type 는 $field 칸 아래에 서버 문구를 쓴다', async ({ status, type, field }) => {
+    reject(status, type, '서버가 거절했습니다');
+    const dialog = await openDialog();
+    await fill(dialog, 'snutt', 'abc123');
+
+    expect(await within(dialog).findByText('서버가 거절했습니다')).toBeInTheDocument();
+    expect(within(dialog).getByLabelText(field)).toHaveAccessibleDescription('서버가 거절했습니다');
+    expect(getAuthTokens()).toEqual({ accessToken: 'a', refreshToken: 'r' });
+  });
+
+  it('칸과 상관없는 에러는 칸을 가리키지 않고 버튼 위에 쓴다', async () => {
+    reject(409, 'already-local-account', '이미 아이디가 있는 계정입니다');
+    const dialog = await openDialog();
+    await fill(dialog, 'snutt', 'abc123');
+
+    expect(await within(dialog).findByText('이미 아이디가 있는 계정입니다')).toBeInTheDocument();
+    expect(within(dialog).getByLabelText('아이디')).not.toHaveAttribute('aria-invalid');
+    expect(within(dialog).getByLabelText('비밀번호')).not.toHaveAttribute('aria-invalid');
   });
 });
 

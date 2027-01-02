@@ -24,6 +24,7 @@ export const toApiSocialProvider = (provider: SocialProvider) =>
 export const toUser = (user: SnuttV2.UserResponse): User => ({
   nickname: user.nickname,
   nicknameTag: user.nicknameTag,
+  localId: user.localId ?? null,
   email: user.email ?? null,
   isEmailVerified: user.isEmailVerified,
   providers: toProviders(user.authProviders),
