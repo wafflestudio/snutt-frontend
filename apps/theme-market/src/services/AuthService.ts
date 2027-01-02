@@ -1,13 +1,14 @@
 import { authRepositry } from "@/repositories/AuthRepository";
 
+import { Credentials } from "@/entities/Credentials";
 import { User } from "@/entities/User";
 
 type AuthService = {
-  me: (accessToken?: string) => Promise<User>;
+  me: (credentials: Credentials) => Promise<User>;
 };
 
 export const authService: AuthService = {
-  me: async (accessToken?: string) => {
-    return await authRepositry.me(accessToken);
+  me: async (credentials: Credentials) => {
+    return await authRepositry.me(credentials);
   },
 };

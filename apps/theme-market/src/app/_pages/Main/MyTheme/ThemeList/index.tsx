@@ -12,7 +12,7 @@ export const ThemeList = ({ themes }: Props) => {
   return (
     <div className={styles.wrapper}>
       {themes.map((theme) => {
-        return <ThemeInfo key={theme.id} theme={theme} />;
+        return <ThemeInfo key={theme.themeId} theme={theme} />;
       })}
     </div>
   );

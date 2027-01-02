@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@sf/snutt-api": "*",
     "classnames": "^2.5.1",
     "next": "14.2.5",
     "react": "^18",
