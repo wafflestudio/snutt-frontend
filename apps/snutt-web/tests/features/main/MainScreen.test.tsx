@@ -6,6 +6,7 @@ import { toBlob } from 'html-to-image';
 import { http, HttpResponse } from 'msw';
 import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { TimetableLecture } from '@/domain/lecture';
 import { MainScreen } from '@/features/main/components/MainScreen';
 import { SAMPLE_COURSEBOOK, SAMPLE_PALETTE, SAMPLE_SEMESTERS, SAMPLE_TIMETABLES } from '@/features/main/sample-data';
 import { timetableSettings } from '@/shared/lib/timetable-settings';
@@ -652,6 +653,79 @@ describe('MainScreen', () => {
       expect(window.location.search).toBe('?lecture=1-1');
     });
 
+    describe('초기화', () => {
+      /** 시간표 1 의 경영전략을 이름과 요일(월 → 토)을 고친 상태로 두고, others 를 더한다 */
+      const useEditedTimetable = (...others: TimetableLecture[]) => {
+        const [first, ...rest] = SAMPLE_TIMETABLES;
+        const [management, ...lectures] = first.lectures;
+        const edited = {
+          ...management,
+          title: '경영전략 세미나',
+          classTimes: management.classTimes.map((time) => ({ ...time, day: 5 as const })),
+        };
+        server.use(
+          ...fakeSnutt({
+            timetables: [{ ...first, lectures: [edited, ...lectures, ...others] }, ...rest],
+            semesters: SAMPLE_SEMESTERS,
+            palette: SAMPLE_PALETTE,
+            coursebook: SAMPLE_COURSEBOOK,
+          }).handlers,
+        );
+      };
+      const reset = async () => {
+        await userEvent.click(within(panel('강의 상세')!).getByRole('button', { name: '초기화' }));
+        const dialog = await screen.findByRole('alertdialog', { name: '강의를 수강편람 정보로 되돌리시겠습니까?' });
+        await userEvent.click(within(dialog).getByRole('button', { name: '확인' }));
+      };
+
+      it('고친 강의가 수강편람 값으로 돌아오고 상세는 열려 있다', async () => {
+        useEditedTimetable();
+        await renderMain();
+        await userEvent.click(block('경영전략 세미나'));
+        await reset();
+
+        await waitFor(() => expect(block('경영전략')).toBeInTheDocument());
+        expect(screen.queryByRole('button', { name: /^경영전략 세미나,/ })).not.toBeInTheDocument();
+        expect(screen.queryByText('토')).not.toBeInTheDocument();
+        expect(within(panel('강의 상세')!).getByRole('heading', { name: '경영전략' })).toBeInTheDocument();
+        expect(window.location.search).toBe('?lecture=1-1');
+      });
+
+      it('되돌린 시간이 겹치면 덮어쓸지 묻고, 확인하면 겹치는 강의를 빼고 되돌린다', async () => {
+        const [management] = SAMPLE_TIMETABLES[0].lectures;
+        useEditedTimetable({ ...management, id: 'study', lectureId: null, title: '스터디' });
+        await renderMain();
+        await userEvent.click(block('경영전략 세미나'));
+        await reset();
+
+        const dialog = await screen.findByRole('alertdialog', {
+          name: "'스터디' 강의와 시간이 겹칩니다.\n강의를 덮어씌우겠습니까?",
+        });
+        // 묻는 동안에는 아직 그대로다 (팝업 뒤는 접근성 트리에서 가려진다)
+        expect(screen.getByRole('button', { name: /^스터디,/, hidden: true })).toBeInTheDocument();
+        await userEvent.click(within(dialog).getByRole('button', { name: '확인' }));
+
+        await waitFor(() => expect(block('경영전략')).toBeInTheDocument());
+        expect(screen.queryByRole('button', { name: /^스터디,/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+        expect(panel('강의 상세')).toBeInTheDocument();
+      });
+
+      it('서버가 거절하면 서버 메시지를 알린다', async () => {
+        server.use(
+          http.post(api('/v2/timetables/:timetableId/lectures/:lectureId/reset'), () =>
+            HttpResponse.json(problem(404, 'lecture-not-found', '강좌 없음', '존재하지 않는 강좌입니다'), {
+              status: 404,
+            }),
+          ),
+        );
+        await renderMain();
+        await userEvent.click(block('경영전략'));
+        await reset();
+        expect(await screen.findByRole('alertdialog', { name: '존재하지 않는 강좌입니다' })).toBeInTheDocument();
+      });
+    });
+
     it('비교하는 오른쪽 시간표의 강의는 누를 수 없다', async () => {
       await renderMain();
       await userEvent.click(screen.getByRole('button', { name: '시간표 비교' }));
@@ -679,6 +753,26 @@ describe('MainScreen', () => {
 
       await userEvent.click(screen.getByRole('button', { name: '만들기' }));
       expect(await screen.findByRole('tab', { name: '시간표 4(0학점)', selected: true })).toBeInTheDocument();
+    });
+
+    it('··· 메뉴로 복사하면 바로 복사본이 생기고, 그것을 고른다', async () => {
+      await renderMain();
+      await openTimetableMenu('복사');
+      expect(await screen.findByRole('tab', { name: '시간표 1 (1)(15학점)', selected: true })).toBeInTheDocument();
+      expect(tabNames('시간표')).toEqual(['시간표 1, 기본 시간표', '시간표 2', '시간표 3', '시간표 1 (1)(15학점)']);
+    });
+
+    it('복사에 실패하면 서버 메시지를 알린다', async () => {
+      server.use(
+        http.post(api('/v2/timetables/:timetableId/copy'), () =>
+          HttpResponse.json(problem(404, 'timetable-not-found', '시간표 없음', '존재하지 않는 시간표입니다'), {
+            status: 404,
+          }),
+        ),
+      );
+      await renderMain();
+      await openTimetableMenu('복사');
+      expect(await screen.findByRole('alertdialog', { name: '존재하지 않는 시간표입니다' })).toBeInTheDocument();
     });
 
     it('··· 메뉴로 이름을 바꾸고, 기본 시간표로 지정하고, 삭제한다', async () => {
@@ -756,6 +850,57 @@ describe('MainScreen', () => {
     await userEvent.click(await screen.findByRole('menuitem', { name: '삭제' }));
     await userEvent.click(await screen.findByRole('button', { name: '삭제' }));
     await waitFor(() => expect(tabNames('비교할 시간표')).toEqual(['시간표 3(0학점)']));
+  });
+
+  const copyCompared = async () => {
+    await userEvent.click(screen.getByRole('button', { name: '비교할 시간표 메뉴' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: '복사' }));
+  };
+  /** 복사 응답을 붙잡아 둔다. 돌려주는 함수를 부르면 가짜 서버가 이어서 처리한다 */
+  const holdCopy = () => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    server.use(
+      http.post(api('/v2/timetables/:timetableId/copy'), async () => {
+        await held;
+      }),
+    );
+    return release;
+  };
+
+  it('비교하는 쪽에서 복사하면 왼쪽은 그대로 두고 복사본을 비교한다', async () => {
+    await renderMain();
+    await userEvent.click(screen.getByRole('button', { name: '시간표 비교' }));
+    await copyCompared();
+
+    expect(await screen.findByRole('tab', { name: '시간표 2 (1)(9학점)', selected: true })).toBeInTheDocument();
+    expect(tabNames('비교할 시간표')).toEqual(['시간표 2', '시간표 3', '시간표 2 (1)(9학점)']);
+    expect(tabList('시간표').getByRole('tab', { selected: true })).toHaveTextContent('시간표 1, 기본 시간표(15학점)');
+  });
+
+  it('복사를 기다리는 동안 연 강의 상세는 복사본으로 바꿀 때도 남는다', async () => {
+    const release = holdCopy();
+    await renderMain();
+    await userEvent.click(screen.getByRole('button', { name: '시간표 비교' }));
+    await copyCompared();
+    await userEvent.click(screen.getByRole('button', { name: /^경영전략,/ }));
+    release();
+
+    expect(await screen.findByRole('tab', { name: '시간표 2 (1)(9학점)', selected: true })).toBeInTheDocument();
+    expect(window.location.search).toMatch(/^\?lecture=1-1&compare=new-/);
+  });
+
+  it('복사를 기다리는 동안 비교를 끝내면 다시 열지 않는다', async () => {
+    const release = holdCopy();
+    await renderMain();
+    await userEvent.click(screen.getByRole('button', { name: '시간표 비교' }));
+    await copyCompared();
+    await userEvent.click(screen.getByRole('button', { name: '비교 종료' }));
+    release();
+
+    await waitFor(() => expect(tabNames('시간표')).toContain('시간표 2 (1)'));
+    expect(screen.queryByRole('tablist', { name: '비교할 시간표' })).not.toBeInTheDocument();
+    expect(window.location.search).toBe('');
   });
 });
 

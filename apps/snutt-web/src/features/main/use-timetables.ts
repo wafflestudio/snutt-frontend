@@ -10,10 +10,12 @@ import {
   timetableQueries,
   useAddCustomLecture,
   useAddLecture,
+  useCopyTimetable,
   useCreateTimetable,
   useRemoveLecture,
   useRemoveTimetable,
   useRenameTimetable,
+  useResetLecture,
   useSetPrimaryTimetable,
   useUpdateLecture,
 } from '@/api/timetables';
@@ -85,14 +87,24 @@ export function useTimetables() {
       : 'ready';
 
   const createTimetable = useCreateTimetable();
+  const copyTimetable = useCopyTimetable();
   const renameTimetable = useRenameTimetable();
   const removeTimetable = useRemoveTimetable();
   const setPrimaryTimetable = useSetPrimaryTimetable();
   const addLecture = useAddLecture();
   const addCustomLecture = useAddCustomLecture();
   const updateLecture = useUpdateLecture();
+  const resetLecture = useResetLecture();
   const removeLecture = useRemoveLecture();
   const onError = (failed: Error) => setFailure(getFailureMessage(failed));
+  /** 만들기 · 복사는 새 목록만 돌려준다. 만든 시간표는 요청할 때의 목록에 없던 것이다 */
+  const findCreated = (onCreated: (id: TimetableId) => void) => {
+    const before = new Set(list.data?.map(({ id }) => id));
+    return (next: TimetableSummary[]) => {
+      const created = next.find(({ id }) => !before.has(id));
+      if (created) onCreated(created.id);
+    };
+  };
 
   return {
     status,
@@ -122,18 +134,11 @@ export function useTimetables() {
     /** 고른 학기에 시간표를 만들고 그것을 고른다 */
     create: (title: string) => {
       if (!semester) return;
-      const before = new Set(list.data?.map(({ id }) => id));
-      createTimetable.mutate(
-        { semester, title },
-        {
-          onSuccess: (next) => {
-            const created = next.find(({ id }) => !before.has(id));
-            if (created) setSelectedChoice(created.id);
-          },
-          onError,
-        },
-      );
+      createTimetable.mutate({ semester, title }, { onSuccess: findCreated(setSelectedChoice), onError });
     },
+    /** 시간표를 복사한다. 복사본을 고를지, 비교할지는 onCopied 에서 정한다 */
+    copy: (id: TimetableId, onCopied: (copiedId: TimetableId) => void) =>
+      copyTimetable.mutate(id, { onSuccess: findCreated(onCopied), onError }),
     rename: (id: TimetableId, title: string) => renameTimetable.mutate({ id, title }, { onError }),
     remove: (id: TimetableId) => removeTimetable.mutate(id, { onError }),
     setPrimary: (id: TimetableId, isPrimary: boolean) => setPrimaryTimetable.mutate({ id, isPrimary }, { onError }),
@@ -174,6 +179,16 @@ export function useTimetables() {
           onError: (failed) =>
             onOverlap && isTimeOverlap(failed) ? onOverlap(toOverlapQuestion(failed)) : onError(failed),
         },
+      ),
+    /** 수강편람 강의를 수강편람 값으로 되돌린다. 시간이 겹치면 addLecture 처럼 묻고 force 로 다시 부른다 */
+    resetLecture: (
+      id: TimetableId,
+      lectureId: TimetableLectureId,
+      { force = false, onOverlap }: { force?: boolean; onOverlap: (message: string) => void },
+    ) =>
+      resetLecture.mutate(
+        { id, lectureId, isForced: force },
+        { onError: (failed) => (isTimeOverlap(failed) ? onOverlap(toOverlapQuestion(failed)) : onError(failed)) },
       ),
     removeLecture: (id: TimetableId, lectureId: TimetableLectureId, onSuccess?: () => void) =>
       removeLecture.mutate({ id, lectureId }, { onSuccess, onError }),

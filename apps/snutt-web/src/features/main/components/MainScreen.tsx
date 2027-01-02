@@ -52,7 +52,7 @@ type MainScreenProps = {
 
 /** 메인 화면: 패널(목록 · 상세 · 직접 추가 · 더보기)과 시간표. 무엇을 보여 줄지는 URL 의 MainView 로 정한다. */
 export function MainScreen({ aside, renderMore }: MainScreenProps = {}) {
-  const { view, setView } = useMainView();
+  const { view, setView, updateView } = useMainView();
   const router = useRouter();
   // 더보기 → 시간표 설정 (자동 맞춤, 블록에 쓸 것)
   const settings = useTimetableSettings();
@@ -231,6 +231,7 @@ export function MainScreen({ aside, renderMore }: MainScreenProps = {}) {
                 onClose={() => setDetail(null)}
                 onColorChange={(color) => timetables.updateLecture(selected.id, detailLecture.id, { color })}
                 onSave={(change, options) => timetables.updateLecture(selected.id, detailLecture.id, change, options)}
+                onReset={(options) => timetables.resetLecture(selected.id, detailLecture.id, options)}
                 onRemove={() => timetables.removeLecture(selected.id, detailLecture.id, () => setDetail(null))}
               />
             )}
@@ -286,6 +287,7 @@ export function MainScreen({ aside, renderMore }: MainScreenProps = {}) {
                   <TimetableMenu
                     timetable={selectedSummary}
                     onRename={(title) => timetables.rename(selectedSummary.id, title)}
+                    onCopy={() => timetables.copy(selectedSummary.id, timetables.select)}
                     onSetPrimary={(isPrimary) => timetables.setPrimary(selectedSummary.id, isPrimary)}
                     onRemove={() => timetables.remove(selectedSummary.id)}
                   />
@@ -351,6 +353,12 @@ export function MainScreen({ aside, renderMore }: MainScreenProps = {}) {
                       label="비교할 시간표 메뉴"
                       timetable={compareRight}
                       onRename={(title) => timetables.rename(compareRight.id, title)}
+                      // 왼쪽은 두고 비교하는 쪽을 복사본으로 바꾼다. 응답을 기다리는 동안 비교를 끝냈으면 다시 열지 않는다
+                      onCopy={() =>
+                        timetables.copy(compareRight.id, (right) =>
+                          updateView((current) => (current.compare ? { ...current, compare: { right } } : current)),
+                        )
+                      }
                       onSetPrimary={(isPrimary) => timetables.setPrimary(compareRight.id, isPrimary)}
                       // 지우면 남은 다른 시간표를 비교한다
                       onRemove={() => timetables.remove(compareRight.id)}

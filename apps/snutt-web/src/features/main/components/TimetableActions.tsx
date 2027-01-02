@@ -41,15 +41,17 @@ type TimetableMenuProps = {
   label?: string;
   timetable: Pick<TimetableSummary, 'title' | 'isPrimary'>;
   onRename: (title: string) => void;
+  onCopy: () => void;
   onSetPrimary: (isPrimary: boolean) => void;
   onRemove: () => void;
 };
 
-/** 헤더의 ··· : 그 헤더 시간표의 이름 변경, 기본 시간표 지정 · 해제, 삭제 */
+/** 헤더의 ··· : 그 헤더 시간표의 이름 변경, 복사, 기본 시간표 지정 · 해제, 삭제 */
 export function TimetableMenu({
   label = '시간표 메뉴',
   timetable,
   onRename,
+  onCopy,
   onSetPrimary,
   onRemove,
 }: TimetableMenuProps) {
@@ -62,6 +64,7 @@ export function TimetableMenu({
     <>
       <Menu trigger={<IconButton label={label} icon={<IconMoreHorizontal className="size-4!" />} />} align="end">
         <MenuItem onClick={() => setDialog('rename')}>이름 변경</MenuItem>
+        <MenuItem onClick={onCopy}>복사</MenuItem>
         <MenuItem onClick={() => onSetPrimary(!timetable.isPrimary)}>
           {timetable.isPrimary ? '기본 시간표 해제' : '기본 시간표로 지정'}
         </MenuItem>

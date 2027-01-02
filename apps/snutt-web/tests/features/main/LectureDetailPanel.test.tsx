@@ -17,7 +17,14 @@ const setup = (
   lecture: TimetableLecture = LECTURE,
   detail: Partial<Extract<LectureDetail, { source: 'timetable' }>> = {},
 ) => {
-  const handlers = { onChange: vi.fn(), onClose: vi.fn(), onColorChange: vi.fn(), onSave: vi.fn(), onRemove: vi.fn() };
+  const handlers = {
+    onChange: vi.fn(),
+    onClose: vi.fn(),
+    onColorChange: vi.fn(),
+    onSave: vi.fn(),
+    onReset: vi.fn(),
+    onRemove: vi.fn(),
+  };
   render(
     <LectureDetailPanel
       detail={{ source: 'timetable', lectureId: lecture.id, view: 'info', editing: false, ...detail }}
@@ -104,6 +111,37 @@ describe('LectureDetailPanel', () => {
 
     await userEvent.click(within(dialog).getByRole('button', { name: '확인' }));
     expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it('초기화는 확인을 받은 뒤에 하고, 취소하면 하지 않는다', async () => {
+    const { onReset } = setup();
+    const ask = async () => {
+      await userEvent.click(screen.getByRole('button', { name: '초기화' }));
+      return within(await screen.findByRole('alertdialog', { name: '강의를 수강편람 정보로 되돌리시겠습니까?' }));
+    };
+    await userEvent.click((await ask()).getByRole('button', { name: '취소' }));
+    expect(onReset).not.toHaveBeenCalled();
+
+    await userEvent.click((await ask()).getByRole('button', { name: '확인' }));
+    expect(onReset).toHaveBeenCalledWith(expect.objectContaining({ force: false }));
+  });
+
+  it('되돌린 시간이 겹치면 서버 문구로 덮어쓸지 묻고, 확인하면 force 로 다시 초기화한다', async () => {
+    const { onReset } = setup();
+    await userEvent.click(screen.getByRole('button', { name: '초기화' }));
+    await userEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: '확인' }));
+    const [{ onOverlap }] = onReset.mock.calls[0];
+    act(() => onOverlap("'재무관리' 강의와 시간이 겹칩니다.\n강의를 덮어씌우겠습니까?"));
+
+    const dialog = await screen.findByRole('alertdialog', { name: /'재무관리' 강의와 시간이 겹칩니다/ });
+    await userEvent.click(within(dialog).getByRole('button', { name: '확인' }));
+    expect(onReset).toHaveBeenLastCalledWith(expect.objectContaining({ force: true }));
+  });
+
+  it('직접 추가한 강의는 초기화할 수 없다', () => {
+    setup(CUSTOM);
+    expect(screen.getByRole('button', { name: '삭제' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '초기화' })).not.toBeInTheDocument();
   });
 
   it('강의평으로 바꾸고, `<` 는 목록으로 돌아가고, `×` 는 상세를 닫는다', async () => {

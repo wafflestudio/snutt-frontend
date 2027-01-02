@@ -136,6 +136,17 @@ export const fakeSnutt = ({ timetables, semesters, palette, coursebook = [] }: F
     findOverlapping(timetable, classTimes, exceptId).length > 0;
   const conflictResponse = () =>
     HttpResponse.json(problem(409, 'lecture-time-overlap', '시간 겹침', '강의 시간이 서로 겹칩니다'), { status: 409 });
+  /** 겹치는 강의의 이름을 넣어 덮어쓸지 묻는 응답 (담기 · 편집 · 초기화) */
+  const overlapResponse = ([first]: readonly TimetableLecture[]) =>
+    HttpResponse.json(
+      problem(
+        409,
+        'lecture-time-overlap',
+        '시간대 겹침',
+        `'${first.title}' 강의와 시간이 겹칩니다. 강의를 덮어씌우겠습니까?`,
+      ),
+      { status: 409 },
+    );
 
   /** 수강편람 강의를 시간표 강의로. 색은 팔레트의 다음 번호 */
   const toTimetableLecture = (lecture: Lecture, index: number): TimetableLecture => ({
@@ -202,6 +213,16 @@ export const fakeSnutt = ({ timetables, semesters, palette, coursebook = [] }: F
           updatedAt: new Date(),
           lectures: [],
         },
+      ];
+      return list();
+    }),
+    // 복사본의 이름은 서버가 정한다. 실제 이름 규칙은 확인하지 않아 `이름 (1)` 로 둔다
+    http.post(api('/v2/timetables/:timetableId/copy'), ({ params }) => {
+      const source = state.find(({ id }) => id === params.timetableId);
+      if (!source) return notFound();
+      state = [
+        ...state,
+        { ...source, id: `new-${nextId++}`, title: `${source.title} (1)`, isPrimary: false, updatedAt: new Date() },
       ];
       return list();
     }),
@@ -323,16 +344,7 @@ export const fakeSnutt = ({ timetables, semesters, palette, coursebook = [] }: F
           status: 409,
         });
       const overlapping = findOverlapping(target, lecture.classTimes);
-      if (overlapping.length > 0 && !body.isForced)
-        return HttpResponse.json(
-          problem(
-            409,
-            'lecture-time-overlap',
-            '시간대 겹침',
-            `'${overlapping[0].title}' 강의와 시간이 겹칩니다. 강의를 덮어씌우겠습니까?`,
-          ),
-          { status: 409 },
-        );
+      if (overlapping.length > 0 && !body.isForced) return overlapResponse(overlapping);
       return updateTimetable(params.timetableId, (timetable) => {
         const kept = timetable.lectures.filter((existing) => !overlapping.includes(existing));
         return { ...timetable, lectures: [...kept, toTimetableLecture(lecture, kept.length)] };
@@ -378,16 +390,7 @@ export const fakeSnutt = ({ timetables, semesters, palette, coursebook = [] }: F
         target && body.classPlaceAndTimes
           ? findOverlapping(target, toClassTimes(body.classPlaceAndTimes), String(params.lectureId))
           : [];
-      if (overlapping.length > 0 && !body.isForced)
-        return HttpResponse.json(
-          problem(
-            409,
-            'lecture-time-overlap',
-            '시간대 겹침',
-            `'${overlapping[0].title}' 강의와 시간이 겹칩니다. 강의를 덮어씌우겠습니까?`,
-          ),
-          { status: 409 },
-        );
+      if (overlapping.length > 0 && !body.isForced) return overlapResponse(overlapping);
       return updateTimetable(params.timetableId, (timetable) => ({
         ...timetable,
         lectures: timetable.lectures
@@ -414,6 +417,27 @@ export const fakeSnutt = ({ timetables, semesters, palette, coursebook = [] }: F
                 }
               : lecture,
           ),
+      }));
+    }),
+    // 색은 두고 수강편람 값으로 되돌린다. 되돌린 시간이 겹치면 편집처럼 처리한다 (dev 서버의 겹침 응답은 확인하지 않았다)
+    http.post(api('/v2/timetables/:timetableId/lectures/:lectureId/reset'), async ({ params, request }) => {
+      const { isForced } = (await request.json()) as SnuttV2.ResetLectureRequestBody;
+      const target = state.find(({ id }) => id === params.timetableId);
+      if (!target) return notFound();
+      const current = target.lectures.find(({ id }) => id === params.lectureId);
+      const original = coursebook.find(({ id }) => id === current?.lectureId);
+      if (!current || !original)
+        return HttpResponse.json(problem(404, 'lecture-not-found', '강좌 없음', '존재하지 않는 강좌입니다'), {
+          status: 404,
+        });
+      const overlapping = findOverlapping(target, original.classTimes, current.id);
+      if (overlapping.length > 0 && !isForced) return overlapResponse(overlapping);
+      const restored = { ...original, id: current.id, lectureId: original.id, color: current.color };
+      return updateTimetable(params.timetableId, (timetable) => ({
+        ...timetable,
+        lectures: timetable.lectures
+          .filter((lecture) => !overlapping.includes(lecture))
+          .map((lecture) => (lecture.id === current.id ? restored : lecture)),
       }));
     }),
     http.delete(api('/v2/timetables/:timetableId/lectures/:lectureId'), ({ params }) =>
