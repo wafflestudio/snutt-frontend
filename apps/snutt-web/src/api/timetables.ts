@@ -56,6 +56,16 @@ export const useCreateTimetable = () => {
   });
 };
 
+/** 복사본의 이름은 서버가 정한다. 만들기처럼 새 목록만 돌려준다 */
+export const useCopyTimetable = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: TimetableId) =>
+      (await callApi('POST /v2/timetables/:timetableId/copy', { params: { timetableId: id } })).map(toTimetableSummary),
+    onSuccess: (list) => setList(queryClient, list),
+  });
+};
+
 export const useRenameTimetable = () => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -146,6 +156,32 @@ export const useUpdateLecture = () => {
         await callApi('PATCH /v2/timetables/:timetableId/lectures/:timetableLectureId', {
           params: { timetableId: id, timetableLectureId: lectureId },
           body: toLectureModifyRequest(change, isForced),
+        }),
+      ),
+    onSuccess: (timetable) => setTimetable(queryClient, timetable),
+  });
+};
+
+/**
+ * 고친 수강편람 강의를 수강편람 값으로 되돌린다.
+ * 겹침 응답은 dev 서버에서 확인하지 않았다. 본문에 isForced 가 있어 다른 강의 요청과 같다고 본다
+ */
+export const useResetLecture = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      id,
+      lectureId,
+      isForced,
+    }: {
+      id: TimetableId;
+      lectureId: TimetableLectureId;
+      isForced: boolean;
+    }) =>
+      toTimetable(
+        await callApi('POST /v2/timetables/:timetableId/lectures/:timetableLectureId/reset', {
+          params: { timetableId: id, timetableLectureId: lectureId },
+          body: { isForced },
         }),
       ),
     onSuccess: (timetable) => setTimetable(queryClient, timetable),

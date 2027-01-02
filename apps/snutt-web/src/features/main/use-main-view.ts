@@ -20,5 +20,15 @@ export function useMainView() {
 
   const setView = useCallback((next: MainView) => pushParams(toSearchParams(next)), []);
 
-  return { view, setView };
+  /**
+   * 지금 URL 의 화면을 바탕으로 바꾼다. 서버 응답을 기다린 뒤처럼 view 가 그사이에 달라졌을 수 있을 때 쓴다.
+   * change 가 받은 값을 그대로 돌려주면 history 에 쌓지 않는다
+   */
+  const updateView = useCallback((change: (current: MainView) => MainView) => {
+    const current = parseMainView(new URLSearchParams(window.location.search));
+    const next = change(current);
+    if (next !== current) pushParams(toSearchParams(next));
+  }, []);
+
+  return { view, setView, updateView };
 }

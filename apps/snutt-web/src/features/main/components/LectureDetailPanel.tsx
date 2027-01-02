@@ -47,6 +47,8 @@ type LectureDetailPanelProps = {
    * 확인받으면 force 로 다시 부른다 (겹치는 강의를 빼고 고친다)
    */
   onSave: (change: Partial<CustomLectureInput>, options: SaveOptions) => void;
+  /** 수강편람 강의를 수강편람 값으로 되돌린다. 되돌린 시간이 겹치면 onSave 처럼 onOverlap 에 서버 문구를 준다 */
+  onReset: (options: Pick<SaveOptions, 'force' | 'onOverlap'>) => void;
   onRemove: () => void;
 };
 
@@ -64,6 +66,7 @@ export function LectureDetailPanel({
   onClose,
   onColorChange,
   onSave,
+  onReset,
   onRemove,
 }: LectureDetailPanelProps) {
   const setEditing = (editing: boolean) => onChange({ ...detail, editing });
@@ -93,6 +96,7 @@ export function LectureDetailPanel({
           palette={palette}
           onColorChange={onColorChange}
           onEdit={() => setEditing(true)}
+          onReset={onReset}
           onRemove={onRemove}
         />
       )}
@@ -212,11 +216,15 @@ function DetailColumn({ title, view, onViewChange, onBack, onClose, children }: 
 
 type LectureInfoProps = Pick<
   LectureDetailPanelProps,
-  'lecture' | 'semester' | 'palette' | 'onColorChange' | 'onRemove'
+  'lecture' | 'semester' | 'palette' | 'onColorChange' | 'onReset' | 'onRemove'
 > & { onEdit: () => void };
 
-function LectureInfo({ lecture, semester, palette, onColorChange, onEdit, onRemove }: LectureInfoProps) {
+function LectureInfo({ lecture, semester, palette, onColorChange, onEdit, onReset, onRemove }: LectureInfoProps) {
   const [removing, setRemoving] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  // 되돌린 시간이 겹쳐서 덮어쓸지 묻는 중이면 서버 문구
+  const [overlap, setOverlap] = useState<string | null>(null);
+  const reset = (force: boolean) => onReset({ force, onOverlap: setOverlap });
   // 직접 추가한 강의는 수강편람 정보가 없어서 수강 정보 · 강의계획서를 빼고 학점만 위에 둔다
   const custom = isCustomLecture(lecture);
   const syllabusUrl = getSyllabusUrl(lecture, semester);
@@ -259,6 +267,12 @@ function LectureInfo({ lecture, semester, palette, onColorChange, onEdit, onRemo
         <button type="button" onClick={onEdit} className={ACTION_CLASSES}>
           강의편집
         </button>
+        {/* Figma 에 없는 버튼. 고친 적이 있는지는 알 수 없어 수강편람 강의에는 항상 둔다 (디자인 문의 4-14) */}
+        {!custom && (
+          <button type="button" onClick={() => setResetting(true)} className={ACTION_CLASSES}>
+            초기화
+          </button>
+        )}
         <button type="button" onClick={() => setRemoving(true)} className={clsx(ACTION_CLASSES, 'text-snutt-red')}>
           삭제
         </button>
@@ -270,6 +284,18 @@ function LectureInfo({ lecture, semester, palette, onColorChange, onEdit, onRemo
         // Figma `강의상세` 의 alert (10-17)
         message="강의를 삭제하시겠습니까?"
         onConfirm={onRemove}
+      />
+      <ConfirmDialog
+        open={resetting}
+        onOpenChange={setResetting}
+        message="강의를 수강편람 정보로 되돌리시겠습니까?"
+        onConfirm={() => reset(false)}
+      />
+      <ConfirmDialog
+        open={overlap !== null}
+        onOpenChange={(open) => !open && setOverlap(null)}
+        message={overlap ?? undefined}
+        onConfirm={() => reset(true)}
       />
     </div>
   );
